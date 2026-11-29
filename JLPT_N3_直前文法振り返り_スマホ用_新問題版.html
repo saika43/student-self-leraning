@@ -1,0 +1,2650 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="vitals">
+  <title>JLPT N3 直前振り返り｜戦略順23問ドリル（問題1→問題3→問題2）</title>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=Figtree:wght@300..900&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Vitals) */
+      --background: #ffffff;
+      --surface-container-low: #f1f7f8;
+      --surface-container: #e3f1f3;
+      --surface-container-high: #d5e9ec;
+
+      /* Text */
+      --on-surface: #1b2b33;
+      --on-surface-variant: #46585f;
+
+      /* Rules */
+      --outline: #7b9198;
+      --outline-variant: #d5e3e5;
+
+      /* Accents */
+      --primary: #0f7c8a;
+      --on-primary: #ffffff;
+      --primary-container: #e3f1f3;
+      --on-primary-container: #0a5560;
+      --secondary: #1d5e3a;
+      --tertiary: #2e7d4f;
+      --error: #b3261e;
+      --on-error: #ffffff;
+
+      /* Semantic soft containers (named tokens) */
+      --success-container: #e7f4ec;
+      --error-container: #fbeae9;
+      --warning-container: #fdf4e3;
+      --on-warning-container: #7a4900;
+
+      /* Data series */
+      --data-1: #0f7c8a;
+      --data-2: #2e7d4f;
+      --data-3: #b86e00;
+      --data-4: #5c5fb0;
+      --data-context: #b8c7ca;
+
+      /* Semantic */
+      --positive: var(--tertiary);
+      --warning: var(--data-3);
+      --focus: var(--primary);
+
+      /* Fonts (Non-Latin first) */
+      --font-headline: 'Noto Sans JP', 'Figtree', sans-serif;
+      --font-body: 'Noto Sans JP', 'Atkinson Hyperlegible', sans-serif;
+      --font-label: 'Noto Sans JP', 'Figtree', sans-serif;
+
+      /* Shape */
+      --rounded: 0.625rem;
+      --rounded-lg: 0.875rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --top-bar: 6px solid var(--primary);
+      --status-bar-width: 4px;
+      --card-border: 1px solid var(--outline-variant);
+      --card-lift: 0 1px 2px rgb(27 43 51 / 0.05), 0 6px 16px rgb(27 43 51 / 0.05);
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.375rem, 1.15rem + 0.9vw, 1.875rem);
+      --headline-size: clamp(1.125rem, 1rem + 0.45vw, 1.375rem);
+      --subhead-size: clamp(1rem, 0.95rem + 0.2vw, 1.125rem);
+      --body-size: clamp(0.9375rem, 0.92rem + 0.12vw, 1.03125rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-tap-highlight-color: transparent;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    .app-shell {
+      border-top: var(--top-bar);
+      min-height: 100vh;
+      background: var(--surface-container-low);
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-md);
+      padding: var(--space-md);
+      max-width: 980px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    button:focus-visible,
+    a:focus-visible,
+    [tabindex]:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Header */
+    .app-header {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-md);
+    }
+    .title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--display-size);
+      line-height: 1.25;
+      color: var(--on-surface);
+    }
+    .lede {
+      margin: var(--space-xs) 0 0;
+      color: var(--on-surface-variant);
+      font-size: 0.9375rem;
+      line-height: 1.5;
+    }
+
+    .pref-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .toggle-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 40px;
+      padding: 0 var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      color: var(--on-surface);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .toggle-pill:hover { background: var(--surface-container-low); }
+    .toggle-pill[aria-pressed="true"] {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary);
+    }
+
+    /* Strategy strip */
+    .strategy-box {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .strategy-summary {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .strategy-flow {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--on-primary-container);
+    }
+    .btn-link {
+      background: transparent;
+      border: 0;
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.8125rem;
+      padding: var(--space-xs) var(--space-sm);
+      min-height: 36px;
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      border-radius: var(--rounded);
+    }
+    .btn-link:hover { background: var(--surface-container); }
+
+    .strategy-details {
+      margin-top: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: 1px solid var(--outline-variant);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .strategy-step {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.8125rem;
+    }
+    .strategy-step strong {
+      display: block;
+      color: var(--on-surface);
+      margin-bottom: var(--space-xs);
+    }
+    .strategy-step span { color: var(--on-surface-variant); }
+
+    /* Mode Switcher */
+    .mode-nav {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xs);
+    }
+    .mode-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      min-height: 54px;
+      padding: var(--space-sm) var(--space-xs);
+      border: 0;
+      border-radius: var(--rounded);
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-weight: 700;
+      font-size: 0.875rem;
+      cursor: pointer;
+      text-align: center;
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+    }
+    .mode-btn:hover {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+    }
+    .mode-btn[aria-selected="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .mode-sub {
+      font-size: 0.75rem;
+      font-weight: 500;
+      opacity: 0.9;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Return-to-quiz banner */
+    .return-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      background: var(--primary-container);
+      border: 1px solid var(--primary);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .return-banner-text {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--on-primary-container);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 46px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid transparent;
+      font-size: 0.9375rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover:not(:disabled) { background: var(--on-primary-container); }
+    .btn-secondary {
+      background: var(--background);
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+    .btn-secondary:hover:not(:disabled) { background: var(--surface-container-low); }
+    .btn-ghost {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--outline-variant);
+    }
+    .btn-ghost:hover:not(:disabled) { background: var(--surface-container); }
+    .btn-warning {
+      background: var(--warning-container);
+      color: var(--on-warning-container);
+      border-color: var(--warning);
+    }
+    .btn-danger-outline {
+      background: var(--background);
+      color: var(--error);
+      border-color: var(--error);
+    }
+    .btn-danger-outline:hover:not(:disabled) { background: var(--error-container); }
+    .btn-danger-solid {
+      background: var(--error);
+      color: var(--on-error);
+    }
+
+    /* Section Stepper */
+    .section-stepper {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .sec-step-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
+      padding: var(--space-sm) var(--space-md);
+      min-height: 54px;
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      text-align: left;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .sec-step-btn:hover { background: var(--surface-container); }
+    .sec-step-btn[data-active="true"] {
+      background: var(--surface-container);
+      border-color: var(--primary);
+      box-shadow: inset 0 0 0 1px var(--primary);
+    }
+    .sec-step-title {
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .sec-step-meta {
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Progress & Question Navigator */
+    .progress-bar-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .progress-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+    .progress-track {
+      height: 8px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .q-map-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(38px, 1fr));
+      gap: 6px;
+      padding-top: var(--space-xs);
+    }
+    .q-dot {
+      min-height: 36px;
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      color: var(--on-surface);
+      font-size: 0.8125rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      cursor: pointer;
+      position: relative;
+    }
+    .q-dot[data-state="answered"] {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--on-primary-container);
+    }
+    .q-dot[data-state="correct"] {
+      background: var(--success-container);
+      border-color: var(--tertiary);
+      color: var(--secondary);
+    }
+    .q-dot[data-state="wrong"] {
+      background: var(--error-container);
+      border-color: var(--error);
+      color: var(--error);
+    }
+    .q-dot[data-current="true"] {
+      box-shadow: 0 0 0 2px var(--primary);
+      border-color: var(--primary);
+    }
+    .q-dot[data-flagged="true"]::after {
+      content: "★";
+      position: absolute;
+      top: -5px;
+      right: -3px;
+      font-size: 0.625rem;
+      color: var(--warning);
+    }
+
+    /* Main Question Card */
+    .status-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      box-shadow: var(--card-lift);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .status-card[data-status="ok"] { border-left-color: var(--tertiary); }
+    .status-card[data-status="alert"] { border-left-color: var(--error); }
+    .status-card[data-status="warn"] { border-left-color: var(--warning); }
+
+    .q-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .q-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-variant-numeric: tabular-nums;
+    }
+    .chip[data-status="ok"] {
+      background: var(--success-container);
+      color: var(--secondary);
+    }
+    .chip[data-status="alert"] {
+      background: var(--error-container);
+      color: var(--error);
+    }
+    .chip[data-status="warn"] {
+      background: var(--warning-container);
+      color: var(--on-warning-container);
+    }
+
+    .q-tools {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .timer-btn, .flag-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      min-height: 36px;
+      padding: 0 var(--space-sm);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.8125rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      cursor: pointer;
+    }
+    .timer-btn[data-level="warn"] {
+      background: var(--warning-container);
+      border-color: var(--warning);
+      color: var(--on-warning-container);
+    }
+    .timer-btn[data-level="over"] {
+      background: var(--error-container);
+      border-color: var(--error);
+      color: var(--error);
+    }
+    .flag-btn[aria-pressed="true"] {
+      background: var(--warning-container);
+      border-color: var(--warning);
+      color: var(--on-warning-container);
+    }
+
+    .pace-nudge {
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.875rem;
+      font-weight: 600;
+      background: var(--warning-container);
+      color: var(--on-warning-container);
+      border-left: var(--status-bar-width) solid var(--warning);
+    }
+
+    /* Ruby typography */
+    ruby {
+      ruby-align: center;
+      ruby-position: over;
+    }
+    rt {
+      font-size: 0.56em;
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      line-height: 1;
+    }
+    .no-ruby rt { display: none; }
+
+    .q-instruction {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    .q-stem {
+      font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+      line-height: 2.15;
+      color: var(--on-surface);
+      margin: 0;
+      word-break: normal;
+      overflow-wrap: break-word;
+    }
+    .blank-mark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 3.4em;
+      padding: 0 0.4em;
+      margin: 0 0.15em;
+      border-bottom: 2px solid var(--primary);
+      background: var(--surface-container-low);
+      border-radius: 4px;
+      font-weight: 700;
+      color: var(--on-primary-container);
+      line-height: 1.5;
+      vertical-align: baseline;
+    }
+
+    /* Mondai 2 (★ Sort) visual slots */
+    .sort-slots {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin: 0 6px;
+      vertical-align: middle;
+    }
+    .sort-slot {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 2.2em;
+      height: 1.85em;
+      padding: 0 0.5em;
+      border-bottom: 2px solid var(--outline);
+      background: var(--surface-container-low);
+      border-radius: 4px;
+      font-weight: 700;
+      font-size: 0.92em;
+      line-height: 1.3;
+    }
+    .sort-slot.is-star {
+      border: 2px solid var(--primary);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    /* Mondai 3 Split Layout (Easy to solve without big up/down scrolling) */
+    .m3-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: start;
+    }
+    .passage-panel {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .passage-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-xs);
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-xs);
+    }
+    .passage-title {
+      font-weight: 700;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+    }
+    .passage-body {
+      max-height: 360px;
+      overflow-y: auto;
+      padding-right: var(--space-xs);
+      font-size: 0.96875rem;
+      line-height: 2.1;
+      color: var(--on-surface);
+    }
+    .passage-body.is-expanded { max-height: none; }
+    .passage-body p {
+      margin: 0 0 var(--space-sm);
+      text-indent: 1em;
+    }
+    .passage-body p:last-child { margin-bottom: 0; }
+    .passage-blank-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 30px;
+      padding: 0 8px;
+      margin: 0 3px;
+      border-radius: 6px;
+      border: 1.5px solid var(--outline);
+      background: var(--background);
+      color: var(--on-surface);
+      font-weight: 700;
+      font-size: 0.875rem;
+      line-height: 1.3;
+      cursor: pointer;
+      vertical-align: baseline;
+    }
+    .passage-blank-btn[data-active="true"] {
+      border-color: var(--primary);
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .passage-blank-btn[data-answered="true"]:not([data-active="true"]) {
+      border-color: var(--primary);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .m3-question-col {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    /* Choices */
+    .choices-list {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-sm);
+    }
+    .choice-btn {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      width: 100%;
+      min-height: 54px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1.5px solid var(--outline-variant);
+      background: var(--background);
+      color: var(--on-surface);
+      font-size: 1rem;
+      line-height: 1.85;
+      text-align: left;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .choice-btn:hover {
+      background: var(--surface-container-low);
+      border-color: var(--primary);
+    }
+    .choice-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      width: 30px;
+      height: 30px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      font-weight: 700;
+      font-size: 0.875rem;
+      color: var(--on-surface);
+    }
+    .choice-btn[data-selected="true"] {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      box-shadow: inset 0 0 0 1px var(--primary);
+    }
+    .choice-btn[data-selected="true"] .choice-num {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .choice-btn[data-judge="correct"] {
+      background: var(--success-container);
+      border-color: var(--tertiary);
+      box-shadow: inset 0 0 0 1px var(--tertiary);
+    }
+    .choice-btn[data-judge="correct"] .choice-num {
+      background: var(--tertiary);
+      border-color: var(--tertiary);
+      color: var(--on-primary);
+    }
+    .choice-btn[data-judge="wrong"] {
+      background: var(--error-container);
+      border-color: var(--error);
+      box-shadow: inset 0 0 0 1px var(--error);
+    }
+    .choice-btn[data-judge="wrong"] .choice-num {
+      background: var(--error);
+      border-color: var(--error);
+      color: var(--on-error);
+    }
+
+    /* Explanation Box */
+    .explain-box {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .explain-box[data-result="ok"] {
+      background: var(--success-container);
+      border-left-color: var(--tertiary);
+    }
+    .explain-box[data-result="alert"] {
+      background: var(--error-container);
+      border-left-color: var(--error);
+    }
+    .explain-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+      font-weight: 700;
+    }
+    .assembled-sentence {
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      line-height: 2;
+      font-size: 0.96875rem;
+    }
+    .star-highlight {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 4px;
+      border: 1px solid var(--primary);
+    }
+
+    .q-footer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: 1px solid var(--outline-variant);
+    }
+    .q-footer-right {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-left: auto;
+    }
+
+    /* Review & Dashboard cards */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.75rem;
+      line-height: 1.2;
+      font-variant-numeric: tabular-nums;
+      margin: var(--space-xs) 0 0;
+    }
+    .kpi-label {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+    .kpi-note {
+      font-size: 0.8125rem;
+      margin-top: var(--space-xs);
+      color: var(--on-surface-variant);
+    }
+
+    .section-breakdown {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      align-items: center;
+    }
+    .filter-pill {
+      min-height: 40px;
+      padding: 0 var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      color: var(--on-surface);
+      font-size: 0.8125rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .filter-pill:hover { background: var(--surface-container-low); }
+    .filter-pill[aria-pressed="true"] {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .list-cards {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-md);
+    }
+    .list-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .list-card[data-status="ok"] { border-left-color: var(--tertiary); }
+    .list-card[data-status="alert"] { border-left-color: var(--error); }
+
+    .list-card-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .answer-inline {
+      font-weight: 700;
+      color: var(--on-primary-container);
+      background: var(--primary-container);
+      padding: 1px 6px;
+      border-radius: 4px;
+    }
+
+    .empty-panel {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl) var(--space-lg);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .app-footer {
+      padding: var(--space-md) 0 var(--space-xl);
+      border-top: 1px solid var(--outline-variant);
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .hidden { display: none !important; }
+
+    /* Mobile breakpoint */
+    @media (max-width: 720px) {
+      .page-grid {
+        padding: var(--space-sm);
+        gap: var(--space-sm);
+      }
+      .app-header,
+      .status-card {
+        padding: var(--space-md);
+      }
+      .section-stepper {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .sec-step-btn {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        min-height: 44px;
+        padding: var(--space-xs) var(--space-md);
+      }
+      .m3-split {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .passage-body {
+        max-height: 34vh;
+      }
+      .mode-btn {
+        font-size: 0.8125rem;
+        padding: var(--space-xs);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <main class="page-grid" id="app-root">
+      <!-- Header -->
+      <header class="app-header">
+        <div class="header-top">
+          <div>
+            <h1 class="title">JLPT N3 直前振り返り・戦略順23問ドリル</h1>
+            <p class="lede">本番と同じ計23問を「問題1 → 問題3 → 問題2」の戦略順でテンポよく確認</p>
+          </div>
+          <div class="pref-row">
+            <button type="button" id="btn-ruby" class="toggle-pill" aria-pressed="true" onclick="toggleRuby()">
+              ふりがな：ON
+            </button>
+            <button type="button" id="btn-instant" class="toggle-pill" aria-pressed="true" onclick="toggleInstantExplain()">
+              すぐ解説：ON
+            </button>
+          </div>
+        </div>
+
+        <div class="strategy-box">
+          <div class="strategy-summary">
+            <div class="strategy-flow">
+              戦略順：問題1（1問20〜30秒）→ 問題3（全体5〜7分）→ 〔本番では読解〕→ 問題2（30秒〜1分で切り上げ）
+            </div>
+            <button type="button" id="btn-strategy-toggle" class="btn-link" aria-expanded="false" onclick="toggleStrategyNote()">
+              時間配分のコツを見る
+            </button>
+          </div>
+          <div id="strategy-details" class="strategy-details hidden">
+            <div class="strategy-step">
+              <strong>① 問題1（13問）：1問 20〜30秒</strong>
+              <span>知っている知識かどうかのスピード勝負。テンポよく解いて時間を貯金しよう。</span>
+            </div>
+            <div class="strategy-step">
+              <strong>② 問題3（5問）：全体 5〜7分（1問約1分）</strong>
+              <span>短い文章を読むことで、このあとの「読解」モードに頭をスムーズに切り替えられる。</span>
+            </div>
+            <div class="strategy-step">
+              <strong>③ 問題2（5問）：1問 30秒〜1分で切り上げ</strong>
+              <span>パズルでパニックになるのが最大の罠！1分以上悩まず、どれか1つマークして次へ。</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Top 3-mode Switcher -->
+      <nav class="mode-nav" role="tablist" aria-label="学習モード切替">
+        <button type="button" role="tab" id="tab-solve" class="mode-btn" aria-selected="true" onclick="switchMode('solve')">
+          <span>問題を解く</span>
+          <span class="mode-sub" id="tab-solve-sub">Q1 / 23</span>
+        </button>
+        <button type="button" role="tab" id="tab-review" class="mode-btn" aria-selected="false" onclick="switchMode('review')">
+          <span>成績・間違えた問題を復習</span>
+          <span class="mode-sub" id="tab-review-sub">正答率 --%</span>
+        </button>
+        <button type="button" role="tab" id="tab-list" class="mode-btn" aria-selected="false" onclick="switchMode('list')">
+          <span>全23問 解説一覧</span>
+          <span class="mode-sub">ざっと確認</span>
+        </button>
+      </nav>
+
+      <!-- View 1: Solve -->
+      <section id="view-solve" aria-labelledby="tab-solve">
+        <div class="section-stepper" aria-label="大問ジャンプ">
+          <button type="button" class="sec-step-btn" id="step-sec-1" data-active="true" onclick="jumpToSection(1)">
+            <span class="sec-step-title">1. 問題1（空欄補充・13問）</span>
+            <span class="sec-step-meta" id="step-meta-1">目安：20〜30秒/問</span>
+          </button>
+          <button type="button" class="sec-step-btn" id="step-sec-3" data-active="false" onclick="jumpToSection(3)">
+            <span class="sec-step-title">2. 問題3（文章の文法・5問）</span>
+            <span class="sec-step-meta" id="step-meta-3">目安：全体5〜7分</span>
+          </button>
+          <button type="button" class="sec-step-btn" id="step-sec-2" data-active="false" onclick="jumpToSection(2)">
+            <span class="sec-step-title">3. 問題2（★並び替え・5問）</span>
+            <span class="sec-step-meta" id="step-meta-2">目安：30秒〜1分で切り上げ</span>
+          </button>
+        </div>
+
+        <div class="progress-bar-card" style="margin-top: var(--space-sm);">
+          <div class="progress-top">
+            <span id="progress-summary-text">回答済み 0 / 23問</span>
+            <button type="button" id="btn-toggle-qmap" class="btn-link" aria-expanded="false" onclick="toggleQuestionMap()">
+              問題番号マップを開く
+            </button>
+          </div>
+          <div class="progress-track" aria-hidden="true">
+            <div class="progress-fill" id="progress-fill" style="width: 0%;"></div>
+          </div>
+          <div id="q-map-grid" class="q-map-grid hidden" aria-label="全23問の問題番号一覧"></div>
+        </div>
+
+        <article class="status-card" id="solve-card" data-status="info" style="margin-top: var(--space-sm);">
+          <div class="q-meta-row">
+            <div class="q-badges" id="solve-badges"></div>
+            <div class="q-tools">
+              <button type="button" id="btn-timer" class="timer-btn" data-level="normal" onclick="toggleTimerPause()" title="クリックで一時停止・再開">
+                00:00
+              </button>
+              <button type="button" id="btn-flag" class="flag-btn" aria-pressed="false" onclick="toggleFlagCurrent()">
+                ☆ 見直す
+              </button>
+            </div>
+          </div>
+
+          <div id="pace-nudge" class="pace-nudge hidden" role="status"></div>
+
+          <div id="solve-body"></div>
+
+          <div id="m3-split-wrapper" class="hidden">
+            <p class="q-instruction" id="m3-instruction">左（上）の文章を読みながら、設問に答えてください。本文中の［番号］をタップしても設問を切り替えられます。</p>
+            <div class="m3-split">
+              <div class="passage-panel">
+                <div class="passage-head">
+                  <span class="passage-title">『<ruby>失敗<rt>しっぱい</rt></ruby>ノートが<ruby>教<rt>おし</rt></ruby>えてくれたこと』</span>
+                  <button type="button" id="btn-passage-expand" class="btn-link" onclick="togglePassageExpand()">本文を広げる</button>
+                </div>
+                <div id="m3-passage-body" class="passage-body"></div>
+              </div>
+              <div class="m3-question-col">
+                <div class="chip" data-status="info" id="m3-q-chip" style="align-self: flex-start;">設問［ 14 ］の選択肢</div>
+                <div id="m3-choices-wrap"></div>
+              </div>
+            </div>
+          </div>
+
+          <div id="solve-explain" class="explain-box hidden"></div>
+
+          <div class="q-footer-actions">
+            <button type="button" id="btn-prev" class="btn btn-ghost" onclick="moveQuestion(-1)">← 前の問題</button>
+            <div class="q-footer-right">
+              <button type="button" id="btn-skip-flag" class="btn btn-warning hidden" onclick="skipAndMarkCurrent()">
+                迷ったので仮マークして次へ
+              </button>
+              <button type="button" id="btn-show-explain" class="btn btn-secondary hidden" onclick="revealCurrentExplain()">
+                解説を見る
+              </button>
+              <button type="button" id="btn-next" class="btn btn-primary" onclick="moveQuestion(1)">次の問題へ →</button>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- View 2: Score & Wrong-Answer Review -->
+      <section id="view-review" class="hidden" aria-labelledby="tab-review">
+        <div class="return-banner">
+          <span class="return-banner-text" id="review-return-text">途中までの回答はそのまま保持されています</span>
+          <button type="button" class="btn btn-primary" onclick="switchMode('solve')">
+            元の問題へ戻る →
+          </button>
+        </div>
+
+        <div class="kpi-grid" id="review-kpis" style="margin-top: var(--space-md);"></div>
+
+        <div class="section-breakdown" id="review-sections" style="margin-top: var(--space-md);"></div>
+
+        <div id="review-drill-area" style="margin-top: var(--space-md);"></div>
+
+        <div class="status-card" data-status="info" style="margin-top: var(--space-md);">
+          <div class="q-meta-row">
+            <div>
+              <strong>回答データのリセット</strong>
+              <div class="kpi-note">最初から全23問を解き直したい場合のみ使用してください。</div>
+            </div>
+            <button type="button" id="btn-reset-all" class="btn btn-danger-outline" onclick="handleResetAll(this)">
+              全回答をリセット
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- View 3: All 23 Questions Quick Explanation List -->
+      <section id="view-list" class="hidden" aria-labelledby="tab-list">
+        <div class="return-banner">
+          <span class="return-banner-text" id="list-return-text">演習の途中でも回答を消さずに元の問題へ戻れます</span>
+          <button type="button" class="btn btn-primary" onclick="switchMode('solve')">
+            元の問題へ戻る →
+          </button>
+        </div>
+
+        <div class="filter-bar" id="list-filter-bar" style="margin-top: var(--space-md);">
+          <button type="button" class="filter-pill" aria-pressed="true" onclick="setListFilter('all')">すべて (23)</button>
+          <button type="button" class="filter-pill" aria-pressed="false" onclick="setListFilter('1')">問題1：空欄補充 (13)</button>
+          <button type="button" class="filter-pill" aria-pressed="false" onclick="setListFilter('3')">問題3：文章の文法 (5)</button>
+          <button type="button" class="filter-pill" aria-pressed="false" onclick="setListFilter('2')">問題2：★並び替え (5)</button>
+          <button type="button" class="filter-pill" aria-pressed="false" onclick="setListFilter('wrong')">間違えた・要見直しのみ</button>
+        </div>
+
+        <div id="list-container" class="list-cards" style="margin-top: var(--space-md);"></div>
+      </section>
+
+      <footer class="app-footer">
+        <div>出典・構成：問題1・問題2および問題3冒頭文は提供資料「N3G－2018.pdf」、問題3の後半設問は「TRY! 日本語能力試験 N3」「JLPT N3 GRAMMAR LIST」の学習項目に沿って補完構成。解く順番および目安時間・戦略ルールは「JLPT N3 試験戦略スライド.pptx」に基づく。</div>
+      </footer>
+    </main>
+  </div>
+
+  <api-shim></api-shim>
+
+  <script>
+    // Passage for Mondai 3 (Strategic Step 2: Q14-Q18)
+    const MONDAI3_PASSAGE = [
+      {
+        text: `みなさんは、テストや<ruby>仕事<rt>しごと</rt></ruby>で<ruby>失敗<rt>しっぱい</rt></ruby>したとき、どうしていますか。<ruby>私<rt>わたし</rt></ruby>は<ruby>以前<rt>いぜん</rt></ruby>、<ruby>間違<rt>まちが</rt></ruby>えた<ruby>問題<rt>もんだい</rt></ruby>をすぐ<ruby>忘<rt>わす</rt></ruby>れてしまうことが<ruby>多<rt>おお</rt></ruby>く、<ruby>同<rt>おな</rt></ruby>じミスを<ruby>何度<rt>なんど</rt></ruby>もくり<ruby>返<rt>かえ</rt></ruby>していました。`
+      },
+      {
+        text: `そんなとき、<ruby>先輩<rt>せんぱい</rt></ruby>に「<ruby>間違<rt>まちが</rt></ruby>えた<ruby>理由<rt>りゆう</rt></ruby>を<ruby>書<rt>か</rt></ruby>く『<ruby>失敗<rt>しっぱい</rt></ruby>ノート』を<ruby>作<rt>つく</rt></ruby>ってみたらどう？」とアドバイスされました。<ruby>最初<rt>さいしょ</rt></ruby>は「<ruby>失敗<rt>しっぱい</rt></ruby>を<ruby>思<rt>おも</rt></ruby>い<ruby>出<rt>だ</rt></ruby>すのはいやだな」と<ruby>思<rt>おも</rt></ruby>いました。[[14]]、だまされたと<ruby>思<rt>おも</rt></ruby>って<ruby>一<rt>いっ</rt></ruby>か<ruby>月<rt>げつ</rt></ruby>だけ<ruby>続<rt>つづ</rt></ruby>けてみることにしました。`
+      },
+      {
+        text: `ノートの<ruby>作<rt>つく</rt></ruby>り<ruby>方<rt>かた</rt></ruby>は<ruby>簡単<rt>かんたん</rt></ruby>です。まず、<ruby>間違<rt>まちが</rt></ruby>えた<ruby>問題<rt>もんだい</rt></ruby>やできなかったことを<ruby>書<rt>か</rt></ruby>き、<ruby>次<rt>つぎ</rt></ruby>に「どうして<ruby>間違<rt>まちが</rt></ruby>えたのか」を<ruby>自分<rt>じぶん</rt></ruby>の<ruby>言葉<rt>ことば</rt></ruby>でメモします。たとえば、「<ruby>問題<rt>もんだい</rt></ruby>の<ruby>条件<rt>じょうけん</rt></ruby>をよく<ruby>確<rt>たし</rt></ruby>かめないで、<ruby>最後<rt>さいご</rt></ruby>まですべての<ruby>問題<rt>もんだい</rt></ruby>を[[15]]」というふうに、<ruby>具体的<rt>ぐたいてき</rt></ruby>な<ruby>原因<rt>げんいん</rt></ruby>を<ruby>書<rt>か</rt></ruby>きます。`
+      },
+      {
+        text: `このノートを<ruby>続<rt>つづ</rt></ruby>けている[[16]]、<ruby>自分<rt>じぶん</rt></ruby>の<ruby>変化<rt>へんか</rt></ruby>に<ruby>気<rt>き</rt></ruby>づきました。<ruby>以前<rt>いぜん</rt></ruby>はミスをするたびに<ruby>落<rt>お</rt></ruby>ち<ruby>込<rt>こ</rt></ruby>んでいましたが、<ruby>理由<rt>りゆう</rt></ruby>がはっきりすると、「<ruby>次<rt>つぎ</rt></ruby>はここを<ruby>気<rt>き</rt></ruby>をつければいい」と<ruby>前向<rt>まえむ</rt></ruby>きに<ruby>考<rt>かんが</rt></ruby>えられるようになったのです。また、テストの<ruby>前<rt>まえ</rt></ruby>にこのノートを<ruby>見直<rt>みなお</rt></ruby>すだけで、<ruby>自分<rt>じぶん</rt></ruby>の<ruby>弱点<rt>じゃくてん</rt></ruby>が[[17]]。`
+      },
+      {
+        text: `<ruby>失敗<rt>しっぱい</rt></ruby>はだれにでもあるものです。<ruby>大切<rt>たいせつ</rt></ruby>なのは、<ruby>失敗<rt>しっぱい</rt></ruby>を<ruby>恥<rt>は</rt></ruby>ずかしがってかくすことではなく、そこから<ruby>次<rt>つぎ</rt></ruby>のヒントを<ruby>見<rt>み</rt></ruby>つけること[[18]]。これからも、このノートを<ruby>自分<rt>じぶん</rt></ruby>の<ruby>味方<rt>みかた</rt></ruby>にしていきたいと<ruby>思<rt>おも</rt></ruby>います。`
+      }
+    ];
+
+    // All 23 questions in strategic order: Section 1 (13) -> Section 3 (5) -> Section 2 (5)
+    const QUESTIONS = [
+      // === 問題1・空欄補充 ===
+      {
+        id: 1,
+        section: 1,
+        sectionLabel: `問題1・空欄補充`,
+        targetLabel: `目安：20〜30秒`,
+        warnSec: 25,
+        overSec: 30,
+        instruction: `つぎの<ruby>文<rt>ぶん</rt></ruby>の（　）に<ruby>入<rt>い</rt></ruby>れるのに<ruby>最<rt>もっと</rt></ruby>もよいものを、１・２・３・４から<ruby>一<rt>ひと</rt></ruby>つえらびなさい。`,
+        stem: `<ruby>毎朝<rt>まいあさ</rt></ruby><ruby>早<rt>はや</rt></ruby>く<ruby>起<rt>お</rt></ruby>きて<ruby>単語<rt>たんご</rt></ruby>を<ruby>覚<rt>おぼ</rt></ruby>えるようにした（　）、<ruby>先月<rt>せんげつ</rt></ruby>のテストではいい<ruby>点<rt>てん</rt></ruby>が<ruby>取<rt>と</rt></ruby>れた。`,
+        choices: [
+          `せいで`,
+          `おかげで`,
+          `ついでに`,
+          `くせに`
+        ],
+        correct: 1,
+        grammar: `〜おかげで`,
+        explanation: `「〜おかげで」は、よい結果（「いい点が取れた」）になった原因・理由を表し、感謝の気持ちを含みます。動詞の普通形・な形容詞＋な・名詞＋の に接続します。「1 せいで」は悪い結果の理由に使うため不自然。「3 ついでに」は「何かをする機会に別のこともする」意味。「4 くせに」は非難を表す逆接です。`
+      },
+      {
+        id: 2,
+        section: 1,
+        sectionLabel: `問題1・空欄補充`,
+        targetLabel: `目安：20〜30秒`,
+        warnSec: 25,
+        overSec: 30,
+        instruction: `つぎの<ruby>文<rt>ぶん</rt></ruby>の（　）に<ruby>入<rt>い</rt></ruby>れるのに<ruby>最<rt>もっと</rt></ruby>もよいものを、１・２・３・４から<ruby>一<rt>ひと</rt></ruby>つえらびなさい。`,
+        stem: `このカフェはコーヒーがおいしい（　）、Wi-Fiも<ruby>使<rt>つか</rt></ruby>えるので、よく<ruby>勉強<rt>べんきょう</rt></ruby>しに<ruby>来<rt>く</rt></ruby>る。`,
+        choices: [
+          `ばかりでなく`,
+          `かわりに`,
+          `せいで`,
+          `にしたがって`
+        ],
+        correct: 0,
+        grammar: `〜ばかりでなく`,
+        explanation: `「AばかりでなくB（も）」で「Aだけでなく、さらにBも」という累加・付け加えを表します。後ろの「Wi-Fiも」の「も」がヒントになります。「2 かわりに」は交代・交換、「3 せいで」は悪い原因、「4 にしたがって」は「〜の変化と一緒に」を表し、文意に合いません。`
+      },
+      {
+        id: 3,
+        section: 1,
+        sectionLabel: `問題1・空欄補充`,
+        targetLabel: `目安：20〜30秒`,
+        warnSec: 25,
+        overSec: 30,
+        instruction: `つぎの<ruby>文<rt>ぶん</rt></ruby>の（　）に<ruby>入<rt>い</rt></ruby>れるのに<ruby>最<rt>もっと</rt></ruby>もよいものを、１・２・３・４から<ruby>一<rt>ひと</rt></ruby>つえらびなさい。`,
+        stem: `<ruby>仕事<rt>しごと</rt></ruby>が<ruby>終<rt>お</rt></ruby>わって<ruby>駅<rt>えき</rt></ruby>に<ruby>着<rt>つ</rt></ruby>いた（　）、<ruby>急<rt>きゅう</rt></ruby>に<ruby>強<rt>つよ</rt></ruby>い<ruby>雨<rt>あめ</rt></ruby>が<ruby>降<rt>ふ</rt></ruby>り<ruby>出<rt>だ</rt></ruby>した。`,
+        choices: [
+          `たびに`,
+          `うちに`,
+          `とたん`,
+          `ついでに`
+        ],
+        correct: 2,
+        grammar: `〜たとたん`,
+        explanation: `「動詞のた形＋とたん（に）」は、「〜したすぐその瞬間に、予想外のことが起きた」という変化を表します。「急に〜出した」とよく一緒に使われます。「1 たびに」は「毎回いつも（辞書形＋たびに）」、「2 うちに」は継続中の変化（着いているうちに、なら意味が違う）、「4 ついでに」は「〜の機会に」です。`
+      },
+      {
+        id: 4,
+        section: 1,
+        sectionLabel: `問題1・空欄補充`,
+        targetLabel: `目安：20〜30秒`,
+        warnSec: 25,
+        overSec: 30,
+        instruction: `つぎの<ruby>文<rt>ぶん</rt></ruby>の（　）に<ruby>入<rt>い</rt></ruby>れるのに<ruby>最<rt>もっと</rt></ruby>もよいものを、１・２・３・４から<ruby>一<rt>ひと</rt></ruby>つえらびなさい。`,
+        stem: `きのう<ruby>一日中<rt>いちにちじゅう</rt></ruby>うちで<ruby>休<rt>やす</rt></ruby>んでいたのだから、<ruby>彼<rt>かれ</rt></ruby>がそんなに<ruby>疲<rt>つか</rt></ruby>れている（　）。`,
+        choices: [
+          `ばかりだ`,
+          `ほかはない`,
+          `にちがいない`,
+          `わけがない`
+        ],
+        correct: 3,
+        grammar: `〜わけがない`,
+        explanation: `「〜わけがない」は、はっきりした理由（「一日中休んでいた」）から考えて「絶対に〜はずがない」と強く否定する表現です。「3 にちがいない」は肯定の強い推量なので前の文（「休んでいたのだから」）と逆になります。「1 ばかりだ」は悪化などの進行、「2 ほかはない」は「〜しかない」です。`
+      },
+      {
+        id: 5,
+        section: 1,
+        sectionLabel: `問題1・空欄補充`,
+        targetLabel: `目安：20〜30秒`,
+        warnSec: 25,
+        overSec: 30,
+        instruction: `つぎの<ruby>文<rt>ぶん</rt></ruby>の（　）に<ruby>入<rt>い</rt></ruby>れるのに<ruby>最<rt>もっと</rt></ruby>もよいものを、１・２・３・４から<ruby>一<rt>ひと</rt></ruby>つえらびなさい。`,
+        stem: `けさは<ruby>目覚<rt>めざ</rt></ruby>まし<ruby>時計<rt>とけい</rt></ruby>が<ruby>鳴<rt>な</rt></ruby>らなかったので、<ruby>朝<rt>あさ</rt></ruby>ごはんを<ruby>食<rt>た</rt></ruby>べ（　）<ruby>家<rt>いえ</rt></ruby>を<ruby>出<rt>で</rt></ruby>た。`,
+        choices: [
+          `ながら`,
+          `たまま`,
+          `ずに`,
+          `そうに`
+        ],
+        correct: 2,
+        grammar: `〜ずに`,
+        explanation: `「動詞ない形（ない→ず）＋ずに」は「〜しないで」という意味の書き言葉・少しかたい表現です。「する」は「せずに」になる点もテスト頻出です。「1 ながら」は同時動作（「食べながら」は意味が違う）、「2 たまま」と「4 そうに」は「食べ」に形がつながりません。`
+      },
+      {
+        id: 6,
+        section: 1,
+        sectionLabel: `問題1・空欄補充`,
+        targetLabel: `目安：20〜30秒`,
+        warnSec: 25,
+        overSec: 30,
+        instruction: `つぎの<ruby>文<rt>ぶん</rt></ruby>の（　）に<ruby>入<rt>い</rt></ruby>れるのに<ruby>最<rt>もっと</rt></ruby>もよいものを、１・２・３・４から<ruby>一<rt>ひと</rt></ruby>つえらびなさい。`,
+        stem: `こんなに<ruby>電車<rt>でんしゃ</rt></ruby>が<ruby>混<rt>こ</rt></ruby>んでいるなら、<ruby>一本<rt>いっぽん</rt></ruby><ruby>早<rt>はや</rt></ruby>い<ruby>電車<rt>でんしゃ</rt></ruby>に<ruby>乗<rt>の</rt></ruby>れ（　）と<ruby>後悔<rt>こうかい</rt></ruby>している。`,
+        choices: [
+          `ばいいのに`,
+          `ばよかった`,
+          `てみれば`,
+          `てもよかった`
+        ],
+        correct: 1,
+        grammar: `〜ばよかった`,
+        explanation: `「動詞のば形＋よかった」は、過去の自分の行動を振り返って「そうすればよかったのに（後悔）」を表す表現です。文末の「〜と後悔している」が決定的なヒントです。「1 ばいいのに」は主に他人の行動や現状への不満・おすすめに使い、「後悔している」とは結びつきにくいです。「4 てもよかった」は許可・許容の意味になります。`
+      },
+      {
+        id: 7,
+        section: 1,
+        sectionLabel: `問題1・空欄補充`,
+        targetLabel: `目安：20〜30秒`,
+        warnSec: 25,
+        overSec: 30,
+        instruction: `つぎの<ruby>文<rt>ぶん</rt></ruby>の（　）に<ruby>入<rt>い</rt></ruby>れるのに<ruby>最<rt>もっと</rt></ruby>もよいものを、１・２・３・４から<ruby>一<rt>ひと</rt></ruby>つえらびなさい。`,
+        stem: `ふるさとを<ruby>離<rt>はな</rt></ruby>れて<ruby>暮<rt>く</rt></ruby>らす<ruby>留学生<rt>りゅうがくせい</rt></ruby>（　）、お<ruby>正月<rt>しょうがつ</rt></ruby>に<ruby>家族<rt>かぞく</rt></ruby>と<ruby>電話<rt>でんわ</rt></ruby>で<ruby>話<rt>はな</rt></ruby>すことは<ruby>大<rt>おお</rt></ruby>きな<ruby>楽<rt>たの</rt></ruby>しみだ。`,
+        choices: [
+          `に<ruby>対<rt>たい</rt></ruby>して`,
+          `について`,
+          `によって`,
+          `にとって`
+        ],
+        correct: 3,
+        grammar: `〜にとって`,
+        explanation: `「（人・組織）＋にとって」は、「〜の立場から見ると／〜にとっては」という評価・判断の基準を表します。後ろに「大切だ・必要だ・楽しみだ」などの評価が来ます。「1 に対して」は対象に向けた態度・対比、「2 について」は話題（「〜のことを」）、「3 によって」は手段・原因・違いを表します。`
+      },
+      {
+        id: 8,
+        section: 1,
+        sectionLabel: `問題1・空欄補充`,
+        targetLabel: `目安：20〜30秒`,
+        warnSec: 25,
+        overSec: 30,
+        instruction: `つぎの<ruby>文<rt>ぶん</rt></ruby>の（　）に<ruby>入<rt>い</rt></ruby>れるのに<ruby>最<rt>もっと</rt></ruby>もよいものを、１・２・３・４から<ruby>一<rt>ひと</rt></ruby>つえらびなさい。`,
+        stem: `<ruby>駅前<rt>えきまえ</rt></ruby>に<ruby>新<rt>あたら</rt></ruby>しいマンションが<ruby>建<rt>た</rt></ruby>ってから、<ruby>朝<rt>あさ</rt></ruby>の<ruby>道<rt>みち</rt></ruby>は<ruby>混<rt>こ</rt></ruby>む（　）。`,
+        choices: [
+          `<ruby>一方<rt>いっぽう</rt></ruby>だ`,
+          `ものだ`,
+          `はずだ`,
+          `せいだ`
+        ],
+        correct: 0,
+        grammar: `〜一方だ`,
+        explanation: `「変化を表す動詞の辞書形＋一方だ」は、「ますますその状態が進んでいく」という意味を表します（例：増える一方だ、悪くなる一方だ）。「2 ものだ」は一般的な常識や過去の習慣、「3 はずだ」は根拠のある予想、「4 せいだ」は理由を表すので文末に合いません。`
+      },
+      {
+        id: 9,
+        section: 1,
+        sectionLabel: `問題1・空欄補充`,
+        targetLabel: `目安：20〜30秒`,
+        warnSec: 25,
+        overSec: 30,
+        instruction: `つぎの<ruby>文<rt>ぶん</rt></ruby>の（　）に<ruby>入<rt>い</rt></ruby>れるのに<ruby>最<rt>もっと</rt></ruby>もよいものを、１・２・３・４から<ruby>一<rt>ひと</rt></ruby>つえらびなさい。`,
+        stem: `<ruby>終電<rt>しゅうでん</rt></ruby>に<ruby>乗<rt>の</rt></ruby>り<ruby>遅<rt>おく</rt></ruby>れてしまったし、タクシー<ruby>代<rt>だい</rt></ruby>もないので、<ruby>家<rt>いえ</rt></ruby>まで<ruby>歩<rt>ある</rt></ruby>いて<ruby>帰<rt>かえ</rt></ruby>る（　）。`,
+        choices: [
+          `ことはない`,
+          `にちがいない`,
+          `しかない`,
+          `わけがない`
+        ],
+        correct: 2,
+        grammar: `〜しかない`,
+        explanation: `「動詞の辞書形＋しかない」は、「ほかにできる方法がないので、それをするしかない」という諦めや決心を表します。「1 ことはない」は「〜する必要はない」、「2 にちがいない」は推量、「4 わけがない」は強い否定です。`
+      },
+      {
+        id: 10,
+        section: 1,
+        sectionLabel: `問題1・空欄補充`,
+        targetLabel: `目安：20〜30秒`,
+        warnSec: 25,
+        overSec: 30,
+        instruction: `つぎの<ruby>文<rt>ぶん</rt></ruby>の（　）に<ruby>入<rt>い</rt></ruby>れるのに<ruby>最<rt>もっと</rt></ruby>もよいものを、１・２・３・４から<ruby>一<rt>ひと</rt></ruby>つえらびなさい。`,
+        stem: `<ruby>昨夜<rt>さくや</rt></ruby>は<ruby>疲<rt>つか</rt></ruby>れていて、<ruby>部屋<rt>へや</rt></ruby>の<ruby>電気<rt>でんき</rt></ruby>をつけた（　）ソファーで<ruby>眠<rt>ねむ</rt></ruby>ってしまった。`,
+        choices: [
+          `まま`,
+          `ばかり`,
+          `ところ`,
+          `ほど`
+        ],
+        correct: 0,
+        grammar: `〜まま`,
+        explanation: `「動詞のた形＋まま」は、普通なら変えるべき状態を「変えないで（ずっとその状態で）次のことをする」という意味を表します。「2 ばかり」は「〜たばかり（直後）」、「3 ところ」は「〜たところ（完了直後）」、「4 ほど」は程度を表し、後ろの「眠ってしまった」につながりません。`
+      },
+      {
+        id: 11,
+        section: 1,
+        sectionLabel: `問題1・空欄補充`,
+        targetLabel: `目安：20〜30秒`,
+        warnSec: 25,
+        overSec: 30,
+        instruction: `つぎの<ruby>文<rt>ぶん</rt></ruby>の（　）に<ruby>入<rt>い</rt></ruby>れるのに<ruby>最<rt>もっと</rt></ruby>もよいものを、１・２・３・４から<ruby>一<rt>ひと</rt></ruby>つえらびなさい。`,
+        stem: `（<ruby>会議<rt>かいぎ</rt></ruby>の<ruby>始<rt>はじ</rt></ruby>めに）<br><ruby>田中<rt>たなか</rt></ruby>「それでは、<ruby>本日<rt>ほんじつ</rt></ruby>の<ruby>資料<rt>しりょう</rt></ruby>について、<ruby>私<rt>わたし</rt></ruby>から<ruby>説明<rt>せつめい</rt></ruby>（　）。」`,
+        choices: [
+          `おっしゃいます`,
+          `させていただきます`,
+          `なさいます`,
+          `くださいます`
+        ],
+        correct: 1,
+        grammar: `〜させていただきます（敬語）`,
+        explanation: `「私から」という自分の動作なので、謙譲語を選びます。「（さ）せていただきます」は、相手の許可を得て自分が丁寧に行うときに使うN3の重要敬語です。「1 おっしゃいます」「3 なさいます」「4 くださいます」はいずれも相手を高める尊敬語なので、「私から」には使えません。`
+      },
+      {
+        id: 12,
+        section: 1,
+        sectionLabel: `問題1・空欄補充`,
+        targetLabel: `目安：20〜30秒`,
+        warnSec: 25,
+        overSec: 30,
+        instruction: `つぎの<ruby>文<rt>ぶん</rt></ruby>の（　）に<ruby>入<rt>い</rt></ruby>れるのに<ruby>最<rt>もっと</rt></ruby>もよいものを、１・２・３・４から<ruby>一<rt>ひと</rt></ruby>つえらびなさい。`,
+        stem: `<ruby>兄<rt>あに</rt></ruby>は<ruby>自分<rt>じぶん</rt></ruby>では<ruby>全然<rt>ぜんぜん</rt></ruby><ruby>料理<rt>りょうり</rt></ruby>をしない（　）、<ruby>私<rt>わたし</rt></ruby>が<ruby>作<rt>つく</rt></ruby>った<ruby>料理<rt>りょうり</rt></ruby>にはいつも<ruby>文句<rt>もんく</rt></ruby>を<ruby>言<rt>い</rt></ruby>う。`,
+        choices: [
+          `おかげで`,
+          `ために`,
+          `かわりに`,
+          `くせに`
+        ],
+        correct: 3,
+        grammar: `〜くせに`,
+        explanation: `「〜くせに」は「〜のに」と同じ逆接ですが、話し手の不満や批判（「ちょっとひどい・おかしい」）の気持ちが強く入ります。目上の人には使いません。「1 おかげで」と「2 ために」は原因・理由、「3 かわりに」は交代・対比を表し、「料理をしない」と「文句を言う」の矛盾に合いません。`
+      },
+      {
+        id: 13,
+        section: 1,
+        sectionLabel: `問題1・空欄補充`,
+        targetLabel: `目安：20〜30秒`,
+        warnSec: 25,
+        overSec: 30,
+        instruction: `つぎの<ruby>文<rt>ぶん</rt></ruby>の（　）に<ruby>入<rt>い</rt></ruby>れるのに<ruby>最<rt>もっと</rt></ruby>もよいものを、１・２・３・４から<ruby>一<rt>ひと</rt></ruby>つえらびなさい。`,
+        stem: `（アルバイト<ruby>先<rt>さき</rt></ruby>で）<br><ruby>佐藤<rt>さとう</rt></ruby>「<ruby>店長<rt>てんちょう</rt></ruby>、すみません。<ruby>来週<rt>らいしゅう</rt></ruby>のシフトなんですが、<ruby>火曜日<rt>かようび</rt></ruby>と<ruby>水曜日<rt>すいようび</rt></ruby>を<ruby>代<rt>か</rt></ruby>わって（　）。」<br><ruby>店長<rt>てんちょう</rt></ruby>「いいよ、ほかの<ruby>人<rt>ひと</rt></ruby>に<ruby>聞<rt>き</rt></ruby>いてみるね。」`,
+        choices: [
+          `あげてもいいですか`,
+          `おいてもいいですか`,
+          `もらってもいいですか`,
+          `しまってもいいですか`
+        ],
+        correct: 2,
+        grammar: `〜てもらってもいいですか`,
+        explanation: `相手にお願いするときは「〜てもらってもいいですか」（〜ていただけますか の少し親しい表現）を使います。店長の返事「ほかの人に聞いてみるね」も依頼への返答です。「1 あげてもいいですか」は自分が相手にしてあげる意味になり不自然。「2 おいても」「4 しまっても」は依頼になりません。`
+      },
+      // === 問題3・文章の文法 ===
+      {
+        id: 14,
+        section: 3,
+        sectionLabel: `問題3・文章の文法`,
+        targetLabel: `目安：全体5〜7分（1問約1分）`,
+        warnSec: 50,
+        overSec: 70,
+        instruction: `<ruby>文章全体<rt>ぶんしょうぜんたい</rt></ruby>の<ruby>内容<rt>ないよう</rt></ruby>を<ruby>考<rt>かんが</rt></ruby>えて、［14］に<ruby>入<rt>はい</rt></ruby>る<ruby>最<rt>もっと</rt></ruby>もよいものを１・２・３・４から<ruby>一<rt>ひと</rt></ruby>つえらびなさい。`,
+        stem: `<ruby>最初<rt>さいしょ</rt></ruby>は「<ruby>失敗<rt>しっぱい</rt></ruby>を<ruby>思<rt>おも</rt></ruby>い<ruby>出<rt>だ</rt></ruby>すのはいやだな」と<ruby>思<rt>おも</rt></ruby>いました。［14］、だまされたと<ruby>思<rt>おも</rt></ruby>って<ruby>一<rt>いっ</rt></ruby>か<ruby>月<rt>げつ</rt></ruby>だけ<ruby>続<rt>つづ</rt></ruby>けてみることにしました。`,
+        choices: [
+          `つまり`,
+          `それに`,
+          `それでも`,
+          `だから`
+        ],
+        correct: 2,
+        grammar: `接続詞：それでも`,
+        explanation: `前の文が「失敗を思い出すのはいやだ（マイナス）」、後ろの文が「続けてみることにした（実行）」なので、「いやだったけれど、それでも」と逆接でつなぐ「3 それでも」が正解です。「1 つまり」は言い換え、「2 それに」は付け加え、「4 だから」は順接（理由→結果）なので、気持ちと行動が逆になっているこの場所には入りません。`
+      },
+      {
+        id: 15,
+        section: 3,
+        sectionLabel: `問題3・文章の文法`,
+        targetLabel: `目安：全体5〜7分（1問約1分）`,
+        warnSec: 50,
+        overSec: 70,
+        instruction: `<ruby>文章全体<rt>ぶんしょうぜんたい</rt></ruby>の<ruby>内容<rt>ないよう</rt></ruby>を<ruby>考<rt>かんが</rt></ruby>えて、［15］に<ruby>入<rt>はい</rt></ruby>る<ruby>最<rt>もっと</rt></ruby>もよいものを１・２・３・４から<ruby>一<rt>ひと</rt></ruby>つえらびなさい。`,
+        stem: `たとえば、「<ruby>問題<rt>もんだい</rt></ruby>の<ruby>条件<rt>じょうけん</rt></ruby>をよく<ruby>確<rt>たし</rt></ruby>かめないで、<ruby>最後<rt>さいご</rt></ruby>まですべての<ruby>問題<rt>もんだい</rt></ruby>を［15］」というふうに、<ruby>具体的<rt>ぐたいてき</rt></ruby>な<ruby>原因<rt>げんいん</rt></ruby>を<ruby>書<rt>か</rt></ruby>きます。`,
+        choices: [
+          `<ruby>解<rt>と</rt></ruby>ききるところだった`,
+          `<ruby>解<rt>と</rt></ruby>ききることができなかった`,
+          `<ruby>解<rt>と</rt></ruby>ききってばかりいた`,
+          `<ruby>解<rt>と</rt></ruby>ききることにした`
+        ],
+        correct: 1,
+        grammar: `〜きる（文脈に合う動詞表現）`,
+        explanation: `「〜きる」は「最後まで全部やり終える」という意味です。「失敗ノートに具体的な原因を書く」という文脈なので、「最後まで解ききることができなかった」がぴったり合います。「1 〜ところだった」は「危うく〜するところだった」、「3 〜てばかりいた」は繰り返し、「4 〜ことにした」は決定を表し、失敗の原因になりません。`
+      },
+      {
+        id: 16,
+        section: 3,
+        sectionLabel: `問題3・文章の文法`,
+        targetLabel: `目安：全体5〜7分（1問約1分）`,
+        warnSec: 50,
+        overSec: 70,
+        instruction: `<ruby>文章全体<rt>ぶんしょうぜんたい</rt></ruby>の<ruby>内容<rt>ないよう</rt></ruby>を<ruby>考<rt>かんが</rt></ruby>えて、［16］に<ruby>入<rt>はい</rt></ruby>る<ruby>最<rt>もっと</rt></ruby>もよいものを１・２・３・４から<ruby>一<rt>ひと</rt></ruby>つえらびなさい。`,
+        stem: `このノートを<ruby>続<rt>つづ</rt></ruby>けている［16］、<ruby>自分<rt>じぶん</rt></ruby>の<ruby>変化<rt>へんか</rt></ruby>に<ruby>気<rt>き</rt></ruby>づきました。`,
+        choices: [
+          `ために`,
+          `まえに`,
+          `わりに`,
+          `うちに`
+        ],
+        correct: 3,
+        grammar: `〜うちに`,
+        explanation: `「動詞ている形＋うちに」は、「ある動作や状態を続けている間に、自然と変化が起きた」ことを表します。「続けているうちに、〜に気づいた／〜ようになった」は定番の組み合わせです。「1 ために」は目的・理由、「2 まえに」は接続の形（辞書形＋まえに）も意味も合いません。「3 わりに」は「〜の基準と比べると」で文脈に合いません。`
+      },
+      {
+        id: 17,
+        section: 3,
+        sectionLabel: `問題3・文章の文法`,
+        targetLabel: `目安：全体5〜7分（1問約1分）`,
+        warnSec: 50,
+        overSec: 70,
+        instruction: `<ruby>文章全体<rt>ぶんしょうぜんたい</rt></ruby>の<ruby>内容<rt>ないよう</rt></ruby>を<ruby>考<rt>かんが</rt></ruby>えて、［17］に<ruby>入<rt>はい</rt></ruby>る<ruby>最<rt>もっと</rt></ruby>もよいものを１・２・３・４から<ruby>一<rt>ひと</rt></ruby>つえらびなさい。`,
+        stem: `また、テストの<ruby>前<rt>まえ</rt></ruby>にこのノートを<ruby>見直<rt>みなお</rt></ruby>すだけで、<ruby>自分<rt>じぶん</rt></ruby>の<ruby>弱点<rt>じゃくてん</rt></ruby>が［17］。`,
+        choices: [
+          `<ruby>見<rt>み</rt></ruby>えてくるのです`,
+          `<ruby>見<rt>み</rt></ruby>えるわけがないのです`,
+          `<ruby>見<rt>み</rt></ruby>せないようにしたのです`,
+          `<ruby>見<rt>み</rt></ruby>てはいけなかったのです`
+        ],
+        correct: 0,
+        grammar: `〜てくる（出現・変化）`,
+        explanation: `「〜てくる」には「今まで見えなかったものが自然に出てくる・わかるようになる」という意味があります。「ノートを見直すだけで弱点が見えてくる」というプラスの効果を説明しています。「2 見えるわけがない」は強い否定、「3 見せないようにした」と「4 見てはいけなかった」は主語や意味がノートの効果と反対になります。`
+      },
+      {
+        id: 18,
+        section: 3,
+        sectionLabel: `問題3・文章の文法`,
+        targetLabel: `目安：全体5〜7分（1問約1分）`,
+        warnSec: 50,
+        overSec: 70,
+        instruction: `<ruby>文章全体<rt>ぶんしょうぜんたい</rt></ruby>の<ruby>内容<rt>ないよう</rt></ruby>を<ruby>考<rt>かんが</rt></ruby>えて、［18］に<ruby>入<rt>はい</rt></ruby>る<ruby>最<rt>もっと</rt></ruby>もよいものを１・２・３・４から<ruby>一<rt>ひと</rt></ruby>つえらびなさい。`,
+        stem: `<ruby>大切<rt>たいせつ</rt></ruby>なのは、<ruby>失敗<rt>しっぱい</rt></ruby>を<ruby>恥<rt>は</rt></ruby>ずかしがってかくすことではなく、そこから<ruby>次<rt>つぎ</rt></ruby>のヒントを<ruby>見<rt>み</rt></ruby>つけること［18］。`,
+        choices: [
+          `ではありませんでした`,
+          `ではないでしょうか`,
+          `になってはいけません`,
+          `というわけでもないのです`
+        ],
+        correct: 1,
+        grammar: `〜ではないでしょうか`,
+        explanation: `文章のまとめで自分の主張をやさしく伝え、読み手に同意を求めるときに「〜（の）ではないでしょうか」をよく使います。「1 ではありませんでした」は過去否定、「3 になってはいけません」は禁止（名詞＋では形も不自然）、「4 というわけでもない」は部分否定で主張になりません。`
+      },
+      // === 問題2・★並び替え ===
+      {
+        id: 19,
+        section: 2,
+        sectionLabel: `問題2・★並び替え`,
+        targetLabel: `目安：30秒〜1分で切り上げ`,
+        warnSec: 30,
+        overSec: 60,
+        instruction: `つぎの<ruby>文<rt>ぶん</rt></ruby>の★に<ruby>入<rt>はい</rt></ruby>る<ruby>最<rt>もっと</rt></ruby>もよいものを、１・２・３・４から<ruby>一<rt>ひと</rt></ruby>つえらびなさい。`,
+        beforeSlots: `<ruby>今朝<rt>けさ</rt></ruby>の<ruby>新聞<rt>しんぶん</rt></ruby>`,
+        afterSlots: `そうだ。`,
+        choices: [
+          `<ruby>新<rt>あたら</rt></ruby>しいビルの`,
+          `によると`,
+          `<ruby>工事<rt>こうじ</rt></ruby>が<ruby>始<rt>はじ</rt></ruby>まる`,
+          `<ruby>駅前<rt>えきまえ</rt></ruby>で`
+        ],
+        order: [1, 3, 0, 2],
+        correct: 0,
+        grammar: `〜によると〜そうだ`,
+        explanation: `「今朝の新聞 → ②によると → ④駅前で → ★①新しいビルの → ③工事が始まる そうだ。」。まず「今朝の新聞＋によると」（伝聞の情報源）を1番目に固定し、文末の「そうだ」の前には普通形「工事が始まる」を4番目に固定します。残る「駅前で」と「新しいビルの」は、「新しいビルの＋工事」のつながりから「駅前で → 新しいビルの」の順になります。【戦略チェック】「によると」と「そうだ」のセットが見えれば15秒で解けます。もし語順がすぐ浮かばないときは、30秒でいったんマークして次に進む練習をしましょう。`
+      },
+      {
+        id: 20,
+        section: 2,
+        sectionLabel: `問題2・★並び替え`,
+        targetLabel: `目安：30秒〜1分で切り上げ`,
+        warnSec: 30,
+        overSec: 60,
+        instruction: `つぎの<ruby>文<rt>ぶん</rt></ruby>の★に<ruby>入<rt>はい</rt></ruby>る<ruby>最<rt>もっと</rt></ruby>もよいものを、１・２・３・４から<ruby>一<rt>ひと</rt></ruby>つえらびなさい。`,
+        beforeSlots: `<ruby>外国<rt>がいこく</rt></ruby>で`,
+        afterSlots: `<ruby>気<rt>き</rt></ruby>がついた。`,
+        choices: [
+          `<ruby>親<rt>おや</rt></ruby>のありがたさに`,
+          `はじめて`,
+          `<ruby>生活<rt>せいかつ</rt></ruby>して`,
+          `<ruby>一人<rt>ひとり</rt></ruby>で`
+        ],
+        order: [3, 2, 1, 0],
+        correct: 1,
+        grammar: `〜てはじめて`,
+        explanation: `「外国で → ④一人で → ③生活して → ★②はじめて → ①親のありがたさに 気がついた。」。「〜てはじめて（〜してからやっと分かった）」の文型を見つけます。「生活して → はじめて」が必ずセットになり、「一人で」が「生活して」を修飾し、「親のありがたさに」が「気がついた」につながります。【戦略チェック】「て形＋はじめて」というN3重要文型に気づくのがカギ。形が分からないまま1分以上悩みそうなら、絶対に飛ばすルールを発動します。`
+      },
+      {
+        id: 21,
+        section: 2,
+        sectionLabel: `問題2・★並び替え`,
+        targetLabel: `目安：30秒〜1分で切り上げ`,
+        warnSec: 30,
+        overSec: 60,
+        instruction: `つぎの<ruby>文<rt>ぶん</rt></ruby>の★に<ruby>入<rt>はい</rt></ruby>る<ruby>最<rt>もっと</rt></ruby>もよいものを、１・２・３・４から<ruby>一<rt>ひと</rt></ruby>つえらびなさい。`,
+        beforeSlots: `あしたは<ruby>会議室<rt>かいぎしつ</rt></ruby>が`,
+        afterSlots: `ことになった。`,
+        choices: [
+          `<ruby>使<rt>つか</rt></ruby>えない`,
+          `かわりに`,
+          `この<ruby>部屋<rt>へや</rt></ruby>を`,
+          `<ruby>使<rt>つか</rt></ruby>う`
+        ],
+        order: [0, 1, 2, 3],
+        correct: 2,
+        grammar: `〜かわりに`,
+        explanation: `「あしたは会議室が → ①使えない → ②かわりに → ★③この部屋を → ④使う ことになった。」。「会議室が」の後ろには自動詞・可能否定の「使えない」が来ます。次に「使えない＋かわりに」とつなぎ、後ろは「この部屋を＋使う＋ことになった」と決まります。【戦略チェック】「会議室が」の助詞「が」と、「この部屋を」の助詞「を」を見分けると、迷わず一本の語順に決まります。`
+      },
+      {
+        id: 22,
+        section: 2,
+        sectionLabel: `問題2・★並び替え`,
+        targetLabel: `目安：30秒〜1分で切り上げ`,
+        warnSec: 30,
+        overSec: 60,
+        instruction: `つぎの<ruby>文<rt>ぶん</rt></ruby>の★に<ruby>入<rt>はい</rt></ruby>る<ruby>最<rt>もっと</rt></ruby>もよいものを、１・２・３・４から<ruby>一<rt>ひと</rt></ruby>つえらびなさい。`,
+        beforeSlots: `<ruby>高<rt>たか</rt></ruby>い<ruby>店<rt>みせ</rt></ruby>`,
+        afterSlots: `<ruby>限<rt>かぎ</rt></ruby>らない。`,
+        choices: [
+          `とは`,
+          `おいしい`,
+          `だからといって`,
+          `<ruby>料理<rt>りょうり</rt></ruby>が`
+        ],
+        order: [2, 3, 1, 0],
+        correct: 1,
+        grammar: `〜からといって〜とは限らない`,
+        explanation: `「高い店 → ③だからといって → ④料理が → ★②おいしい → ①とは 限らない。」。「〜からといって〜とは限らない（＝〜でも、いつもそうだとは言えない）」の決まった組み合わせです。「高い店＋だからといって」が1番目、「とは＋限らない」が4番目に固定されます。【戦略チェック】問題2は「最初（1番目）」と「最後（4番目）」を先に固めてから、残りの2つ（2番目と3番目）を並べると30秒以内で解けます。`
+      },
+      {
+        id: 23,
+        section: 2,
+        sectionLabel: `問題2・★並び替え`,
+        targetLabel: `目安：30秒〜1分で切り上げ`,
+        warnSec: 30,
+        overSec: 60,
+        instruction: `つぎの<ruby>文<rt>ぶん</rt></ruby>の★に<ruby>入<rt>はい</rt></ruby>る<ruby>最<rt>もっと</rt></ruby>もよいものを、１・２・３・４から<ruby>一<rt>ひと</rt></ruby>つえらびなさい。`,
+        beforeSlots: `<ruby>先生<rt>せんせい</rt></ruby>に`,
+        afterSlots: `<ruby>言<rt>い</rt></ruby>われた。`,
+        choices: [
+          `ように`,
+          `<ruby>次<rt>つぎ</rt></ruby>の`,
+          `テストまでに`,
+          `<ruby>漢字<rt>かんじ</rt></ruby>を<ruby>覚<rt>おぼ</rt></ruby>えてくる`
+        ],
+        order: [1, 2, 3, 0],
+        correct: 3,
+        grammar: `〜ように言われた`,
+        explanation: `「先生に → ②次の → ③テストまでに → ★④漢字を覚えてくる → ①ように 言われた。」。文末の「言われた」の前は指示・依頼の間接話法「〜ように言われた」なので、「ように」が4番目。「次の＋テストまでに」が時間のまとまり、「漢字を覚えてくる」が「ように」につながります。【戦略チェック】最終問題でも焦らず、もし迷ったら必ずどれか1つマークを付けてから全体の見直し（残り2分）に入りましょう！`
+      }
+    ];
+
+    // App State
+    const QUIZ_VERSION = 'n3-mock-failure-note-v1';
+    const appState = {
+      mode: 'solve',           // 'solve' | 'review' | 'list'
+      currentIndex: 0,         // 0..22
+      answers: {},             // { [id]: choiceIndex }
+      flagged: {},             // { [id]: true }
+      revealed: {},            // { [id]: true } when instantExplain is false
+      reviewAnswers: {},       // { [id]: choiceIndex } during review drill
+      reviewIndex: 0,
+      reviewFilter: 'wrong',   // 'wrong' | 'flagged' | 'all'
+      listFilter: 'all',       // 'all' | '1' | '3' | '2' | 'wrong'
+      rubyEnabled: true,
+      instantExplain: true,
+      passageExpanded: false,
+      qMapOpen: false,
+      strategyOpen: false
+    };
+
+    let timerSeconds = 0;
+    let timerPaused = false;
+    let timerInterval = null;
+
+    // Persistence helpers via notebookAppApi
+    async function loadPersistedState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            if (saved.quizVersion !== QUIZ_VERSION) {
+              if (typeof saved.rubyEnabled === 'boolean') appState.rubyEnabled = saved.rubyEnabled;
+              if (typeof saved.instantExplain === 'boolean') appState.instantExplain = saved.instantExplain;
+              return;
+            }
+            if (typeof saved.currentIndex === 'number' && saved.currentIndex >= 0 && saved.currentIndex < QUESTIONS.length) {
+              appState.currentIndex = saved.currentIndex;
+            }
+            if (saved.answers && typeof saved.answers === 'object') appState.answers = saved.answers;
+            if (saved.flagged && typeof saved.flagged === 'object') appState.flagged = saved.flagged;
+            if (saved.revealed && typeof saved.revealed === 'object') appState.revealed = saved.revealed;
+            if (saved.reviewAnswers && typeof saved.reviewAnswers === 'object') appState.reviewAnswers = saved.reviewAnswers;
+            if (typeof saved.rubyEnabled === 'boolean') appState.rubyEnabled = saved.rubyEnabled;
+            if (typeof saved.instantExplain === 'boolean') appState.instantExplain = saved.instantExplain;
+            if (typeof saved.mode === 'string' && ['solve', 'review', 'list'].includes(saved.mode)) {
+              appState.mode = saved.mode;
+            }
+          }
+        }
+      } catch (e) {
+        // Ignore persistence errors in standalone preview
+      }
+    }
+
+    async function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+          await window.notebookAppApi.setAppState({
+            quizVersion: QUIZ_VERSION,
+            mode: appState.mode,
+            currentIndex: appState.currentIndex,
+            answers: appState.answers,
+            flagged: appState.flagged,
+            revealed: appState.revealed,
+            reviewAnswers: appState.reviewAnswers,
+            rubyEnabled: appState.rubyEnabled,
+            instantExplain: appState.instantExplain
+          });
+        }
+      } catch (e) {
+        // Ignore persistence errors
+      }
+    }
+
+    // Timer logic
+    function startQuestionTimer() {
+      if (timerInterval) clearInterval(timerInterval);
+      timerSeconds = 0;
+      timerPaused = false;
+      updateTimerDisplay();
+      timerInterval = setInterval(function () {
+        if (appState.mode !== 'solve' || timerPaused) return;
+        const q = QUESTIONS[appState.currentIndex];
+        if (!q || appState.answers[q.id] !== undefined) return;
+        timerSeconds += 1;
+        updateTimerDisplay();
+      }, 1000);
+    }
+
+    function toggleTimerPause() {
+      timerPaused = !timerPaused;
+      updateTimerDisplay();
+    }
+
+    function updateTimerDisplay() {
+      const btn = document.getElementById('btn-timer');
+      const nudge = document.getElementById('pace-nudge');
+      const q = QUESTIONS[appState.currentIndex];
+      if (!btn || !q) return;
+
+      const mins = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
+      const secs = String(timerSeconds % 60).padStart(2, '0');
+      const suffix = timerPaused ? ' (停止中)' : '';
+      btn.textContent = mins + ':' + secs + suffix;
+
+      const isAnswered = appState.answers[q.id] !== undefined;
+      if (isAnswered) {
+        btn.setAttribute('data-level', 'normal');
+        if (nudge) nudge.classList.add('hidden');
+        return;
+      }
+
+      if (timerSeconds >= q.overSec) {
+        btn.setAttribute('data-level', 'over');
+        if (nudge) {
+          nudge.classList.remove('hidden');
+          if (q.section === 2) {
+            nudge.textContent = `1分経過！戦略ルール：パニックになる前に、どれか1つマークしてすぐ次の問題へ進みましょう。`;
+          } else if (q.section === 1) {
+            nudge.textContent = `30秒経過：問題1はスピード勝負です。直感で選んでテンポよく次へ進みましょう。`;
+          } else {
+            nudge.textContent = `1分10秒経過：問題3は全体で5〜7分が目安です。流れを意識して次へ進みましょう。`;
+          }
+        }
+      } else if (timerSeconds >= q.warnSec) {
+        btn.setAttribute('data-level', 'warn');
+        if (nudge) {
+          nudge.classList.remove('hidden');
+          if (q.section === 2) {
+            nudge.textContent = `30秒経過：迷ったら深追い注意！1分までにどれか1つマークする準備をしましょう。`;
+          } else {
+            nudge.classList.add('hidden');
+          }
+        }
+      } else {
+        btn.setAttribute('data-level', 'normal');
+        if (nudge) nudge.classList.add('hidden');
+      }
+    }
+
+    // Preferences
+    function toggleRuby() {
+      appState.rubyEnabled = !appState.rubyEnabled;
+      applyPreferences();
+      persistState();
+    }
+
+    function toggleInstantExplain() {
+      appState.instantExplain = !appState.instantExplain;
+      applyPreferences();
+      renderAll();
+      persistState();
+    }
+
+    function applyPreferences() {
+      const root = document.getElementById('app-root');
+      const btnRuby = document.getElementById('btn-ruby');
+      const btnInstant = document.getElementById('btn-instant');
+      if (root) {
+        if (appState.rubyEnabled) root.classList.remove('no-ruby');
+        else root.classList.add('no-ruby');
+      }
+      if (btnRuby) {
+        btnRuby.setAttribute('aria-pressed', String(appState.rubyEnabled));
+        btnRuby.textContent = appState.rubyEnabled ? `ふりがな：ON` : `ふりがな：OFF`;
+      }
+      if (btnInstant) {
+        btnInstant.setAttribute('aria-pressed', String(appState.instantExplain));
+        btnInstant.textContent = appState.instantExplain ? `すぐ解説：ON` : `すぐ解説：OFF`;
+      }
+    }
+
+    function toggleStrategyNote() {
+      appState.strategyOpen = !appState.strategyOpen;
+      const details = document.getElementById('strategy-details');
+      const btn = document.getElementById('btn-strategy-toggle');
+      if (details) details.classList.toggle('hidden', !appState.strategyOpen);
+      if (btn) {
+        btn.setAttribute('aria-expanded', String(appState.strategyOpen));
+        btn.textContent = appState.strategyOpen ? `時間配分のコツを閉じる` : `時間配分のコツを見る`;
+      }
+    }
+
+    function toggleQuestionMap() {
+      appState.qMapOpen = !appState.qMapOpen;
+      const grid = document.getElementById('q-map-grid');
+      const btn = document.getElementById('btn-toggle-qmap');
+      if (grid) grid.classList.toggle('hidden', !appState.qMapOpen);
+      if (btn) {
+        btn.setAttribute('aria-expanded', String(appState.qMapOpen));
+        btn.textContent = appState.qMapOpen ? `問題番号マップを閉じる` : `問題番号マップを開く`;
+      }
+    }
+
+    // Mode Switching (preserves all answers & currentIndex!)
+    function switchMode(newMode) {
+      appState.mode = newMode;
+      renderAll();
+      persistState();
+    }
+
+    function jumpToQuestion(index) {
+      if (index < 0 || index >= QUESTIONS.length) return;
+      appState.currentIndex = index;
+      appState.mode = 'solve';
+      startQuestionTimer();
+      renderAll();
+      persistState();
+    }
+
+    function jumpToSection(sectionNum) {
+      const idx = QUESTIONS.findIndex(function (q) { return q.section === sectionNum; });
+      if (idx !== -1) jumpToQuestion(idx);
+    }
+
+    function moveQuestion(delta) {
+      const next = appState.currentIndex + delta;
+      if (next >= 0 && next < QUESTIONS.length) {
+        appState.currentIndex = next;
+        startQuestionTimer();
+        renderAll();
+        persistState();
+      } else if (next >= QUESTIONS.length) {
+        switchMode('review');
+      }
+    }
+
+    // Answer & Flag Handlers
+    function selectChoice(choiceIdx) {
+      const q = QUESTIONS[appState.currentIndex];
+      if (!q) return;
+      appState.answers[q.id] = choiceIdx;
+      renderAll();
+      persistState();
+    }
+
+    function skipAndMarkCurrent() {
+      const q = QUESTIONS[appState.currentIndex];
+      if (!q) return;
+      if (appState.answers[q.id] === undefined) {
+        appState.answers[q.id] = 0; // Mark placeholder 1 per strategy ("どれか1つマークしてすぐ次へ")
+      }
+      appState.flagged[q.id] = true;
+      if (appState.currentIndex < QUESTIONS.length - 1) {
+        appState.currentIndex += 1;
+        startQuestionTimer();
+        renderAll();
+        persistState();
+      } else {
+        switchMode('review');
+      }
+    }
+
+    function revealCurrentExplain() {
+      const q = QUESTIONS[appState.currentIndex];
+      if (!q) return;
+      appState.revealed[q.id] = true;
+      renderAll();
+      persistState();
+    }
+
+    function toggleFlagCurrent() {
+      const q = QUESTIONS[appState.currentIndex];
+      if (!q) return;
+      if (appState.flagged[q.id]) {
+        delete appState.flagged[q.id];
+      } else {
+        appState.flagged[q.id] = true;
+      }
+      renderAll();
+      persistState();
+    }
+
+    function togglePassageExpand() {
+      appState.passageExpanded = !appState.passageExpanded;
+      const body = document.getElementById('m3-passage-body');
+      const btn = document.getElementById('btn-passage-expand');
+      if (body) body.classList.toggle('is-expanded', appState.passageExpanded);
+      if (btn) btn.textContent = appState.passageExpanded ? `本文を折りたたむ` : `本文を広げる`;
+    }
+
+    // Helper: format Mondai 2 assembled sentence HTML
+    function buildMondai2AssembledHtml(q) {
+      const parts = q.order.map(function (choiceIdx) {
+        const text = q.choices[choiceIdx];
+        if (choiceIdx === q.correct) {
+          return `<span class="star-highlight">★ ${text}</span>`;
+        }
+        return `<span>${text}</span>`;
+      });
+      return `${q.beforeSlots} ${parts.join(' ')} ${q.afterSlots}`;
+    }
+
+    // Helper: stats computation
+    function getStats() {
+      let answered = 0;
+      let correct = 0;
+      const wrongIds = [];
+      const flaggedIds = [];
+      const bySec = {
+        1: { total: 13, answered: 0, correct: 0 },
+        3: { total: 5, answered: 0, correct: 0 },
+        2: { total: 5, answered: 0, correct: 0 }
+      };
+
+      QUESTIONS.forEach(function (q) {
+        const ans = appState.answers[q.id];
+        if (appState.flagged[q.id]) flaggedIds.push(q.id);
+        if (ans !== undefined) {
+          answered += 1;
+          bySec[q.section].answered += 1;
+          if (ans === q.correct) {
+            correct += 1;
+            bySec[q.section].correct += 1;
+          } else {
+            wrongIds.push(q.id);
+          }
+        }
+      });
+
+      return {
+        total: QUESTIONS.length,
+        answered: answered,
+        correct: correct,
+        rate: answered > 0 ? Math.round((correct / answered) * 100) : null,
+        wrongIds: wrongIds,
+        flaggedIds: flaggedIds,
+        bySec: bySec
+      };
+    }
+
+    // Render Header / Tabs / Return Banners
+    function renderNavigationState() {
+      const stats = getStats();
+      const q = QUESTIONS[appState.currentIndex];
+      const solveSub = document.getElementById('tab-solve-sub');
+      const reviewSub = document.getElementById('tab-review-sub');
+      const tabSolve = document.getElementById('tab-solve');
+      const tabReview = document.getElementById('tab-review');
+      const tabList = document.getElementById('tab-list');
+
+      if (solveSub) solveSub.textContent = `Q${q.id} / ${stats.total}`;
+      if (reviewSub) {
+        if (stats.wrongIds.length > 0) {
+          reviewSub.textContent = `要復習 ${stats.wrongIds.length}問`;
+        } else if (stats.answered > 0) {
+          reviewSub.textContent = `正答率 ${stats.rate}%`;
+        } else {
+          reviewSub.textContent = `正答率 --%`;
+        }
+      }
+
+      if (tabSolve) tabSolve.setAttribute('aria-selected', String(appState.mode === 'solve'));
+      if (tabReview) tabReview.setAttribute('aria-selected', String(appState.mode === 'review'));
+      if (tabList) tabList.setAttribute('aria-selected', String(appState.mode === 'list'));
+
+      const viewSolve = document.getElementById('view-solve');
+      const viewReview = document.getElementById('view-review');
+      const viewList = document.getElementById('view-list');
+      if (viewSolve) viewSolve.classList.toggle('hidden', appState.mode !== 'solve');
+      if (viewReview) viewReview.classList.toggle('hidden', appState.mode !== 'review');
+      if (viewList) viewList.classList.toggle('hidden', appState.mode !== 'list');
+
+      const retMsg = `現在位置：Q${q.id}（${q.sectionLabel}）｜ 回答済み ${stats.answered} / ${stats.total}問`;
+      const revRet = document.getElementById('review-return-text');
+      const listRet = document.getElementById('list-return-text');
+      if (revRet) revRet.textContent = retMsg;
+      if (listRet) listRet.textContent = retMsg;
+    }
+
+    // Render Solve View
+    function renderSolveView() {
+      const stats = getStats();
+      const q = QUESTIONS[appState.currentIndex];
+      if (!q) return;
+
+      // Section stepper
+      [1, 3, 2].forEach(function (sec) {
+        const btn = document.getElementById('step-sec-' + sec);
+        const meta = document.getElementById('step-meta-' + sec);
+        if (btn) btn.setAttribute('data-active', String(q.section === sec));
+        if (meta) {
+          const s = stats.bySec[sec];
+          const timeText = sec === 1 ? `20〜30秒/問` : (sec === 3 ? `全体5〜7分` : `30秒〜1分で切り上げ`);
+          meta.textContent = `${s.answered}/${s.total}問完了・目安 ${timeText}`;
+        }
+      });
+
+      // Progress bar & Q-map
+      const progText = document.getElementById('progress-summary-text');
+      const progFill = document.getElementById('progress-fill');
+      const qMapGrid = document.getElementById('q-map-grid');
+      if (progText) progText.textContent = `回答済み ${stats.answered} / ${stats.total}問（正解 ${stats.correct}問）`;
+      if (progFill) progFill.style.width = `${Math.round((stats.answered / stats.total) * 100)}%`;
+
+      if (qMapGrid) {
+        qMapGrid.innerHTML = QUESTIONS.map(function (item, idx) {
+          const ans = appState.answers[item.id];
+          let st = 'unanswered';
+          if (ans !== undefined) {
+            if (appState.instantExplain || appState.revealed[item.id]) {
+              st = ans === item.correct ? 'correct' : 'wrong';
+            } else {
+              st = 'answered';
+            }
+          }
+          const isCur = idx === appState.currentIndex;
+          const isFlag = !!appState.flagged[item.id];
+          return `<button type="button" class="q-dot" data-state="${st}" data-current="${isCur}" data-flagged="${isFlag}" onclick="jumpToQuestion(${idx})" aria-label="問題${item.id}">${item.id}</button>`;
+        }).join('');
+      }
+
+      // Card badges and state
+      const card = document.getElementById('solve-card');
+      const badges = document.getElementById('solve-badges');
+      const flagBtn = document.getElementById('btn-flag');
+      const ans = appState.answers[q.id];
+      const isAnswered = ans !== undefined;
+      const showJudge = isAnswered && (appState.instantExplain || appState.revealed[q.id]);
+
+      if (card) {
+        if (showJudge) {
+          card.setAttribute('data-status', ans === q.correct ? 'ok' : 'alert');
+        } else {
+          card.setAttribute('data-status', 'info');
+        }
+      }
+
+      if (badges) {
+        let html = `<span class="chip" data-status="info">Q${q.id} / ${QUESTIONS.length}</span>`;
+        html += `<span class="chip" data-status="info">${q.sectionLabel}</span>`;
+        html += `<span class="chip" data-status="warn">${q.targetLabel}</span>`;
+        if (showJudge) {
+          html += ans === q.correct
+            ? `<span class="chip" data-status="ok">正解</span>`
+            : `<span class="chip" data-status="alert">不正解</span>`;
+        } else if (isAnswered) {
+          html += `<span class="chip" data-status="info">回答済み</span>`;
+        }
+        badges.innerHTML = html;
+      }
+
+      if (flagBtn) {
+        const isFlagged = !!appState.flagged[q.id];
+        flagBtn.setAttribute('aria-pressed', String(isFlagged));
+        flagBtn.textContent = isFlagged ? `★ 見直し中` : `☆ 見直す`;
+      }
+
+      // Body (Specialized for Mondai 1, Mondai 3 split, Mondai 2)
+      const bodyEl = document.getElementById('solve-body');
+      const m3Wrapper = document.getElementById('m3-split-wrapper');
+      if (bodyEl && m3Wrapper) {
+        if (q.section === 3) {
+          bodyEl.classList.add('hidden');
+          bodyEl.innerHTML = '';
+          m3Wrapper.classList.remove('hidden');
+          renderMondai3Split(q, ans, showJudge);
+          setTimeout(function () {
+            const activeBlank = document.querySelector('#m3-passage-body .passage-blank-btn[data-active="true"]');
+            if (activeBlank && typeof activeBlank.scrollIntoView === 'function') {
+              activeBlank.scrollIntoView({ block: 'center', behavior: 'smooth' });
+            }
+          }, 40);
+        } else {
+          m3Wrapper.classList.add('hidden');
+          bodyEl.classList.remove('hidden');
+          bodyEl.innerHTML = q.section === 2
+            ? buildMondai2Html(q, ans, showJudge)
+            : buildMondai1Html(q, ans, showJudge);
+        }
+      }
+
+      // Explanation Box
+      const explainEl = document.getElementById('solve-explain');
+      if (explainEl) {
+        if (showJudge) {
+          const isOk = ans === q.correct;
+          explainEl.classList.remove('hidden');
+          explainEl.setAttribute('data-result', isOk ? 'ok' : 'alert');
+          let extra = '';
+          if (q.section === 2) {
+            extra = `<div class="assembled-sentence">${buildMondai2AssembledHtml(q)}</div>`;
+          }
+          explainEl.innerHTML = `
+            <div class="explain-head">
+              <span>${isOk ? '正解！' : '不正解（正解は ' + (q.correct + 1) + '）'}</span>
+              <span class="chip" data-status="${isOk ? 'ok' : 'info'}">${q.grammar}</span>
+            </div>
+            ${extra}
+            <div>${q.explanation}</div>
+          `;
+        } else {
+          explainEl.classList.add('hidden');
+          explainEl.innerHTML = '';
+        }
+      }
+
+      // Footer buttons
+      const btnPrev = document.getElementById('btn-prev');
+      const btnNext = document.getElementById('btn-next');
+      const btnSkipFlag = document.getElementById('btn-skip-flag');
+      const btnShowExplain = document.getElementById('btn-show-explain');
+
+      if (btnPrev) btnPrev.disabled = appState.currentIndex === 0;
+      if (btnNext) {
+        btnNext.textContent = appState.currentIndex === QUESTIONS.length - 1
+          ? `成績・復習へ →`
+          : `次の問題へ →`;
+      }
+      if (btnSkipFlag) {
+        btnSkipFlag.classList.toggle('hidden', isAnswered);
+        btnSkipFlag.textContent = q.section === 2
+          ? `迷ったので仮マークして次へ`
+          : `後で見直す（次へ）`;
+      }
+      if (btnShowExplain) {
+        const canReveal = isAnswered && !appState.instantExplain && !appState.revealed[q.id];
+        btnShowExplain.classList.toggle('hidden', !canReveal);
+      }
+
+      updateTimerDisplay();
+    }
+
+    function buildChoicesHtml(q, ans, showJudge) {
+      return `<div class="choices-list">${q.choices.map(function (c, idx) {
+        const selected = ans === idx;
+        let judgeAttr = '';
+        if (showJudge) {
+          if (idx === q.correct) judgeAttr = 'correct';
+          else if (selected) judgeAttr = 'wrong';
+        }
+        return `<button type="button" class="choice-btn" data-selected="${selected}" data-judge="${judgeAttr}" onclick="selectChoice(${idx})">
+          <span class="choice-num">${idx + 1}</span>
+          <span>${c}</span>
+        </button>`;
+      }).join('')}</div>`;
+    }
+
+    function buildMondai1Html(q, ans, showJudge) {
+      const filledText = ans !== undefined ? q.choices[ans] : '　';
+      const stemHtml = q.stem.replace('（　）', `<span class="blank-mark">${filledText}</span>`);
+      return `
+        <p class="q-instruction">${q.instruction}</p>
+        <p class="q-stem">${stemHtml}</p>
+        ${buildChoicesHtml(q, ans, showJudge)}
+      `;
+    }
+
+    function buildMondai2Html(q, ans, showJudge) {
+      let slotsHtml = '';
+      if (showJudge) {
+        slotsHtml = `<span class="sort-slots">${q.order.map(function (choiceIdx, pos) {
+          const isStar = pos === 2;
+          return `<span class="sort-slot ${isStar ? 'is-star' : ''}">${choiceIdx + 1}</span>`;
+        }).join('')}</span>`;
+      } else {
+        const starText = ans !== undefined ? String(ans + 1) : '★';
+        slotsHtml = `<span class="sort-slots">
+          <span class="sort-slot">＿</span>
+          <span class="sort-slot">＿</span>
+          <span class="sort-slot is-star">${starText}</span>
+          <span class="sort-slot">＿</span>
+        </span>`;
+      }
+      return `
+        <p class="q-instruction">${q.instruction}</p>
+        <p class="q-stem">${q.beforeSlots}${slotsHtml}${q.afterSlots}</p>
+        ${buildChoicesHtml(q, ans, showJudge)}
+      `;
+    }
+
+    function renderMondai3Split(q, ans, showJudge) {
+      const passageHtml = MONDAI3_PASSAGE.map(function (para) {
+        let html = para.text;
+        [14, 15, 16, 17, 18].forEach(function (blankId) {
+          const idx = QUESTIONS.findIndex(function (item) { return item.id === blankId; });
+          const isActive = q.id === blankId;
+          const blankAns = appState.answers[blankId];
+          const isAnswered = blankAns !== undefined;
+          const label = isAnswered ? `${blankId}: ${QUESTIONS[idx].choices[blankAns]}` : ` ${blankId} `;
+          const btnHtml = `<button type="button" class="passage-blank-btn" data-active="${isActive}" data-answered="${isAnswered}" onclick="jumpToQuestion(${idx})">[${label}]</button>`;
+          html = html.replace('[[' + blankId + ']]', btnHtml);
+        });
+        return `<p>${html}</p>`;
+      }).join('');
+
+      const instEl = document.getElementById('m3-instruction');
+      const passageBody = document.getElementById('m3-passage-body');
+      const expandBtn = document.getElementById('btn-passage-expand');
+      const qChip = document.getElementById('m3-q-chip');
+      const choicesWrap = document.getElementById('m3-choices-wrap');
+
+      if (instEl) {
+        instEl.innerHTML = `左（上）の<ruby>文章<rt>ぶんしょう</rt></ruby>を<ruby>読<rt>よ</rt></ruby>みながら、<ruby>設問<rt>せつもん</rt></ruby>［ ${q.id} ］に<ruby>答<rt>こた</rt></ruby>えてください。<ruby>本文中<rt>ほんぶんちゅう</rt></ruby>の［<ruby>番号<rt>ばんごう</rt></ruby>］をタップしても<ruby>設問<rt>せつもん</rt></ruby>を<ruby>切<rt>き</rt></ruby>り<ruby>替<rt>か</rt></ruby>えられます。`;
+      }
+      if (passageBody) {
+        const prevScroll = passageBody.scrollTop;
+        passageBody.innerHTML = passageHtml;
+        passageBody.classList.toggle('is-expanded', appState.passageExpanded);
+        passageBody.scrollTop = prevScroll;
+      }
+      if (expandBtn) {
+        expandBtn.textContent = appState.passageExpanded ? `本文を折りたたむ` : `本文を広げる`;
+      }
+      if (qChip) {
+        qChip.textContent = `設問［ ${q.id} ］の選択肢`;
+      }
+      if (choicesWrap) {
+        choicesWrap.innerHTML = buildChoicesHtml(q, ans, showJudge);
+      }
+    }
+
+    // === View 2: Score & Wrong-Answer Review ===
+    function setReviewFilter(filter) {
+      appState.reviewFilter = filter;
+      appState.reviewIndex = 0;
+      renderReviewView();
+    }
+
+    function selectReviewChoice(qId, choiceIdx) {
+      appState.reviewAnswers[qId] = choiceIdx;
+      renderReviewView();
+      persistState();
+    }
+
+    function moveReviewQuestion(delta, totalLen) {
+      const next = appState.reviewIndex + delta;
+      if (next >= 0 && next < totalLen) {
+        appState.reviewIndex = next;
+        renderReviewView();
+      }
+    }
+
+    function handleResetAll(btn) {
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.classList.remove('btn-danger-outline');
+        btn.classList.add('btn-danger-solid');
+        btn.textContent = `もう一度タップで全回答を消去`;
+        setTimeout(function () {
+          if (btn && btn.dataset.armed === 'true') {
+            btn.dataset.armed = 'false';
+            btn.classList.add('btn-danger-outline');
+            btn.classList.remove('btn-danger-solid');
+            btn.textContent = `全回答をリセット`;
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.classList.add('btn-danger-outline');
+      btn.classList.remove('btn-danger-solid');
+      btn.textContent = `全回答をリセット`;
+      appState.answers = {};
+      appState.flagged = {};
+      appState.revealed = {};
+      appState.reviewAnswers = {};
+      appState.currentIndex = 0;
+      appState.reviewIndex = 0;
+      startQuestionTimer();
+      renderAll();
+      persistState();
+    }
+
+    function renderReviewView() {
+      const stats = getStats();
+      const kpiEl = document.getElementById('review-kpis');
+      const secEl = document.getElementById('review-sections');
+      const drillEl = document.getElementById('review-drill-area');
+
+      const rateText = stats.rate !== null ? `${stats.rate}%` : `--%`;
+      const rateStatus = stats.rate === null ? 'info' : (stats.rate >= 70 ? 'ok' : (stats.rate >= 50 ? 'warn' : 'alert'));
+
+      if (kpiEl) {
+        kpiEl.innerHTML = `
+          <div class="status-card" data-status="info">
+            <div class="kpi-label">回答済み</div>
+            <div class="kpi-value">${stats.answered} / ${stats.total}問</div>
+            <div class="kpi-note">途中まででもいつでも再開できます</div>
+          </div>
+          <div class="status-card" data-status="${rateStatus}">
+            <div class="kpi-label">現在の正答率</div>
+            <div class="kpi-value">${rateText}</div>
+            <div class="kpi-note">${stats.correct}問 正解 / ${stats.answered}問 回答</div>
+          </div>
+          <div class="status-card" data-status="${stats.wrongIds.length > 0 ? 'alert' : 'ok'}">
+            <div class="kpi-label">間違えた問題・見直し</div>
+            <div class="kpi-value">${stats.wrongIds.length}問 / ★${stats.flaggedIds.length}</div>
+            <div class="kpi-note">下で弱点だけを解き直せます</div>
+          </div>
+        `;
+      }
+
+      if (secEl) {
+        const secInfos = [
+          { num: 1, title: `問題1（空欄補充）`, tip: `目安：1問20〜30秒` },
+          { num: 3, title: `問題3（文章の文法）`, tip: `目安：全体5〜7分` },
+          { num: 2, title: `問題2（★並び替え）`, tip: `目安：30秒〜1分で切り上げ` }
+        ];
+        secEl.innerHTML = secInfos.map(function (info) {
+          const s = stats.bySec[info.num];
+          const sRate = s.answered > 0 ? Math.round((s.correct / s.answered) * 100) + '%' : '--%';
+          const sStatus = s.answered === 0 ? 'info' : (s.correct === s.total ? 'ok' : (s.correct / s.answered >= 0.6 ? 'info' : 'alert'));
+          return `
+            <div class="status-card" data-status="${sStatus}">
+              <div class="q-meta-row">
+                <strong>${info.title}</strong>
+                <span class="chip" data-status="info">${s.correct} / ${s.total} 正解（${sRate}）</span>
+              </div>
+              <div class="kpi-note">${info.tip}・回答済み ${s.answered}/${s.total}問</div>
+              <div>
+                <button type="button" class="btn-link" onclick="jumpToSection(${info.num})">この大問を解く →</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      if (drillEl) {
+        // Compute review target IDs
+        const wrongSet = new Set(stats.wrongIds);
+        const flagSet = new Set(stats.flaggedIds);
+        let targetQuestions = [];
+        if (appState.reviewFilter === 'wrong') {
+          targetQuestions = QUESTIONS.filter(function (q) { return wrongSet.has(q.id); });
+        } else if (appState.reviewFilter === 'flagged') {
+          targetQuestions = QUESTIONS.filter(function (q) { return flagSet.has(q.id); });
+        } else {
+          targetQuestions = QUESTIONS.filter(function (q) { return wrongSet.has(q.id) || flagSet.has(q.id); });
+        }
+
+        const filterHtml = `
+          <div class="filter-bar" style="margin-bottom: var(--space-md);">
+            <button type="button" class="filter-pill" aria-pressed="${appState.reviewFilter === 'wrong'}" onclick="setReviewFilter('wrong')">
+              間違えた問題のみ (${stats.wrongIds.length})
+            </button>
+            <button type="button" class="filter-pill" aria-pressed="${appState.reviewFilter === 'flagged'}" onclick="setReviewFilter('flagged')">
+              見直しマークのみ (${stats.flaggedIds.length})
+            </button>
+            <button type="button" class="filter-pill" aria-pressed="${appState.reviewFilter === 'all'}" onclick="setReviewFilter('all')">
+              両方まとめて (${QUESTIONS.filter(function (q) { return wrongSet.has(q.id) || flagSet.has(q.id); }).length})
+            </button>
+          </div>
+        `;
+
+        if (targetQuestions.length === 0) {
+          const emptyMsg = stats.answered === 0
+            ? `まだ問題を解いていないため、復習する問題がありません。`
+            : `この条件に該当する問題（間違い・要見直し）はありません。順調です！`;
+          drillEl.innerHTML = filterHtml + `
+            <div class="empty-panel">
+              <strong>復習対象はありません</strong>
+              <span style="color: var(--on-surface-variant);">${emptyMsg}</span>
+              <button type="button" class="btn btn-primary" onclick="switchMode('solve')">問題を解く画面へ</button>
+            </div>
+          `;
+          return;
+        }
+
+        if (appState.reviewIndex >= targetQuestions.length) appState.reviewIndex = 0;
+        const rq = targetQuestions[appState.reviewIndex];
+        const rAns = appState.reviewAnswers[rq.id];
+        const isReviewed = rAns !== undefined;
+        const isReviewOk = isReviewed && rAns === rq.correct;
+
+        let promptHtml = '';
+        if (rq.section === 2) {
+          promptHtml = `<p class="q-stem">${rq.beforeSlots} <span class="blank-mark">＿ ＿ ★ ＿</span> ${rq.afterSlots}</p>`;
+        } else {
+          promptHtml = `<p class="q-stem">${rq.stem}</p>`;
+        }
+
+        const choicesHtml = `<div class="choices-list">${rq.choices.map(function (c, idx) {
+          const sel = rAns === idx;
+          let judge = '';
+          if (isReviewed) {
+            if (idx === rq.correct) judge = 'correct';
+            else if (sel) judge = 'wrong';
+          }
+          return `<button type="button" class="choice-btn" data-selected="${sel}" data-judge="${judge}" onclick="selectReviewChoice(${rq.id}, ${idx})">
+            <span class="choice-num">${idx + 1}</span>
+            <span>${c}</span>
+          </button>`;
+        }).join('')}</div>`;
+
+        let explainHtml = '';
+        if (isReviewed) {
+          explainHtml = `
+            <div class="explain-box" data-result="${isReviewOk ? 'ok' : 'alert'}">
+              <div class="explain-head">
+                <span>${isReviewOk ? '復習クリア！（正解）' : '再確認（正解は ' + (rq.correct + 1) + '）'}</span>
+                <span class="chip" data-status="${isReviewOk ? 'ok' : 'info'}">${rq.grammar}</span>
+              </div>
+              ${rq.section === 2 ? `<div class="assembled-sentence">${buildMondai2AssembledHtml(rq)}</div>` : ''}
+              <div>${rq.explanation}</div>
+            </div>
+          `;
+        }
+
+        drillEl.innerHTML = filterHtml + `
+          <div class="status-card" data-status="${isReviewed ? (isReviewOk ? 'ok' : 'alert') : 'warn'}">
+            <div class="q-meta-row">
+              <div class="q-badges">
+                <span class="chip" data-status="warn">弱点復習 ${appState.reviewIndex + 1} / ${targetQuestions.length}</span>
+                <span class="chip" data-status="info">元の問題：Q${rq.id}（${rq.sectionLabel}）</span>
+              </div>
+              <button type="button" class="btn-link" onclick="jumpToQuestion(${QUESTIONS.findIndex(function (x) { return x.id === rq.id; })})">
+                この問題（Q${rq.id}）へ移動
+              </button>
+            </div>
+            <p class="q-instruction">元の解答は保持したまま、ここで何度でも解き直せます。</p>
+            ${promptHtml}
+            ${choicesHtml}
+            ${explainHtml}
+            <div class="q-footer-actions">
+              <button type="button" class="btn btn-ghost" ${appState.reviewIndex === 0 ? 'disabled' : ''} onclick="moveReviewQuestion(-1, ${targetQuestions.length})">← 前の復習</button>
+              <button type="button" class="btn btn-primary" ${appState.reviewIndex >= targetQuestions.length - 1 ? 'disabled' : ''} onclick="moveReviewQuestion(1, ${targetQuestions.length})">次の復習 →</button>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    // === View 3: All 23 Questions Quick Explanation List ===
+    function setListFilter(filter) {
+      appState.listFilter = filter;
+      const pills = document.querySelectorAll('#list-filter-bar .filter-pill');
+      const keys = ['all', '1', '3', '2', 'wrong'];
+      pills.forEach(function (pill, i) {
+        pill.setAttribute('aria-pressed', String(keys[i] === filter));
+      });
+      renderListView();
+    }
+
+    function renderListView() {
+      const container = document.getElementById('list-container');
+      if (!container) return;
+
+      const filtered = QUESTIONS.filter(function (q) {
+        if (appState.listFilter === 'all') return true;
+        if (appState.listFilter === 'wrong') {
+          const ans = appState.answers[q.id];
+          return (ans !== undefined && ans !== q.correct) || !!appState.flagged[q.id];
+        }
+        return String(q.section) === appState.listFilter;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="empty-panel">
+            <strong>該当する問題はありません</strong>
+            <span style="color: var(--on-surface-variant);">間違いや見直しマークが付いた問題がここに表示されます。</span>
+            <button type="button" class="btn btn-secondary" onclick="setListFilter('all')">全23問を表示する</button>
+          </div>
+        `;
+        return;
+      }
+
+      let html = '';
+
+      // Show full passage card when viewing all or section 3
+      if (appState.listFilter === 'all' || appState.listFilter === '3') {
+        const passageFilled = MONDAI3_PASSAGE.map(function (para) {
+          let t = para.text;
+          [14, 15, 16, 17, 18].forEach(function (bid) {
+            const bq = QUESTIONS.find(function (item) { return item.id === bid; });
+            t = t.replace('[[' + bid + ']]', `<span class="answer-inline">[${bid}: ${bq.choices[bq.correct]}]</span>`);
+          });
+          return `<p style="margin: 0 0 var(--space-sm);">${t}</p>`;
+        }).join('');
+
+        html += `
+          <details class="list-card" data-status="info">
+            <summary style="cursor: pointer; font-weight: 700; color: var(--primary);">
+              問題3（Q14〜Q18）全文と正解まとめを開いて確認する
+            </summary>
+            <div style="margin-top: var(--space-sm); line-height: 2; font-size: 0.9375rem;">
+              ${passageFilled}
+            </div>
+          </details>
+        `;
+      }
+
+      html += filtered.map(function (q) {
+        const ans = appState.answers[q.id];
+        let status = 'info';
+        let statusChip = `<span class="chip" data-status="info">未回答</span>`;
+        if (ans !== undefined) {
+          if (ans === q.correct) {
+            status = 'ok';
+            statusChip = `<span class="chip" data-status="ok">正解</span>`;
+          } else {
+            status = 'alert';
+            statusChip = `<span class="chip" data-status="alert">不正解（選択：${ans + 1}）</span>`;
+          }
+        }
+        const flagChip = appState.flagged[q.id] ? `<span class="chip" data-status="warn">★ 見直し</span>` : '';
+        const qIdx = QUESTIONS.findIndex(function (item) { return item.id === q.id; });
+
+        let sentenceHtml = '';
+        if (q.section === 2) {
+          sentenceHtml = `<div class="assembled-sentence">${buildMondai2AssembledHtml(q)}</div>`;
+        } else {
+          const filled = q.stem
+            .replace('（　）', `<span class="answer-inline">${q.choices[q.correct]}</span>`)
+            .replace('［ ' + q.id + ' ］', `<span class="answer-inline">[${q.id}] ${q.choices[q.correct]}</span>`);
+          sentenceHtml = `<div style="line-height: 2; font-size: 1rem;">${filled}</div>`;
+        }
+
+        return `
+          <article class="list-card" data-status="${status}">
+            <div class="list-card-head">
+              <div class="q-badges">
+                <span class="chip" data-status="info">Q${q.id}</span>
+                <span class="chip" data-status="info">${q.sectionLabel}</span>
+                <span class="chip" data-status="ok">正解 ${q.correct + 1}：${q.choices[q.correct]}</span>
+                ${statusChip}
+                ${flagChip}
+              </div>
+              <button type="button" class="btn-link" onclick="jumpToQuestion(${qIdx})">この問題を解く →</button>
+            </div>
+            ${sentenceHtml}
+            <div style="font-size: 0.875rem; color: var(--on-surface-variant);">
+              <strong style="color: var(--on-surface);">【${q.grammar}】</strong> ${q.explanation}
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      container.innerHTML = html;
+    }
+
+    function renderAll() {
+      applyPreferences();
+      renderNavigationState();
+      if (appState.mode === 'solve') {
+        renderSolveView();
+      } else if (appState.mode === 'review') {
+        renderReviewView();
+      } else {
+        renderListView();
+      }
+    }
+
+    async function initApp() {
+      await loadPersistedState();
+      startQuestionTimer();
+      renderAll();
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
