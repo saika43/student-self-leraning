@@ -1,0 +1,2087 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="kiln">
+  <title>JLPT N3 文法フラッシュカード</title>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Noto+Sans+JP:wght@400;500;600;700&family=Shippori+Mincho:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Kiln Style Tokens */
+      --background: #f4f1ea;
+      --surface-container-low: #ebe6db;
+      --surface-container: #e3ddd0;
+      --surface-container-high: #d9d1c2;
+
+      --on-surface: #1c1b18;
+      --on-surface-variant: #5e5a51;
+
+      --outline: #1c1b18;
+      --outline-variant: #d2cbbd;
+
+      --primary: #1c1b18;
+      --on-primary: #f4f1ea;
+      --primary-container: #ebe6db;
+      --on-primary-container: #1c1b18;
+      --secondary: #4a5d46;
+      --tertiary: #9e3b2b;
+      --error: #9e2a22;
+      --on-error: #f4f1ea;
+
+      --data-1: #4a5d46;
+      --data-2: #9e3b2b;
+      --data-3: #1c1b18;
+      --data-4: #8a6f48;
+      --data-context: #c7bfb0;
+
+      /* Fonts (with Japanese font support) */
+      --font-headline: 'Shippori Mincho', 'Noto Sans JP', serif;
+      --font-body: 'Noto Sans JP', sans-serif;
+      --font-label: 'Geist Mono', 'Noto Sans JP', monospace;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.125rem;
+      --rounded-full: 0.125rem;
+
+      /* Kiln Style Effects */
+      --rule-sumi-left: 2px solid var(--outline);
+      --rule-sumi: 1px solid var(--outline);
+      --rule-linen: 1px solid var(--outline-variant);
+      --label-tracking: 0.14em;
+
+      /* 3. Shared Foundation Tokens */
+      --positive: #4a5d46;
+      --warning: #735a36;
+      --focus: var(--primary);
+
+      /* Type Scale — Focused Tool */
+      --display-size: clamp(1.5rem, 1.25rem + 1vw, 2.125rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing Scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base Reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; }
+    header { position: static !important; }
+
+    body {
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 720px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus Rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Ruby (Furigana) */
+    ruby {
+      ruby-align: center;
+    }
+    rt {
+      font-family: var(--font-body);
+      font-size: 0.52em;
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      letter-spacing: 0.02em;
+      user-select: none;
+    }
+    .hide-ruby rt {
+      display: none;
+    }
+
+    /* Header & Hanko Seal */
+    .masthead {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--rule-linen);
+    }
+
+    .kicker {
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      margin: 0 0 var(--space-xs) 0;
+    }
+
+    .display-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      line-height: 1.45;
+      letter-spacing: -0.01em;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .subhead-moss {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--body-size);
+      color: var(--secondary);
+      margin: var(--space-xs) 0 0 0;
+      line-height: 1.7;
+    }
+
+    .seal-stamp {
+      border: 1px solid var(--tertiary);
+      color: var(--tertiary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: var(--label-tracking);
+      padding: var(--space-xs) var(--space-xs);
+      writing-mode: vertical-rl;
+      flex-shrink: 0;
+      line-height: 1.2;
+      user-select: none;
+    }
+
+    /* Washi Panel (Kiln Defining Treatment #2) */
+    .washi-card {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    /* Progress & Quick Tools Strip */
+    .status-panel {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .status-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .status-metrics {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: var(--space-md);
+    }
+
+    .metric-main {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+
+    .metric-sub {
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .metric-badge-review {
+      color: var(--tertiary);
+      font-weight: 600;
+    }
+
+    .metric-badge-mastered {
+      color: var(--secondary);
+      font-weight: 600;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 4px;
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--secondary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    .quick-toggles {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    /* Buttons (Kiln style: 2px radius, sumi or 1px outline, 44px touch target) */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      border: var(--rule-sumi);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  transform var(--dur-micro) var(--ease-out);
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    .btn:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--on-surface-variant);
+      border-color: var(--on-surface-variant);
+    }
+
+    .btn-mastered {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+
+    .btn-mastered:hover:not(:disabled) {
+      background: var(--on-surface);
+      border-color: var(--on-surface);
+    }
+
+    .btn-review {
+      background: var(--background);
+      color: var(--tertiary);
+      border: 1px solid var(--tertiary);
+    }
+
+    .btn-review:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+
+    .btn-review.is-active {
+      background: var(--tertiary);
+      color: var(--on-primary);
+    }
+
+    .btn-compact {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      font-size: 0.8125rem;
+      border: var(--rule-linen);
+      background: var(--background);
+    }
+
+    .btn-compact[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* Filter Chips Section */
+    .filter-section {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .filter-row {
+      display: flex;
+      gap: var(--space-sm);
+      overflow-x: auto;
+      padding-bottom: var(--space-xs);
+      scrollbar-width: thin;
+    }
+
+    .chip-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+      font-weight: 500;
+      white-space: nowrap;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out);
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .chip-btn:hover {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+
+    .chip-btn[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* Main Flashcard Stage */
+    .card-stage {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .flashcard {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-top: var(--rule-linen);
+      border-right: var(--rule-linen);
+      border-bottom: var(--rule-linen);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      min-height: 320px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-lg);
+      cursor: pointer;
+      position: relative;
+      transition: background-color var(--dur-micro) var(--ease-out);
+      -webkit-tap-highlight-color: transparent;
+      touch-action: pan-y;
+    }
+
+    .flashcard:hover {
+      background: var(--surface-container);
+    }
+
+    .flashcard-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+      border-bottom: var(--rule-linen);
+      padding-bottom: var(--space-sm);
+    }
+
+    .card-meta-left {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    .mono-index {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: var(--label-tracking);
+      color: var(--on-surface-variant);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tag-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: var(--space-xs) var(--space-sm);
+      border: var(--rule-linen);
+      background: var(--background);
+      color: var(--secondary);
+      font-size: var(--label-size);
+      font-weight: 500;
+      border-radius: var(--rounded);
+    }
+
+    .status-badge {
+      font-size: var(--label-size);
+      font-weight: 600;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      color: var(--on-surface-variant);
+    }
+
+    .status-badge.status-mastered {
+      border-color: var(--secondary);
+      color: var(--secondary);
+    }
+
+    .status-badge.status-review {
+      border-color: var(--tertiary);
+      color: var(--tertiary);
+    }
+
+    /* Card Front */
+    .card-front-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      padding: var(--space-lg) 0;
+      gap: var(--space-md);
+      animation: fadeSlide var(--dur-short) var(--ease-out);
+    }
+
+    .pattern-display {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(1.75rem, 1.4rem + 1.8vw, 2.5rem);
+      line-height: 2.05;
+      color: var(--on-surface);
+      margin: 0;
+      word-break: break-word;
+    }
+
+    .source-caption {
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      color: var(--secondary);
+      margin: 0;
+    }
+
+    /* Card Back */
+    .card-back-body {
+      flex: 1;
+      display: grid;
+      gap: var(--space-md);
+      animation: fadeSlide var(--dur-short) var(--ease-out);
+    }
+
+    .pattern-compact {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      line-height: 1.9;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .detail-block {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .detail-label {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--secondary);
+      margin: 0;
+    }
+
+    .detail-text {
+      font-size: var(--body-size);
+      line-height: 2.1;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .connection-box {
+      background: var(--background);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.9375rem;
+      line-height: 2.05;
+      color: var(--on-surface);
+    }
+
+    .example-box {
+      border-left: 2px solid var(--secondary);
+      padding-left: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .example-sentence {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: clamp(1rem, 0.95rem + 0.3vw, 1.125rem);
+      line-height: 2.15;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .example-note {
+      font-size: 0.875rem;
+      line-height: 2.0;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    .card-footer-hint {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: var(--rule-linen);
+      padding-top: var(--space-sm);
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Empty Deck State */
+    .empty-state {
+      display: grid;
+      gap: var(--space-md);
+      padding: var(--space-xl) var(--space-lg);
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+    }
+
+    .empty-state h2 {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      margin: 0;
+      line-height: 1.8;
+    }
+
+    .empty-state p {
+      margin: 0;
+      color: var(--on-surface-variant);
+      line-height: 2.0;
+    }
+
+    /* Thumb-Zone Controls */
+    .thumb-controls {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .rate-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-sm);
+    }
+
+    .nav-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-sm);
+    }
+
+    .toast-feedback {
+      min-height: 1.5rem;
+      font-size: 0.875rem;
+      color: var(--secondary);
+      font-weight: 500;
+      text-align: center;
+      margin: 0;
+    }
+
+    /* Secondary Accordion Sections (Index & Exam Strategy) */
+    .section-divider {
+      border-top: var(--rule-linen);
+      padding-top: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .accordion-toggle {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      text-align: left;
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+    }
+
+    .accordion-toggle:hover {
+      background: var(--surface-container);
+    }
+
+    .accordion-body {
+      display: grid;
+      gap: var(--space-md);
+      padding-top: var(--space-xs);
+    }
+
+    .accordion-body[hidden] {
+      display: none;
+    }
+
+    /* Search Input */
+    .input-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .input-label {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--on-surface-variant);
+    }
+
+    .text-input {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border: var(--rule-sumi);
+      border-radius: var(--rounded);
+      background: var(--background);
+      font-size: var(--body-size);
+    }
+
+    /* Index List */
+    .index-list {
+      display: grid;
+      gap: var(--space-xs);
+      max-height: 360px;
+      overflow-y: auto;
+      padding-right: var(--space-xs);
+    }
+
+    .index-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      min-height: 48px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      text-align: left;
+      width: 100%;
+    }
+
+    .index-item:hover {
+      background: var(--surface-container-high);
+    }
+
+    .index-item.is-current {
+      border-left: var(--rule-sumi-left);
+      background: var(--surface-container);
+    }
+
+    .index-item-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1rem;
+      line-height: 1.9;
+    }
+
+    .index-item-meta {
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+      flex-shrink: 0;
+    }
+
+    /* Strategy Grid */
+    .strategy-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .strategy-card {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .strategy-card h3 {
+      font-family: var(--font-headline);
+      font-size: 1.0625rem;
+      font-weight: 600;
+      margin: 0;
+      line-height: 1.9;
+    }
+
+    .strategy-card p {
+      margin: 0;
+      font-size: 0.9375rem;
+      line-height: 2.05;
+      color: var(--on-surface-variant);
+    }
+
+    /* Footer */
+    .page-footer {
+      border-top: var(--rule-linen);
+      padding-top: var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      line-height: 1.9;
+    }
+
+    @keyframes fadeSlide {
+      from {
+        opacity: 0;
+        transform: translateY(4px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-md);
+      }
+      .flashcard {
+        padding: var(--space-md);
+        min-height: 290px;
+      }
+      .washi-card {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid" id="app-root">
+    <!-- Header -->
+    <header class="masthead">
+      <div>
+        <p class="kicker">JLPT N3 GRAMMAR DECK</p>
+        <h1 class="display-title">
+          <ruby>日本語<rt>にほんご</rt></ruby><ruby>能力<rt>のうりょく</rt></ruby><ruby>試験<rt>しけん</rt></ruby> N3 <ruby>文法<rt>ぶんぽう</rt></ruby>カード
+        </h1>
+        <p class="subhead-moss">
+          <ruby>片手<rt>かたて</rt></ruby>でめくって<ruby>覚<rt>おぼ</rt></ruby>える・<ruby>全<rt>すべ</rt></ruby>ての<ruby>漢字<rt>かんじ</rt></ruby>にふりがな<ruby>付<rt>つ</rt></ruby>き
+        </p>
+      </div>
+      <div class="seal-stamp" aria-hidden="true">N3文法帖</div>
+    </header>
+
+    <!-- Progress & Quick Toggles -->
+    <section class="washi-card status-panel" aria-label="学習の進捗">
+      <div class="status-top">
+        <div class="status-metrics">
+          <span class="metric-main" id="progress-ratio">0 / 50</span>
+          <span class="metric-sub">
+            <span class="metric-badge-mastered" id="count-mastered"><ruby>覚<rt>おぼ</rt></ruby>えた: 0</span>
+            <span class="metric-badge-review" id="count-review"><ruby>要復習<rt>ようふくしゅう</rt></ruby>: 0</span>
+            <span id="count-unseen"><ruby>未確認<rt>みかくにん</rt></ruby>: 50</span>
+          </span>
+        </div>
+        <div class="quick-toggles">
+          <button type="button" class="btn btn-compact" id="btn-ruby-toggle" aria-pressed="true" onclick="toggleRuby()">
+            ふりがな: ON
+          </button>
+          <button type="button" class="btn btn-compact" id="btn-shuffle" onclick="shuffleDeck()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>
+            シャッフル
+          </button>
+        </div>
+      </div>
+      <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="50" aria-valuenow="0" id="progress-bar-wrap">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+    </section>
+
+    <!-- Filter Controls -->
+    <section class="filter-section" aria-label="カードの絞り込み">
+      <div class="filter-row" id="status-filter-row" role="group" aria-label="学習状況で絞り込む">
+        <button type="button" class="chip-btn" data-status="all" aria-pressed="true" onclick="setStatusFilter('all')">
+          すべて (<span id="badge-all">50</span>)
+        </button>
+        <button type="button" class="chip-btn" data-status="review" aria-pressed="false" onclick="setStatusFilter('review')">
+          <ruby>要復習<rt>ようふくしゅう</rt></ruby> (<span id="badge-review">0</span>)
+        </button>
+        <button type="button" class="chip-btn" data-status="unseen" aria-pressed="false" onclick="setStatusFilter('unseen')">
+          <ruby>未確認<rt>みかくにん</rt></ruby> (<span id="badge-unseen">50</span>)
+        </button>
+        <button type="button" class="chip-btn" data-status="mastered" aria-pressed="false" onclick="setStatusFilter('mastered')">
+          <ruby>覚<rt>おぼ</rt></ruby>えた (<span id="badge-mastered">0</span>)
+        </button>
+      </div>
+      <div class="filter-row" id="category-filter-row" role="group" aria-label="文法カテゴリーで絞り込む">
+        <button type="button" class="chip-btn" data-cat="all" aria-pressed="true" onclick="setCategoryFilter('all')"><ruby>全<rt>ぜん</rt></ruby>カテゴリー</button>
+        <button type="button" class="chip-btn" data-cat="接続・因果" aria-pressed="false" onclick="setCategoryFilter('接続・因果')"><ruby>接続<rt>せつぞく</rt></ruby>・<ruby>因果<rt>いんが</rt></ruby></button>
+        <button type="button" class="chip-btn" data-cat="程度・比較・強調" aria-pressed="false" onclick="setCategoryFilter('程度・比較・強調')"><ruby>程度<rt>ていど</rt></ruby>・<ruby>比較<rt>ひかく</rt></ruby>・<ruby>強調<rt>きょうちょう</rt></ruby></button>
+        <button type="button" class="chip-btn" data-cat="推量・主張・制限" aria-pressed="false" onclick="setCategoryFilter('推量・主張・制限')"><ruby>推量<rt>すいりょう</rt></ruby>・<ruby>主張<rt>しゅちょう</rt></ruby>・<ruby>制限<rt>せいげん</rt></ruby></button>
+        <button type="button" class="chip-btn" data-cat="時間・状態・傾向" aria-pressed="false" onclick="setCategoryFilter('時間・状態・傾向')"><ruby>時間<rt>じかん</rt></ruby>・<ruby>状態<rt>じょうたい</rt></ruby>・<ruby>傾向<rt>けいこう</rt></ruby></button>
+        <button type="button" class="chip-btn" data-cat="会話・引用・敬語" aria-pressed="false" onclick="setCategoryFilter('会話・引用・敬語')"><ruby>会話<rt>かいわ</rt></ruby>・<ruby>引用<rt>いんよう</rt></ruby>・<ruby>敬語<rt>けいご</rt></ruby></button>
+      </div>
+    </section>
+
+    <!-- Main Flashcard Stage -->
+    <section class="card-stage" aria-label="フラッシュカード表示エリア">
+      <div id="flashcard-mount">
+        <article class="flashcard" id="active-flashcard" tabindex="0" role="button" aria-label="フラッシュカードをめくる" onclick="flipCard()"></article>
+        <div class="empty-state" id="empty-state-box" hidden>
+          <h2><ruby>該当<rt>がいとう</rt></ruby>するカードがありません</h2>
+          <p><ruby>選択中<rt>せんたくちゅう</rt></ruby>のフィルターにはカードが<ruby>残<rt>のこ</rt></ruby>っていません。「すべて」に<ruby>戻<rt>もど</rt></ruby>して<ruby>続<rt>つづ</rt></ruby>けましょう。</p>
+          <div><button type="button" class="btn btn-primary" onclick="clearFilters()">すべてのカードを<ruby>表示<rt>ひょうじ</rt></ruby>する</button></div>
+        </div>
+      </div>
+
+      <!-- Thumb-Zone Controls -->
+      <div class="thumb-controls" id="thumb-controls">
+        <div class="rate-row">
+          <button type="button" class="btn btn-review" id="btn-mark-review" onclick="rateCurrentCard('review')">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+            <ruby>要復習<rt>ようふくしゅう</rt></ruby>
+          </button>
+          <button type="button" class="btn btn-mastered" id="btn-mark-mastered" onclick="rateCurrentCard('mastered')">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+            <ruby>覚<rt>おぼ</rt></ruby>えた！
+          </button>
+        </div>
+        <div class="nav-row">
+          <button type="button" class="btn" id="btn-prev" onclick="prevCard()">
+            ← <ruby>前<rt>まえ</rt></ruby>へ
+          </button>
+          <button type="button" class="btn btn-primary" id="btn-flip" onclick="flipCard()">
+            めくる
+          </button>
+          <button type="button" class="btn" id="btn-next" onclick="nextCard()">
+            <ruby>次<rt>つぎ</rt></ruby>へ →
+          </button>
+        </div>
+        <p class="toast-feedback" id="toast-feedback" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <!-- Grammar Index Accordion -->
+    <section class="section-divider" aria-label="文法一覧">
+      <button type="button" class="accordion-toggle" id="btn-toggle-index" aria-expanded="false" onclick="toggleAccordion('index')">
+        <span><ruby>全<rt>ぜん</rt></ruby>50<ruby>項目<rt>こうもく</rt></ruby>の<ruby>文法<rt>ぶんぽう</rt></ruby><ruby>一覧<rt>いちらん</rt></ruby>・<ruby>検索<rt>けんさく</rt></ruby></span>
+        <span class="mono-index" id="icon-accordion-index">+</span>
+      </button>
+      <div class="accordion-body" id="panel-index" hidden>
+        <div class="input-group">
+          <label class="input-label" for="search-input">
+            <ruby>文法<rt>ぶんぽう</rt></ruby>や<ruby>意味<rt>いみ</rt></ruby>をキーワードで<ruby>探<rt>さが</rt></ruby>す
+          </label>
+          <input type="search" id="search-input" class="text-input" placeholder="れい：ばかり、ため、さいちゅう" oninput="onSearchInput(this.value)">
+        </div>
+        <div class="index-list" id="index-list"></div>
+      </div>
+    </section>
+
+    <!-- Exam Strategy Accordion (from JLPT N3 試験戦略スライド.pptx) -->
+    <section class="section-divider" aria-label="N3試験戦略">
+      <button type="button" class="accordion-toggle" id="btn-toggle-strategy" aria-expanded="false" onclick="toggleAccordion('strategy')">
+        <span><ruby>試験<rt>しけん</rt></ruby><ruby>本番<rt>ほんばん</rt></ruby>の<ruby>時間<rt>じかん</rt></ruby><ruby>作戦<rt>さくせん</rt></ruby>（N3<ruby>文法<rt>ぶんぽう</rt></ruby>・<ruby>読解<rt>どっかい</rt></ruby>70<ruby>分<rt>ふん</rt></ruby>）</span>
+        <span class="mono-index" id="icon-accordion-strategy">+</span>
+      </button>
+      <div class="accordion-body" id="panel-strategy" hidden>
+        <div class="strategy-list">
+          <article class="strategy-card">
+            <h3>ルール1：<ruby>大問<rt>だいもん</rt></ruby>1は1<ruby>問<rt>もん</rt></ruby>20〜30<ruby>秒<rt>びょう</rt></ruby>でテンポよく</h3>
+            <p><ruby>大問<rt>だいもん</rt></ruby>1（<ruby>文<rt>ぶん</rt></ruby>の<ruby>文法<rt>ぶんぽう</rt></ruby>）は<ruby>知<rt>し</rt></ruby>っているかどうかが<ruby>勝負<rt>しょうぶ</rt></ruby>です。このカードで<ruby>接続<rt>せつぞく</rt></ruby>と<ruby>意味<rt>いみ</rt></ruby>を<ruby>覚<rt>おぼ</rt></ruby>えて、サクサク<ruby>解<rt>と</rt></ruby>きましょう。</p>
+          </article>
+          <article class="strategy-card">
+            <h3>ルール2：<ruby>大問<rt>だいもん</rt></ruby>2（★<ruby>問題<rt>もんだい</rt></ruby>）は1<ruby>分<rt>ふん</rt></ruby><ruby>以上<rt>いじょう</rt></ruby><ruby>悩<rt>なや</rt></ruby>まない</h3>
+            <p>4つの<ruby>言葉<rt>ことば</rt></ruby>を<ruby>並<rt>なら</rt></ruby>べかえるパズル<ruby>問題<rt>もんだい</rt></ruby>で<ruby>時間<rt>じかん</rt></ruby>を<ruby>使<rt>つか</rt></ruby>いすぎると、<ruby>点数<rt>てんすう</rt></ruby>の<ruby>高<rt>たか</rt></ruby>い<ruby>読解<rt>どっかい</rt></ruby>の<ruby>時間<rt>じかん</rt></ruby>がなくなります。パニックになったら30<ruby>秒<rt>びょう</rt></ruby>でどれか1つマークして<ruby>次<rt>つぎ</rt></ruby>へ<ruby>進<rt>すす</rt></ruby>みましょう。</p>
+          </article>
+          <article class="strategy-card">
+            <h3>ルール3：おすすめの<ruby>解<rt>と</rt></ruby>く<ruby>順番<rt>じゅんばん</rt></ruby></h3>
+            <p>「<ruby>大問<rt>だいもん</rt></ruby>1 → <ruby>大問<rt>だいもん</rt></ruby>3（<ruby>文章<rt>ぶんしょう</rt></ruby>の<ruby>文法<rt>ぶんぽう</rt></ruby>） → <ruby>読解<rt>どっかい</rt></ruby> → <ruby>大問<rt>だいもん</rt></ruby>2」の<ruby>順番<rt>じゅんばん</rt></ruby>にすると、<ruby>落<rt>お</rt></ruby>ち<ruby>着<rt>つ</rt></ruby>いて<ruby>長文<rt>ちょうぶん</rt></ruby>に<ruby>集中<rt>しゅうちゅう</rt></ruby>でき、<ruby>最後<rt>さいご</rt></ruby>に<ruby>残<rt>のこ</rt></ruby>った<ruby>時間<rt>じかん</rt></ruby>で<ruby>大問<rt>だいもん</rt></ruby>2をコントロールできます。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer & Reset -->
+    <footer class="page-footer">
+      <span>
+        <ruby>出典<rt>しゅってん</rt></ruby>：『TRY! <ruby>日本語<rt>にほんご</rt></ruby><ruby>能力<rt>のうりょく</rt></ruby><ruby>試験<rt>しけん</rt></ruby> N3』<ruby>学習<rt>がくしゅう</rt></ruby><ruby>項目<rt>こうもく</rt></ruby>・JLPT N3 <ruby>文法<rt>ぶんぽう</rt></ruby>リスト・N3 <ruby>試験<rt>しけん</rt></ruby><ruby>戦略<rt>せんりゃく</rt></ruby>スライド・N3 <ruby>文法<rt>ぶんぽう</rt></ruby><ruby>問題<rt>もんだい</rt></ruby><ruby>例<rt>れい</rt></ruby>
+      </span>
+      <button type="button" class="btn btn-compact" id="btn-reset" onclick="resetProgress(this)">
+        <ruby>学習<rt>がくしゅう</rt></ruby><ruby>記録<rt>きろく</rt></ruby>をリセット
+      </button>
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    const GRAMMAR_CARDS = [
+      // 1. 接続・因果 (10)
+      {
+        id: `g01`,
+        pattern: `～ために ／ ～ため`,
+        plain: `ために ため`,
+        category: `接続・因果`,
+        source: `TRY! 第3章`,
+        meaning: `「〜が<ruby>原因<rt>げんいん</rt></ruby>で」または「〜することを<ruby>目標<rt>もくひょう</rt></ruby>にして」`,
+        connection: `<ruby>動詞<rt>どうし</rt></ruby><ruby>辞書形<rt>じしょけい</rt></ruby>・ない<ruby>形<rt>けい</rt></ruby> ／ <ruby>普通形<rt>ふつうけい</rt></ruby> ／ <ruby>名詞<rt>めいし</rt></ruby>＋の ＋ ために`,
+        example: `<ruby>長引<rt>ながび</rt></ruby>く<ruby>干<rt>かん</rt></ruby>ばつのため、<ruby>新鮮<rt>しんせん</rt></ruby>な<ruby>野菜<rt>やさい</rt></ruby>は<ruby>品不足<rt>しなぶそく</rt></ruby>だった。`,
+        note: `<ruby>硬<rt>かた</rt></ruby>い<ruby>文章<rt>ぶんしょう</rt></ruby>やニュースでもよく<ruby>使<rt>つか</rt></ruby>われます。<ruby>名詞<rt>めいし</rt></ruby>のあとは「の」が<ruby>必要<rt>ひつよう</rt></ruby>です。`
+      },
+      {
+        id: `g02`,
+        pattern: `～せいで ／ ～せいか`,
+        plain: `せいで せいか`,
+        category: `接続・因果`,
+        source: `TRY! 第10章`,
+        meaning: `よくない<ruby>結果<rt>けっか</rt></ruby>の<ruby>原因<rt>げんいん</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>す（「〜のせいで<ruby>悪<rt>わる</rt></ruby>いことが<ruby>起<rt>お</rt></ruby>きた」）`,
+        connection: `<ruby>普通形<rt>ふつうけい</rt></ruby>（ナ<ruby>形<rt>けい</rt></ruby>＋な ／ <ruby>名詞<rt>めいし</rt></ruby>＋の） ＋ せいで`,
+        example: `<ruby>昼寝<rt>ひるね</rt></ruby>をしすぎたせいで、<ruby>夜<rt>よる</rt></ruby>なかなか<ruby>眠<rt>ねむ</rt></ruby>れない。`,
+        note: `よい<ruby>結果<rt>けっか</rt></ruby>には「おかげで」、<ruby>悪<rt>わる</rt></ruby>い<ruby>結果<rt>けっか</rt></ruby>には「せいで」を<ruby>使<rt>つか</rt></ruby>います。`
+      },
+      {
+        id: `g03`,
+        pattern: `～おかげで ／ ～おかげだ`,
+        plain: `おかげで おかげだ`,
+        category: `接続・因果`,
+        source: `TRY! 第6章`,
+        meaning: `よい<ruby>結果<rt>けっか</rt></ruby>の<ruby>原因<rt>げんいん</rt></ruby>や<ruby>感謝<rt>かんしゃ</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>す（「〜があったからうまくいった」）`,
+        connection: `<ruby>普通形<rt>ふつうけい</rt></ruby>（ナ<ruby>形<rt>けい</rt></ruby>＋な ／ <ruby>名詞<rt>めいし</rt></ruby>＋の） ＋ おかげで`,
+        example: `<ruby>毎日<rt>まいにち</rt></ruby>の<ruby>練習<rt>れんしゅう</rt></ruby>のおかげで、<ruby>日本語<rt>にほんご</rt></ruby>が<ruby>少<rt>すこ</rt></ruby>しずつ<ruby>話<rt>はな</rt></ruby>せるようになった。`,
+        note: `<ruby>相手<rt>あいて</rt></ruby>や<ruby>環境<rt>かんきょう</rt></ruby>に<ruby>感謝<rt>かんしゃ</rt></ruby>するときに<ruby>使<rt>つか</rt></ruby>うプラスの<ruby>表現<rt>ひょうげん</rt></ruby>です。`
+      },
+      {
+        id: `g04`,
+        pattern: `～ばかりに`,
+        plain: `ばかりに`,
+        category: `接続・因果`,
+        source: `N3頻出文法`,
+        meaning: `「〜というたった<ruby>一<rt>ひと</rt></ruby>つの<ruby>理由<rt>りゆう</rt></ruby>で（<ruby>残念<rt>ざんねん</rt></ruby>な<ruby>結果<rt>けっか</rt></ruby>になった）」`,
+        connection: `<ruby>普通形<rt>ふつうけい</rt></ruby>（ナ<ruby>形<rt>けい</rt></ruby>＋な ／ <ruby>名詞<rt>めいし</rt></ruby>＋の・である） ＋ ばかりに`,
+        example: `<ruby>人<rt>ひと</rt></ruby>に<ruby>弱<rt>よわ</rt></ruby>みを<ruby>知<rt>し</rt></ruby>られたくないばかりに、<ruby>誰<rt>だれ</rt></ruby>にも<ruby>助<rt>たす</rt></ruby>けを<ruby>求<rt>もと</rt></ruby>められなかった。`,
+        note: `<ruby>後<rt>うし</rt></ruby>ろには「<ruby>後悔<rt>こうかい</rt></ruby>」や「<ruby>思<rt>おも</rt></ruby>いどおりにいかなかった<ruby>結果<rt>けっか</rt></ruby>」が<ruby>来<rt>き</rt></ruby>ます。`
+      },
+      {
+        id: `g05`,
+        pattern: `～くせに`,
+        plain: `くせに`,
+        category: `接続・因果`,
+        source: `TRY! 第10章`,
+        meaning: `「〜なのに（そうしない・<ruby>逆<rt>ぎゃく</rt></ruby>だ）」と<ruby>非難<rt>ひなん</rt></ruby>や<ruby>不満<rt>ふまん</rt></ruby>を<ruby>込<rt>こ</rt></ruby>めて<ruby>言<rt>い</rt></ruby>う`,
+        connection: `<ruby>普通形<rt>ふつうけい</rt></ruby>（ナ<ruby>形<rt>けい</rt></ruby>＋な ／ <ruby>名詞<rt>めいし</rt></ruby>＋の） ＋ くせに`,
+        example: `<ruby>自分<rt>じぶん</rt></ruby>は<ruby>何<rt>なに</rt></ruby>もしないくせに、<ruby>人<rt>ひと</rt></ruby>のやり<ruby>方<rt>かた</rt></ruby>にばかり<ruby>文句<rt>もんく</rt></ruby>を<ruby>言<rt>い</rt></ruby>う。`,
+        note: `<ruby>相手<rt>あいて</rt></ruby>を<ruby>批判<rt>ひはん</rt></ruby>する<ruby>気持ち<rt>きもち</rt></ruby>が<ruby>入<rt>はい</rt></ruby>るため、<ruby>目上<rt>めうえ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>には<ruby>使<rt>つか</rt></ruby>いません。`
+      },
+      {
+        id: `g06`,
+        pattern: `～ながらも`,
+        plain: `ながらも`,
+        category: `接続・因果`,
+        source: `N3頻出文法`,
+        meaning: `「〜しているけれど、それでも（<ruby>別<rt>べつ</rt></ruby>のこと・<ruby>反対<rt>はんたい</rt></ruby>のこと）をする」`,
+        connection: `<ruby>動詞<rt>どうし</rt></ruby>ます<ruby>形<rt>けい</rt></ruby> ／ イ<ruby>形<rt>けい</rt></ruby> ／ ナ<ruby>形<rt>けい</rt></ruby>・<ruby>名詞<rt>めいし</rt></ruby> ＋ ながらも`,
+        example: `<ruby>彼女<rt>かのじょ</rt></ruby>は<ruby>声<rt>こえ</rt></ruby>を<ruby>震<rt>ふる</rt></ruby>わせながらも、<ruby>笑顔<rt>えがお</rt></ruby>でみんなを<ruby>励<rt>はげ</rt></ruby>ました。`,
+        note: `<ruby>前<rt>まえ</rt></ruby>と<ruby>後<rt>うし</rt></ruby>ろの<ruby>主語<rt>しゅご</rt></ruby>は<ruby>同<rt>おな</rt></ruby>じになります。`
+      },
+      {
+        id: `g07`,
+        pattern: `～からといって`,
+        plain: `からといって`,
+        category: `接続・因果`,
+        source: `TRY! 第10章`,
+        meaning: `「〜という<ruby>理由<rt>りゆう</rt></ruby>だけで（<ruby>必<rt>かなら</rt></ruby>ずしも〜とは<ruby>言<rt>い</rt></ruby>えない）」`,
+        connection: `<ruby>普通形<rt>ふつうけい</rt></ruby> ＋ からといって`,
+        example: `<ruby>値段<rt>ねだん</rt></ruby>が<ruby>高<rt>たか</rt></ruby>いからといって、<ruby>必<rt>かなら</rt></ruby>ずしも<ruby>品質<rt>ひんしつ</rt></ruby>がよいとは<ruby>限<rt>かぎ</rt></ruby>らない。`,
+        note: `「〜とは<ruby>限<rt>かぎ</rt></ruby>らない」「〜わけではない」などの<ruby>否定<rt>ひてい</rt></ruby>とセットでよく<ruby>出<rt>で</rt></ruby>ます。`
+      },
+      {
+        id: `g08`,
+        pattern: `～<ruby>一方<rt>いっぽう</rt></ruby>で`,
+        plain: `いっぽうで 一方で`,
+        category: `接続・因果`,
+        source: `N3頻出文法`,
+        meaning: `「ある<ruby>面<rt>めん</rt></ruby>では〜だが、<ruby>別<rt>べつ</rt></ruby>の<ruby>面<rt>めん</rt></ruby>では〜だ」（<ruby>対比<rt>たいひ</rt></ruby>）`,
+        connection: `<ruby>普通形<rt>ふつうけい</rt></ruby>（ナ<ruby>形<rt>けい</rt></ruby>＋な・である ／ <ruby>名詞<rt>めいし</rt></ruby>＋である） ＋ <ruby>一方<rt>いっぽう</rt></ruby>で`,
+        example: `<ruby>便利<rt>べんり</rt></ruby>なアプリが<ruby>増<rt>ふ</rt></ruby>える<ruby>一方<rt>いっぽう</rt></ruby>で、<ruby>個人情報<rt>こじんじょうほう</rt></ruby>の<ruby>管理<rt>かんり</rt></ruby>が<ruby>難<rt>むずか</rt></ruby>しくなっている。`,
+        note: `<ruby>二<rt>ふた</rt></ruby>つの<ruby>側面<rt>そくめん</rt></ruby>を<ruby>並<rt>なら</rt></ruby>べて<ruby>比<rt>くら</rt></ruby>べるときに<ruby>使<rt>つか</rt></ruby>います。`
+      },
+      {
+        id: `g09`,
+        pattern: `ところが`,
+        plain: `ところが`,
+        category: `接続・因果`,
+        source: `N3頻出文法`,
+        meaning: `「〜だと<ruby>思<rt>おも</rt></ruby>っていたのに、<ruby>実際<rt>じっさい</rt></ruby>は<ruby>予想<rt>よそう</rt></ruby>と<ruby>違<rt>ちが</rt></ruby>って〜だった」`,
+        connection: `<ruby>文<rt>ぶん</rt></ruby>の<ruby>最初<rt>さいしょ</rt></ruby>に<ruby>置<rt>お</rt></ruby>く<ruby>接続詞<rt>せつぞくし</rt></ruby>`,
+        example: `<ruby>今日<rt>きょう</rt></ruby>は<ruby>晴<rt>は</rt></ruby>れると<ruby>思<rt>おも</rt></ruby>っていた。ところが、<ruby>午後<rt>ごご</rt></ruby>から<ruby>急<rt>きゅう</rt></ruby>に<ruby>雨<rt>あめ</rt></ruby>が<ruby>降<rt>ふ</rt></ruby>り<ruby>出<rt>だ</rt></ruby>した。`,
+        note: `<ruby>自分<rt>じぶん</rt></ruby>の<ruby>意志<rt>いし</rt></ruby>ではなく、<ruby>意外<rt>いがい</rt></ruby>な<ruby>事実<rt>じじつ</rt></ruby>が<ruby>起<rt>お</rt></ruby>きたときに<ruby>使<rt>つか</rt></ruby>います。`
+      },
+      {
+        id: `g10`,
+        pattern: `～わりに`,
+        plain: `わりに`,
+        category: `接続・因果`,
+        source: `N3頻出文法`,
+        meaning: `「（<ruby>基準<rt>きじゅん</rt></ruby>になる）〜から<ruby>考<rt>かんが</rt></ruby>えると、<ruby>予想<rt>よそう</rt></ruby><ruby>以上<rt>いじょう</rt></ruby>に〜だ」`,
+        connection: `<ruby>普通形<rt>ふつうけい</rt></ruby>（ナ<ruby>形<rt>けい</rt></ruby>＋な ／ <ruby>名詞<rt>めいし</rt></ruby>＋の） ＋ わりに`,
+        example: `この<ruby>部屋<rt>へや</rt></ruby>は<ruby>駅<rt>えき</rt></ruby>に<ruby>近<rt>ちか</rt></ruby>いわりに、<ruby>家賃<rt>やちん</rt></ruby>がとても<ruby>安<rt>やす</rt></ruby>い。`,
+        note: `「<ruby>年齢<rt>ねんれい</rt></ruby>のわりに<ruby>若<rt>わか</rt></ruby>く<ruby>見<rt>み</rt></ruby>える」のように<ruby>よく使<rt>つか</rt></ruby>われます。`
+      },
+
+      // 2. 程度・比較・強調 (10)
+      {
+        id: `g11`,
+        pattern: `～ほど`,
+        plain: `ほど`,
+        category: `程度・比較・強調`,
+        source: `TRY! 第1章`,
+        meaning: `「〜と<ruby>同<rt>おな</rt></ruby>じくらい（とても<ruby>高<rt>たか</rt></ruby>い<ruby>程度<rt>ていど</rt></ruby>である）」`,
+        connection: `<ruby>動詞<rt>どうし</rt></ruby><ruby>辞書形<rt>じしょけい</rt></ruby>・ない<ruby>形<rt>けい</rt></ruby> ／ イ<ruby>形<rt>けい</rt></ruby> ／ <ruby>名詞<rt>めいし</rt></ruby> ＋ ほど`,
+        example: `この<ruby>映画<rt>えいが</rt></ruby>は、<ruby>涙<rt>なみだ</rt></ruby>が<ruby>止<rt>と</rt></ruby>まらないほど<ruby>感動的<rt>かんどうてき</rt></ruby>だった。`,
+        note: `<ruby>普通<rt>ふつう</rt></ruby>ではないほど<ruby>強<rt>つよ</rt></ruby>い<ruby>程度<rt>ていど</rt></ruby>をたとえて<ruby>表<rt>あらわ</rt></ruby>します。`
+      },
+      {
+        id: `g12`,
+        pattern: `～ほど～ない`,
+        plain: `ほど ない`,
+        category: `程度・比較・強調`,
+        source: `TRY! 第5章`,
+        meaning: `「〜と<ruby>同<rt>おな</rt></ruby>じくらいには〜ではない」（<ruby>基準<rt>きじゅん</rt></ruby>より<ruby>下<rt>した</rt></ruby>である）`,
+        connection: `<ruby>名詞<rt>めいし</rt></ruby> ／ <ruby>普通形<rt>ふつうけい</rt></ruby> ＋ ほど ＋ <ruby>否定形<rt>ひていけい</rt></ruby>`,
+        example: `<ruby>今年<rt>ことし</rt></ruby>の<ruby>夏<rt>なつ</rt></ruby>は、<ruby>去年<rt>きょねん</rt></ruby>の<ruby>夏<rt>なつ</rt></ruby>ほど<ruby>暑<rt>あつ</rt></ruby>くない。`,
+        note: `「AはBほど〜ない」＝「BのほうがAより〜だ」と<ruby>同<rt>おな</rt></ruby>じ<ruby>意味<rt>いみ</rt></ruby>です。`
+      },
+      {
+        id: `g13`,
+        pattern: `～ば～ほど`,
+        plain: `ば ほど`,
+        category: `程度・比較・強調`,
+        source: `TRY! 第6章 / 2018年N3`,
+        meaning: `「〜すればするほど、それに<ruby>合<rt>あ</rt></ruby>わせてどんどん〜になる」`,
+        connection: `<ruby>仮定形<rt>かていけい</rt></ruby>（ば<ruby>形<rt>けい</rt></ruby>） ＋ <ruby>辞書形<rt>じしょけい</rt></ruby> ＋ ほど`,
+        example: `<ruby>歴史<rt>れきし</rt></ruby>を<ruby>勉強<rt>べんきょう</rt></ruby>すればするほど、もっと<ruby>学<rt>まな</rt></ruby>びたいと<ruby>思<rt>おも</rt></ruby>うようになる。`,
+        note: `<ruby>同<rt>おな</rt></ruby>じ<ruby>動詞<rt>どうし</rt></ruby>や<ruby>形容詞<rt>けいようし</rt></ruby>を2<ruby>回<rt>かい</rt></ruby><ruby>並<rt>なら</rt></ruby>べるのがルールです（例：<ruby>安<rt>やす</rt></ruby>ければ<ruby>安<rt>やす</rt></ruby>いほど）。`
+      },
+      {
+        id: `g14`,
+        pattern: `～ばかりだ ／ ～<ruby>一方<rt>いっぽう</rt></ruby>だ`,
+        plain: `ばかりだ いっぽうだ 一方だ`,
+        category: `程度・比較・強調`,
+        source: `N3頻出文法`,
+        meaning: `「ある<ruby>方向<rt>ほうこう</rt></ruby>へどんどん<ruby>変化<rt>へんか</rt></ruby>し<ruby>続<rt>つづ</rt></ruby>ける」`,
+        connection: `<ruby>動詞<rt>どうし</rt></ruby><ruby>辞書形<rt>じしょけい</rt></ruby> ＋ ばかりだ ／ <ruby>一方<rt>いっぽう</rt></ruby>だ`,
+        example: `<ruby>運動不足<rt>うんどうぶそく</rt></ruby>のせいか、<ruby>体重<rt>たいじゅう</rt></ruby>は<ruby>増<rt>ふ</rt></ruby>える<ruby>一方<rt>いっぽう</rt></ruby>だ。`,
+        note: `「<ruby>増<rt>ふ</rt></ruby>える」「<ruby>減<rt>へ</rt></ruby>る」「<ruby>悪<rt>わる</rt></ruby>くなる」など<ruby>変化<rt>へんか</rt></ruby>の<ruby>動詞<rt>どうし</rt></ruby>に<ruby>付<rt>つ</rt></ruby>き、よくない<ruby>変化<rt>へんか</rt></ruby>に<ruby>多<rt>おお</rt></ruby>いです。`
+      },
+      {
+        id: `g15`,
+        pattern: `～ばかりでなく…も`,
+        plain: `ばかりでなく`,
+        category: `程度・比較・強調`,
+        source: `TRY! 第6章`,
+        meaning: `「〜だけでなく、さらに…も」`,
+        connection: `<ruby>普通形<rt>ふつうけい</rt></ruby>（ナ<ruby>形<rt>けい</rt></ruby>＋な ／ <ruby>名詞<rt>めいし</rt></ruby>） ＋ ばかりでなく`,
+        example: `この<ruby>店<rt>みせ</rt></ruby>はおいしいばかりでなく、<ruby>店員<rt>てんいん</rt></ruby>のサービスも<ruby>丁寧<rt>ていねい</rt></ruby>だ。`,
+        note: `「〜だけでなく」より<ruby>少<rt>すこ</rt></ruby>し<ruby>改<rt>あらた</rt></ruby>まった<ruby>表現<rt>ひょうげん</rt></ruby>です。`
+      },
+      {
+        id: `g16`,
+        pattern: `～どころか`,
+        plain: `どころか`,
+        category: `程度・比較・強調`,
+        source: `N3頻出文法`,
+        meaning: `「〜ではなくて、<ruby>実際<rt>じっさい</rt></ruby>は<ruby>全<rt>まった</rt></ruby>く<ruby>反対<rt>はんたい</rt></ruby>（またはずっとひどい・すごい）」`,
+        connection: `<ruby>普通形<rt>ふつうけい</rt></ruby>（ナ<ruby>形<rt>けい</rt></ruby>・<ruby>名詞<rt>めいし</rt></ruby>はそのまま） ＋ どころか`,
+        example: `<ruby>漢字<rt>かんじ</rt></ruby>を<ruby>覚<rt>おぼ</rt></ruby>えるどころか、ひらがなを<ruby>読<rt>よ</rt></ruby>むのにも<ruby>苦労<rt>くろう</rt></ruby>している。`,
+        note: `<ruby>前<rt>まえ</rt></ruby>の<ruby>内容<rt>ないよう</rt></ruby>を<ruby>強<rt>つよ</rt></ruby>く<ruby>打<rt>う</rt></ruby>ち<ruby>消<rt>け</rt></ruby>して、<ruby>現実<rt>げんじつ</rt></ruby>との<ruby>大<rt>おお</rt></ruby>きな<ruby>差<rt>さ</rt></ruby>を<ruby>示<rt>しめ</rt></ruby>します。`
+      },
+      {
+        id: `g17`,
+        pattern: `～さえ ／ ～でさえ`,
+        plain: `さえ でさえ`,
+        category: `程度・比較・強調`,
+        source: `N3頻出文法`,
+        meaning: `「<ruby>極端<rt>きょくたん</rt></ruby>な<ruby>例<rt>れい</rt></ruby>を<ruby>挙<rt>あ</rt></ruby>げて、〜までも<ruby>同<rt>おな</rt></ruby>じだ」と<ruby>強調<rt>きょうちょう</rt></ruby>する`,
+        connection: `<ruby>名詞<rt>めいし</rt></ruby>（＋<ruby>助詞<rt>じょし</rt></ruby>・で） ／ <ruby>動詞<rt>どうし</rt></ruby>て<ruby>形<rt>けい</rt></ruby> ＋ さえ`,
+        example: `この<ruby>問題<rt>もんだい</rt></ruby>は、<ruby>専門家<rt>せんもんか</rt></ruby>でさえ<ruby>答<rt>こた</rt></ruby>えがわからないそうだ。`,
+        note: `「〜さえ〜ば」の<ruby>形<rt>かたち</rt></ruby>では「ただ〜だけでいい」という<ruby>条件<rt>じょうけん</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>します。`
+      },
+      {
+        id: `g18`,
+        pattern: `～こそ`,
+        plain: `こそ`,
+        category: `程度・比較・強調`,
+        source: `N3頻出文法`,
+        meaning: `「<ruby>他<rt>ほか</rt></ruby>のものではなく、まさにこれだ」と<ruby>強<rt>つよ</rt></ruby>く<ruby>強調<rt>きょうちょう</rt></ruby>する`,
+        connection: `<ruby>名詞<rt>めいし</rt></ruby>・<ruby>助詞<rt>じょし</rt></ruby>・<ruby>動詞<rt>どうし</rt></ruby>て<ruby>形<rt>けい</rt></ruby> ＋ こそ`,
+        example: `<ruby>失敗<rt>しっぱい</rt></ruby>したときこそ、あきらめずに<ruby>前<rt>まえ</rt></ruby>を<ruby>向<rt>む</rt></ruby>くことが<ruby>大切<rt>たいせつ</rt></ruby>だ。`,
+        note: `「<ruby>今年<rt>ことし</rt></ruby>こそ<ruby>合格<rt>ごうかく</rt></ruby>する」「〜からこそ（TRY! 10<ruby>章<rt>しょう</rt></ruby>）」もよく<ruby>出<rt>で</rt></ruby>ます。`
+      },
+      {
+        id: `g19`,
+        pattern: `～につれて`,
+        plain: `につれて につれ`,
+        category: `程度・比較・強調`,
+        source: `N3頻出文法`,
+        meaning: `「<ruby>一方<rt>いっぽう</rt></ruby>の<ruby>変化<rt>へんか</rt></ruby>に<ruby>合<rt>あ</rt></ruby>わせて、もう<ruby>一方<rt>いっぽう</rt></ruby>もだんだん<ruby>変化<rt>へんか</rt></ruby>する」`,
+        connection: `<ruby>動詞<rt>どうし</rt></ruby><ruby>辞書形<rt>じしょけい</rt></ruby> ／ <ruby>名詞<rt>めいし</rt></ruby> ＋ につれて`,
+        example: `<ruby>高齢化<rt>こうれいか</rt></ruby>が<ruby>進<rt>すす</rt></ruby>むにつれて、<ruby>介護<rt>かいご</rt></ruby>の<ruby>施設<rt>しせつ</rt></ruby>がもっと<ruby>必要<rt>ひつよう</rt></ruby>になる。`,
+        note: `<ruby>自然<rt>しぜん</rt></ruby>な<ruby>変化<rt>へんか</rt></ruby>や<ruby>社会<rt>しゃかい</rt></ruby>の<ruby>変化<rt>へんか</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>すときに<ruby>使<rt>つか</rt></ruby>います。`
+      },
+      {
+        id: `g20`,
+        pattern: `～あまり（に）`,
+        plain: `あまり あまりに`,
+        category: `程度・比較・強調`,
+        source: `N3頻出文法`,
+        meaning: `「<ruby>感情<rt>かんじょう</rt></ruby>や<ruby>程度<rt>ていど</rt></ruby>があまりにも<ruby>強<rt>つよ</rt></ruby>すぎて、<ruby>普通<rt>ふつう</rt></ruby>ではない<ruby>結果<rt>けっか</rt></ruby>になる」`,
+        connection: `<ruby>動詞<rt>どうし</rt></ruby><ruby>辞書形<rt>じしょけい</rt></ruby>・た<ruby>形<rt>けい</rt></ruby> ／ ナ<ruby>形<rt>けい</rt></ruby>＋な ／ <ruby>名詞<rt>めいし</rt></ruby>＋の ＋ あまり`,
+        example: `<ruby>合格<rt>ごうかく</rt></ruby>の<ruby>知<rt>し</rt></ruby>らせを<ruby>聞<rt>き</rt></ruby>いて、うれしさのあまり<ruby>涙<rt>なみだ</rt></ruby>が<ruby>出<rt>で</rt></ruby>た。`,
+        note: `「<ruby>驚<rt>おどろ</rt></ruby>き」「<ruby>心配<rt>しんぱい</rt></ruby>」「<ruby>緊張<rt>きんちょう</rt></ruby>」など<ruby>心<rt>こころ</rt></ruby>の<ruby>動<rt>うご</rt></ruby>きを<ruby>表<rt>あらわ</rt></ruby>す<ruby>言葉<rt>ことば</rt></ruby>とよく<ruby>合<rt>あ</rt></ruby>います。`
+      },
+
+      // 3. 推量・主張・制限 (10)
+      {
+        id: `g21`,
+        pattern: `～べきだ ／ ～べきではない`,
+        plain: `べき べきだ べきではない`,
+        category: `推量・主張・制限`,
+        source: `TRY! 第6章`,
+        meaning: `「<ruby>当然<rt>とうぜん</rt></ruby>〜するほうがいい」「〜してはいけない」（<ruby>義務<rt>ぎむ</rt></ruby>・<ruby>忠告<rt>ちゅうこく</rt></ruby>）`,
+        connection: `<ruby>動詞<rt>どうし</rt></ruby><ruby>辞書形<rt>じしょけい</rt></ruby> ＋ べきだ（※「する」→「すべき」）`,
+        example: `<ruby>約束<rt>やくそく</rt></ruby>の<ruby>時間<rt>じかん</rt></ruby>は、どんなときでも<ruby>守<rt>まも</rt></ruby>るべきだ。`,
+        note: `「するべき」も「すべき」も<ruby>使<rt>つか</rt></ruby>います。<ruby>相手<rt>あいて</rt></ruby>に<ruby>直接<rt>ちょくせつ</rt></ruby>いうと<ruby>強<rt>つよ</rt></ruby>い<ruby>響<rt>ひび</rt></ruby>きになります。`
+      },
+      {
+        id: `g22`,
+        pattern: `～はずだ ／ ～はずがない`,
+        plain: `はずだ はずがない`,
+        category: `推量・主張・制限`,
+        source: `TRY! 第6章`,
+        meaning: `「<ruby>根拠<rt>こんきょ</rt></ruby>があるので、きっと〜だと<ruby>思<rt>おも</rt></ruby>う」「<ruby>絶対<rt>ぜったい</rt></ruby>に〜ではない」`,
+        connection: `<ruby>普通形<rt>ふつうけい</rt></ruby>（ナ<ruby>形<rt>けい</rt></ruby>＋な ／ <ruby>名詞<rt>めいし</rt></ruby>＋の） ＋ はずだ`,
+        example: `さっき<ruby>駅<rt>えき</rt></ruby>を<ruby>出<rt>で</rt></ruby>たばかりだから、あと<ruby>十分<rt>じゅっぷん</rt></ruby>で<ruby>着<rt>つ</rt></ruby>くはずだ。`,
+        note: `「〜はずだったのに」は「そうなる<ruby>予定<rt>よてい</rt></ruby>だったのに<ruby>違<rt>ちが</rt></ruby>った」という<ruby>意味<rt>いみ</rt></ruby>です。`
+      },
+      {
+        id: `g23`,
+        pattern: `～わけがない`,
+        plain: `わけがない`,
+        category: `推量・主張・制限`,
+        source: `TRY! 第10章`,
+        meaning: `「<ruby>理由<rt>りゆう</rt></ruby>を<ruby>考<rt>かんが</rt></ruby>えると、<ruby>絶対<rt>ぜったい</rt></ruby>に〜ということはあり<ruby>得<rt>え</rt></ruby>ない」`,
+        connection: `<ruby>普通形<rt>ふつうけい</rt></ruby>（ナ<ruby>形<rt>けい</rt></ruby>＋な ／ <ruby>名詞<rt>めいし</rt></ruby>＋の） ＋ わけがない`,
+        example: `まだ<ruby>一度<rt>いちど</rt></ruby>も<ruby>練習<rt>れんしゅう</rt></ruby>していないのに、<ruby>急<rt>きゅう</rt></ruby>に<ruby>弾<rt>ひ</rt></ruby>けるわけがない。`,
+        note: `「はずがない」と<ruby>似<rt>に</rt></ruby>ていますが、「わけがない」のほうが<ruby>強<rt>つよ</rt></ruby>い<ruby>否定<rt>ひてい</rt></ruby>になります。`
+      },
+      {
+        id: `g24`,
+        pattern: `～とは<ruby>限<rt>かぎ</rt></ruby>らない`,
+        plain: `とはかぎらない とは限らない`,
+        category: `推量・主張・制限`,
+        source: `TRY! 第10章`,
+        meaning: `「いつも<ruby>必<rt>かなら</rt></ruby>ず〜というわけではない」（<ruby>例外<rt>れいがい</rt></ruby>がある）`,
+        connection: `<ruby>普通形<rt>ふつうけい</rt></ruby> ＋ とは<ruby>限<rt>かぎ</rt></ruby>らない`,
+        example: `<ruby>有名<rt>ゆうめい</rt></ruby>な<ruby>大学<rt>だいがく</rt></ruby>を<ruby>出<rt>で</rt></ruby>たからといって、<ruby>仕事<rt>しごと</rt></ruby>ができるとは<ruby>限<rt>かぎ</rt></ruby>らない。`,
+        note: `「<ruby>全部<rt>ぜんぶ</rt></ruby>がそうではない」と<ruby>冷静<rt>れいせい</rt></ruby>に<ruby>言<rt>い</rt></ruby>いたいときに<ruby>使<rt>つか</rt></ruby>います。`
+      },
+      {
+        id: `g25`,
+        pattern: `～しかない`,
+        plain: `しかない`,
+        category: `推量・主張・制限`,
+        source: `TRY! 第10章`,
+        meaning: `「<ruby>他<rt>ほか</rt></ruby>の<ruby>方法<rt>ほうほう</rt></ruby>がなく、ただ〜するよりほかに<ruby>道<rt>みち</rt></ruby>がない」`,
+        connection: `<ruby>動詞<rt>どうし</rt></ruby><ruby>辞書形<rt>じしょけい</rt></ruby> ＋ しかない`,
+        example: `<ruby>終電<rt>しゅうでん</rt></ruby>を<ruby>逃<rt>のが</rt></ruby>してしまったので、<ruby>歩<rt>ある</rt></ruby>いて<ruby>帰<rt>かえ</rt></ruby>るしかない。`,
+        note: `「しかたがないからこれをする」という<ruby>気持<rt>きも</rt></ruby>ちが<ruby>含<rt>ふく</rt></ruby>まれます。`
+      },
+      {
+        id: `g26`,
+        pattern: `～っこない`,
+        plain: `っこない`,
+        category: `推量・主張・制限`,
+        source: `TRY! 第10章`,
+        meaning: `「<ruby>絶対<rt>ぜったい</rt></ruby>に〜できるはずがない」（<ruby>話<rt>はな</rt></ruby>し<ruby>手<rt>て</rt></ruby>の<ruby>強<rt>つよ</rt></ruby>い<ruby>否定<rt>ひてい</rt></ruby>）`,
+        connection: `<ruby>動詞<rt>どうし</rt></ruby>ます<ruby>形<rt>けい</rt></ruby> ＋ っこない`,
+        example: `こんなに<ruby>難<rt>むずか</rt></ruby>しいパズル、<ruby>十分<rt>じゅっぷん</rt></ruby>で<ruby>解<rt>と</rt></ruby>けっこないよ。`,
+        note: `カジュアルな<ruby>話<rt>はな</rt></ruby>し<ruby>言葉<rt>ことば</rt></ruby>（<ruby>口語<rt>こうご</rt></ruby>）でよく<ruby>使<rt>つか</rt></ruby>います。`
+      },
+      {
+        id: `g27`,
+        pattern: `～ことになる ／ ～ことにする`,
+        plain: `ことになる ことにする`,
+        category: `推量・主張・制限`,
+        source: `N3頻出文法`,
+        meaning: `ことになる＝<ruby>周囲<rt>しゅうい</rt></ruby>やルールで<ruby>決<rt>き</rt></ruby>まる ／ ことにする＝<ruby>自分<rt>じぶん</rt></ruby>で<ruby>決<rt>き</rt></ruby>める`,
+        connection: `<ruby>動詞<rt>どうし</rt></ruby><ruby>辞書形<rt>じしょけい</rt></ruby>・ない<ruby>形<rt>けい</rt></ruby> ＋ ことになる ／ ことにする`,
+        example: `<ruby>来月<rt>らいげつ</rt></ruby>から、<ruby>大阪<rt>おおさか</rt></ruby>の<ruby>支社<rt>ししゃ</rt></ruby>で<ruby>働<rt>はたら</rt></ruby>くことになりました。`,
+        note: `「ことになっている（<ruby>規則<rt>きそく</rt></ruby>・<ruby>予定<rt>よてい</rt></ruby>）」は2018<ruby>年<rt>ねん</rt></ruby>N3でも<ruby>出題<rt>しゅつだい</rt></ruby>されました。`
+      },
+      {
+        id: `g28`,
+        pattern: `～ことはない`,
+        plain: `ことはない`,
+        category: `推量・主張・制限`,
+        source: `N3頻出文法`,
+        meaning: `「わざわざ〜する<ruby>必要<rt>ひつよう</rt></ruby>はない」`,
+        connection: `<ruby>動詞<rt>どうし</rt></ruby><ruby>辞書形<rt>じしょけい</rt></ruby> ＋ ことはない`,
+        example: `まだ<ruby>時間<rt>じかん</rt></ruby>はたっぷりあるから、そんなに<ruby>急<rt>いそ</rt></ruby>ぐことはないよ。`,
+        note: `<ruby>相手<rt>あいて</rt></ruby>を<ruby>安心<rt>あんしん</rt></ruby>させたりアドバイスしたりするときに<ruby>使<rt>つか</rt></ruby>います。`
+      },
+      {
+        id: `g29`,
+        pattern: `～に<ruby>決<rt>き</rt></ruby>まっている`,
+        plain: `にきまっている に決まっている`,
+        category: `推量・主張・制限`,
+        source: `TRY! 第4章`,
+        meaning: `「<ruby>絶対<rt>ぜったい</rt></ruby>に〜に<ruby>違<rt>ちが</rt></ruby>いない」（<ruby>話<rt>はな</rt></ruby>し<ruby>手<rt>て</rt></ruby>の<ruby>強<rt>つよ</rt></ruby>い<ruby>確信<rt>かくしん</rt></ruby>）`,
+        connection: `<ruby>普通形<rt>ふつうけい</rt></ruby> ＋ に<ruby>決<rt>き</rt></ruby>まっている`,
+        example: `<ruby>毎日<rt>まいにち</rt></ruby>あんなに<ruby>頑張<rt>がんば</rt></ruby>っていたのだから、<ruby>合格<rt>ごうかく</rt></ruby>するに<ruby>決<rt>き</rt></ruby>まっている。`,
+        note: `<ruby>客観的<rt>きゃっかんてき</rt></ruby>な<ruby>根拠<rt>こんきょ</rt></ruby>よりも、<ruby>自分<rt>じぶん</rt></ruby>の「きっとそうだ！」という<ruby>思<rt>おも</rt></ruby>い<ruby>込<rt>こ</rt></ruby>みです。`
+      },
+      {
+        id: `g30`,
+        pattern: `～ことだ`,
+        plain: `ことだ`,
+        category: `推量・主張・制限`,
+        source: `N3頻出文法`,
+        meaning: `「〜するのが<ruby>大切<rt>たいせつ</rt></ruby>だ・〜したほうがいい」（<ruby>一般的<rt>いっぱんてき</rt></ruby>なアドバイス）`,
+        connection: `<ruby>動詞<rt>どうし</rt></ruby><ruby>辞書形<rt>じしょけい</rt></ruby>・ない<ruby>形<rt>けい</rt></ruby> ＋ ことだ`,
+        example: `<ruby>試験<rt>しけん</rt></ruby>で<ruby>失敗<rt>しっぱい</rt></ruby>しないためには、<ruby>普段<rt>ふだん</rt></ruby>からよく<ruby>復習<rt>ふくしゅう</rt></ruby>することだ。`,
+        note: `<ruby>命令<rt>めいれい</rt></ruby>や<ruby>注意<rt>ちゅうい</rt></ruby><ruby>書<rt>が</rt></ruby>きの<ruby>文末<rt>ぶんまつ</rt></ruby>に「〜こと」だけ<ruby>使<rt>つか</rt></ruby>うこともあります。`
+      },
+
+      // 4. 時間・状態・傾向 (10)
+      {
+        id: `g31`,
+        pattern: `～たとたん（に）`,
+        plain: `たとたん`,
+        category: `時間・状態・傾向`,
+        source: `TRY! 第2章`,
+        meaning: `「〜したすぐその<ruby>瞬間<rt>しゅんかん</rt></ruby>に、<ruby>思<rt>おも</rt></ruby>いがけないことが<ruby>起<rt>お</rt></ruby>きた」`,
+        connection: `<ruby>動詞<rt>どうし</rt></ruby>た<ruby>形<rt>けい</rt></ruby> ＋ とたん（に）`,
+        example: `<ruby>窓<rt>まど</rt></ruby>を<ruby>開<rt>あ</rt></ruby>けたとたん、<ruby>冷<rt>つめ</rt></ruby>たい<ruby>風<rt>かぜ</rt></ruby>が<ruby>入<rt>はい</rt></ruby>ってきた。`,
+        note: `<ruby>後<rt>うし</rt></ruby>ろには「<ruby>自分<rt>じぶん</rt></ruby>の<ruby>意志<rt>いし</rt></ruby>・<ruby>命令<rt>めいれい</rt></ruby>」の<ruby>文<rt>ぶん</rt></ruby>は<ruby>来<rt>こ</rt></ruby>られません。`
+      },
+      {
+        id: `g32`,
+        pattern: `～うちに`,
+        plain: `うちに`,
+        category: `時間・状態・傾向`,
+        source: `TRY! 第7・9章`,
+        meaning: `「〜という<ruby>状態<rt>じょうたい</rt></ruby>が<ruby>変<rt>か</rt></ruby>わらない<ruby>間<rt>あいだ</rt></ruby>に／〜している<ruby>間<rt>あいだ</rt></ruby>に<ruby>自然<rt>しぜん</rt></ruby>に」`,
+        connection: `<ruby>動詞<rt>どうし</rt></ruby><ruby>辞書形<rt>じしょけい</rt></ruby>・ている<ruby>形<rt>けい</rt></ruby>・ない<ruby>形<rt>けい</rt></ruby> ／ イ<ruby>形<rt>けい</rt></ruby> ／ ナ<ruby>形<rt>けい</rt></ruby>＋な ／ <ruby>名詞<rt>めいし</rt></ruby>＋の ＋ うちに`,
+        example: `<ruby>暗<rt>くら</rt></ruby>くならないうちに、<ruby>早<rt>はや</rt></ruby>く<ruby>家<rt>いえ</rt></ruby>に<ruby>帰<rt>かえ</rt></ruby>りましょう。`,
+        note: `「<ruby>練習<rt>れんしゅう</rt></ruby>しているうちに<ruby>上手<rt>じょうず</rt></ruby>になった」のように<ruby>自然<rt>しぜん</rt></ruby>な<ruby>変化<rt>へんか</rt></ruby>も<ruby>表<rt>あらわ</rt></ruby>します。`
+      },
+      {
+        id: `g33`,
+        pattern: `～<ruby>最中<rt>さいちゅう</rt></ruby>に`,
+        plain: `さいちゅうに 最中に`,
+        category: `時間・状態・傾向`,
+        source: `TRY! 第9章`,
+        meaning: `「ちょうど〜している<ruby>真<rt>ま</rt></ruby>っ<ruby>最中<rt>さいちゅう</rt></ruby>に（<ruby>邪魔<rt>じゃま</rt></ruby>や<ruby>出来事<rt>できごと</rt></ruby>が<ruby>起<rt>お</rt></ruby>きた）」`,
+        connection: `<ruby>動詞<rt>どうし</rt></ruby>ている<ruby>形<rt>けい</rt></ruby> ／ <ruby>名詞<rt>めいし</rt></ruby>＋の ＋ <ruby>最中<rt>さいちゅう</rt></ruby>に`,
+        example: `<ruby>大事<rt>だいじ</rt></ruby>な<ruby>会議<rt>かいぎ</rt></ruby>の<ruby>最中<rt>さいちゅう</rt></ruby>に、<ruby>携帯電話<rt>けいたいでんわ</rt></ruby>が<ruby>鳴<rt>な</rt></ruby>ってしまった。`,
+        note: `ある<ruby>程度<rt>ていど</rt></ruby><ruby>時間<rt>じかん</rt></ruby>がかかる<ruby>動作<rt>どうさ</rt></ruby>（<ruby>食事<rt>しょくじ</rt></ruby>・<ruby>試験<rt>しけん</rt></ruby>・<ruby>会話<rt>かいわ</rt></ruby>など）に<ruby>使<rt>つか</rt></ruby>います。`
+      },
+      {
+        id: `g34`,
+        pattern: `～きり`,
+        plain: `きり`,
+        category: `時間・状態・傾向`,
+        source: `N3頻出文法`,
+        meaning: `「〜したあと、それっきりずっと（<ruby>次<rt>つぎ</rt></ruby>の<ruby>変化<rt>へんか</rt></ruby>がない）」`,
+        connection: `<ruby>動詞<rt>どうし</rt></ruby>た<ruby>形<rt>けい</rt></ruby> ／ <ruby>名詞<rt>めいし</rt></ruby> ＋ きり`,
+        example: `<ruby>彼<rt>かれ</rt></ruby>は<ruby>十年<rt>じゅうねん</rt></ruby><ruby>前<rt>まえ</rt></ruby>に<ruby>外国<rt>がいこく</rt></ruby>へ<ruby>行<rt>い</rt></ruby>ったきり、<ruby>一度<rt>いちど</rt></ruby>も<ruby>帰<rt>かえ</rt></ruby>ってこない。`,
+        note: `「<ruby>二人<rt>ふたり</rt></ruby>きり」のように「〜だけ」という<ruby>意味<rt>いみ</rt></ruby>もあります。`
+      },
+      {
+        id: `g35`,
+        pattern: `～まま`,
+        plain: `まま`,
+        category: `時間・状態・傾向`,
+        source: `TRY! 第5章`,
+        meaning: `「<ruby>前<rt>まえ</rt></ruby>の<ruby>状態<rt>じょうたい</rt></ruby>を<ruby>変<rt>か</rt></ruby>えないで、そのままの<ruby>状態<rt>じょうたい</rt></ruby>で」`,
+        connection: `<ruby>動詞<rt>どうし</rt></ruby>た<ruby>形<rt>けい</rt></ruby>・ない<ruby>形<rt>けい</rt></ruby> ／ イ<ruby>形<rt>けい</rt></ruby> ／ ナ<ruby>形<rt>けい</rt></ruby>＋な ／ <ruby>名詞<rt>めいし</rt></ruby>＋の ＋ まま`,
+        example: `<ruby>電気<rt>でんき</rt></ruby>をつけたまま<ruby>寝<rt>ね</rt></ruby>てしまった。`,
+        note: `<ruby>普通<rt>ふつう</rt></ruby>とはちょっと<ruby>違<rt>ちが</rt></ruby>う<ruby>状態<rt>じょうたい</rt></ruby>が<ruby>続<rt>つづ</rt></ruby>くときによく<ruby>使<rt>つか</rt></ruby>います。`
+      },
+      {
+        id: `g36`,
+        pattern: `～かけ（の・だ）`,
+        plain: `かけ かけの かけだ`,
+        category: `時間・状態・傾向`,
+        source: `TRY! 第9章`,
+        meaning: `「<ruby>途中<rt>とちゅう</rt></ruby>までして、まだ<ruby>終<rt>お</rt></ruby>わっていない<ruby>状態<rt>じょうたい</rt></ruby>」`,
+        connection: `<ruby>動詞<rt>どうし</rt></ruby>ます<ruby>形<rt>けい</rt></ruby> ＋ かけ（の＋<ruby>名詞<rt>めいし</rt></ruby> ／ だ）`,
+        example: `テーブルの<ruby>上<rt>うえ</rt></ruby>に、<ruby>食<rt>た</rt></ruby>べかけのパンが<ruby>置<rt>お</rt></ruby>いてある。`,
+        note: `「<ruby>読<rt>よ</rt></ruby>みかけの<ruby>本<rt>ほん</rt></ruby>」「<ruby>言<rt>い</rt></ruby>いかけてやめた」のように<ruby>使<rt>つか</rt></ruby>います。`
+      },
+      {
+        id: `g37`,
+        pattern: `～がち`,
+        plain: `がち`,
+        category: `時間・状態・傾向`,
+        source: `N3頻出文法`,
+        meaning: `「よくない<ruby>傾向<rt>けいこう</rt></ruby>として、〜しやすい・よく〜になる」`,
+        connection: `<ruby>動詞<rt>どうし</rt></ruby>ます<ruby>形<rt>けい</rt></ruby> ／ <ruby>名詞<rt>めいし</rt></ruby> ＋ がち（だ・な・に）`,
+        example: `<ruby>一人暮<rt>ひとりぐ</rt></ruby>らしを<ruby>始<rt>はじ</rt></ruby>めると、どうしても<ruby>野菜<rt>やさい</rt></ruby>が<ruby>不足<rt>ふそく</rt></ruby>しがちだ。`,
+        note: `「<ruby>忘<rt>わす</rt></ruby>れがち」「<ruby>病気<rt>びょうき</rt></ruby>がち」「<ruby>遅<rt>おく</rt></ruby>れがち」などマイナス<ruby>傾向<rt>けいこう</rt></ruby>が<ruby>中心<rt>ちゅうしん</rt></ruby>です。`
+      },
+      {
+        id: `g38`,
+        pattern: `～ぎみ`,
+        plain: `ぎみ`,
+        category: `時間・状態・傾向`,
+        source: `N3頻出文法`,
+        meaning: `「<ruby>少<rt>すこ</rt></ruby>し〜の<ruby>傾向<rt>けいこう</rt></ruby>がある・<ruby>少<rt>すこ</rt></ruby>し〜のように<ruby>見<rt>み</rt></ruby>える」`,
+        connection: `<ruby>動詞<rt>どうし</rt></ruby>ます<ruby>形<rt>けい</rt></ruby> ／ <ruby>名詞<rt>めいし</rt></ruby> ＋ ぎみ（だ・の）`,
+        example: `<ruby>最近<rt>さいきん</rt></ruby><ruby>仕事<rt>しごと</rt></ruby>が<ruby>忙<rt>いそが</rt></ruby>しくて、<ruby>少<rt>すこ</rt></ruby>し<ruby>疲<rt>つか</rt></ruby>れぎみです。`,
+        note: `「<ruby>風邪<rt>かぜ</rt></ruby>ぎみ」「<ruby>遅<rt>おく</rt></ruby>れぎみ」「<ruby>太<rt>ふと</rt></ruby>りぎみ」など<ruby>体調<rt>たいちょう</rt></ruby>や<ruby>様子<rt>ようす</rt></ruby>によく<ruby>使<rt>つか</rt></ruby>います。`
+      },
+      {
+        id: `g39`,
+        pattern: `～っぽい`,
+        plain: `っぽい`,
+        category: `時間・状態・傾向`,
+        source: `TRY! 第10章`,
+        meaning: `「〜のような<ruby>感<rt>かん</rt></ruby>じがする・〜しやすい<ruby>性格<rt>せいかく</rt></ruby>だ」`,
+        connection: `<ruby>動詞<rt>どうし</rt></ruby>ます<ruby>形<rt>けい</rt></ruby> ／ イ<ruby>形<rt>けい</rt></ruby><ruby>語幹<rt>ごかん</rt></ruby> ／ <ruby>名詞<rt>めいし</rt></ruby> ＋ っぽい`,
+        example: `うちの<ruby>弟<rt>おとうと</rt></ruby>は<ruby>飽<rt>あ</rt></ruby>きっぽくて、<ruby>何<rt>なに</rt></ruby>を<ruby>始<rt>はじ</rt></ruby>めても<ruby>三日<rt>みっか</rt></ruby>しか<ruby>続<rt>つづ</rt></ruby>かない。`,
+        note: `「<ruby>子供<rt>こども</rt></ruby>っぽい」「<ruby>怒<rt>おこ</rt></ruby>りっぽい」「<ruby>白<rt>しろ</rt></ruby>っぽい」のようにイ<ruby>形容詞<rt>けいようし</rt></ruby>と<ruby>同<rt>おな</rt></ruby>じ<ruby>活用<rt>かつよう</rt></ruby>をします。`
+      },
+      {
+        id: `g40`,
+        pattern: `～ずに ／ ～ずにはいられない`,
+        plain: `ずに ずにはいられない`,
+        category: `時間・状態・傾向`,
+        source: `TRY! 第5・9章`,
+        meaning: `ずに＝〜しないで ／ ずにはいられない＝<ruby>我慢<rt>がまん</rt></ruby>できずに〜してしまう`,
+        connection: `<ruby>動詞<rt>どうし</rt></ruby>ない<ruby>形<rt>けい</rt></ruby>（ない→ず）※「する」→「せず」 ＋ に ／ にはいられない`,
+        example: `その<ruby>悲<rt>かな</rt></ruby>しいニュースを<ruby>聞<rt>き</rt></ruby>いて、<ruby>泣<rt>な</rt></ruby>かずにはいられなかった。`,
+        note: `「〜ないで」の<ruby>少<rt>すこ</rt></ruby>しかたい<ruby>表現<rt>ひょうげん</rt></ruby>が「〜ずに」です。「せず」の<ruby>変化<rt>へんか</rt></ruby>に<ruby>注意<rt>ちゅうい</rt></ruby>！`
+      },
+
+      // 5. 会話・引用・敬語 (10)
+      {
+        id: `g41`,
+        pattern: `～ばよかった`,
+        plain: `ばよかった`,
+        category: `会話・引用・敬語`,
+        source: `TRY! 第4章`,
+        meaning: `「〜すればよかったのに（<ruby>実際<rt>じっさい</rt></ruby>はしなくて<ruby>後悔<rt>こうかい</rt></ruby>している）」`,
+        connection: `<ruby>仮定形<rt>かていけい</rt></ruby>（ば<ruby>形<rt>けい</rt></ruby>） ＋ よかった`,
+        example: `こんなに<ruby>雨<rt>あめ</rt></ruby>が<ruby>降<rt>ふ</rt></ruby>るなら、<ruby>傘<rt>かさ</rt></ruby>を<ruby>持<rt>も</rt></ruby>ってくればよかった。`,
+        note: `「〜なければよかった（したけど<ruby>後悔<rt>こうかい</rt></ruby>）」の<ruby>形<rt>かたち</rt></ruby>も<ruby>大切<rt>たいせつ</rt></ruby>です。`
+      },
+      {
+        id: `g42`,
+        pattern: `～っけ`,
+        plain: `っけ`,
+        category: `会話・引用・敬語`,
+        source: `TRY! 第4章`,
+        meaning: `「〜だったかな？<ruby>思<rt>おも</rt></ruby>い<ruby>出<rt>だ</rt></ruby>せないから<ruby>確認<rt>かくにん</rt></ruby>したい」`,
+        connection: `<ruby>普通形<rt>ふつうけい</rt></ruby>（<ruby>過去形<rt>かこけい</rt></ruby>・だ<ruby>形<rt>けい</rt></ruby>が<ruby>多<rt>おお</rt></ruby>い） ＋ っけ`,
+        example: `<ruby>明日<rt>あした</rt></ruby>の<ruby>集合時間<rt>しゅうごうじかん</rt></ruby>は、<ruby>午前<rt>ごぜん</rt></ruby><ruby>九時<rt>くじ</rt></ruby>だったっけ？`,
+        note: `<ruby>友<rt>とも</rt></ruby>だちとの<ruby>会話<rt>かいわ</rt></ruby>や<ruby>独<rt>ひと</rt></ruby>り<ruby>言<rt>ごと</rt></ruby>でよく<ruby>使<rt>つか</rt></ruby>う<ruby>確認<rt>かくにん</rt></ruby>の<ruby>表現<rt>ひょうげん</rt></ruby>です。`
+      },
+      {
+        id: `g43`,
+        pattern: `～ということだ`,
+        plain: `ということだ`,
+        category: `会話・引用・敬語`,
+        source: `TRY! 第1・3章`,
+        meaning: `「〜という<ruby>話<rt>はなし</rt></ruby>だ（<ruby>伝聞<rt>でんぶん</rt></ruby>）」または「つまり〜という<ruby>意味<rt>いみ</rt></ruby>だ」`,
+        connection: `<ruby>普通形<rt>ふつうけい</rt></ruby> ＋ ということだ`,
+        example: `<ruby>天気予報<rt>てんきよほう</rt></ruby>によると、<ruby>週末<rt>しゅうまつ</rt></ruby>は<ruby>台風<rt>たいふう</rt></ruby>が<ruby>近<rt>ちか</rt></ruby>づくということだ。`,
+        note: `<ruby>新聞<rt>しんぶん</rt></ruby>やニュース、<ruby>人<rt>ひと</rt></ruby>からの<ruby>話<rt>はなし</rt></ruby>を<ruby>伝<rt>つた</rt></ruby>えるときに<ruby>使<rt>つか</rt></ruby>います。`
+      },
+      {
+        id: `g44`,
+        pattern: `～に<ruby>対<rt>たい</rt></ruby>して`,
+        plain: `にたいして に対して`,
+        category: `会話・引用・敬語`,
+        source: `TRY! 第3章`,
+        meaning: `「〜に<ruby>向<rt>む</rt></ruby>かって（<ruby>態度<rt>たいど</rt></ruby>・<ruby>行動<rt>こうどう</rt></ruby>）」または「〜と<ruby>反対<rt>はんたい</rt></ruby>に（<ruby>対比<rt>たいひ</rt></ruby>）」`,
+        connection: `<ruby>名詞<rt>めいし</rt></ruby>（＋の） ＋ に<ruby>対<rt>たい</rt></ruby>して`,
+        example: `<ruby>誰<rt>だれ</rt></ruby>に<ruby>対<rt>たい</rt></ruby>しても<ruby>丁寧<rt>ていねい</rt></ruby>な<ruby>言葉<rt>ことば</rt></ruby>を<ruby>使<rt>つか</rt></ruby>うようにしています。`,
+        note: `「〜に<ruby>対<rt>たい</rt></ruby>する＋<ruby>名詞<rt>めいし</rt></ruby>」（例：<ruby>日本<rt>にほん</rt></ruby>に<ruby>対<rt>たい</rt></ruby>する<ruby>興味<rt>きょうみ</rt></ruby>）の<ruby>形<rt>かたち</rt></ruby>も<ruby>覚<rt>おぼ</rt></ruby>えましょう。`
+      },
+      {
+        id: `g45`,
+        pattern: `～にとって`,
+        plain: `にとって`,
+        category: `会話・引用・敬語`,
+        source: `TRY! 第6章`,
+        meaning: `「〜の<ruby>立場<rt>たちば</rt></ruby>から<ruby>見<rt>み</rt></ruby>ると・〜の<ruby>視点<rt>してん</rt></ruby>では」`,
+        connection: `<ruby>名詞<rt>めいし</rt></ruby> ＋ にとって`,
+        example: `<ruby>留学生<rt>りゅうがくせい</rt></ruby>にとって、<ruby>敬語<rt>けいご</rt></ruby>を<ruby>正<rt>ただ</rt></ruby>しく<ruby>使<rt>つか</rt></ruby>うのは<ruby>難<rt>むずか</rt></ruby>しいことだ。`,
+        note: `<ruby>後<rt>うし</rt></ruby>ろには「<ruby>大切<rt>たいせつ</rt></ruby>だ」「<ruby>難<rt>むずか</rt></ruby>しい」「<ruby>必要<rt>ひつよう</rt></ruby>だ」など<ruby>評価<rt>ひょうか</rt></ruby>の<ruby>言葉<rt>ことば</rt></ruby>が<ruby>来<rt>き</rt></ruby>ます。`
+      },
+      {
+        id: `g46`,
+        pattern: `～として`,
+        plain: `として`,
+        category: `会話・引用・敬語`,
+        source: `N3頻出文法 / 2018年N3`,
+        meaning: `「〜という<ruby>立場<rt>たちば</rt></ruby>・<ruby>資格<rt>しかく</rt></ruby>・<ruby>役割<rt>やくわり</rt></ruby>で」`,
+        connection: `<ruby>名詞<rt>めいし</rt></ruby> ＋ として`,
+        example: `<ruby>彼<rt>かれ</rt></ruby>は<ruby>小説家<rt>しょうせつか</rt></ruby>として<ruby>有名<rt>ゆうめい</rt></ruby>だが、<ruby>普段<rt>ふだん</rt></ruby>は<ruby>病院<rt>びょういん</rt></ruby>で<ruby>働<rt>はたら</rt></ruby>く<ruby>医者<rt>いしゃ</rt></ruby>だ。`,
+        note: `2018<ruby>年<rt>ねん</rt></ruby>JLPT N3<ruby>大問<rt>だいもん</rt></ruby>1の1<ruby>問目<rt>もんめ</rt></ruby>で<ruby>出題<rt>しゅつだい</rt></ruby>された<ruby>超頻出<rt>ちょうひんしゅつ</rt></ruby><ruby>文法<rt>ぶんぽう</rt></ruby>です。`
+      },
+      {
+        id: `g47`,
+        pattern: `～としたら ／ ～とすれば`,
+        plain: `としたら とすれば`,
+        category: `会話・引用・敬語`,
+        source: `N3頻出文法 / 2018年N3`,
+        meaning: `「もし〜だと<ruby>仮定<rt>かてい</rt></ruby>するなら（そのときはどうなるか）」`,
+        connection: `<ruby>普通形<rt>ふつうけい</rt></ruby> ＋ としたら ／ とすれば`,
+        example: `もし<ruby>自分<rt>じぶん</rt></ruby>を<ruby>色<rt>いろ</rt></ruby>で<ruby>表<rt>あらわ</rt></ruby>すとしたら、<ruby>何色<rt>なにいろ</rt></ruby>を<ruby>選<rt>えら</rt></ruby>びますか。`,
+        note: `<ruby>実際<rt>じっさい</rt></ruby>にはまだ<ruby>決<rt>き</rt></ruby>まっていないことや<ruby>想像<rt>そうぞう</rt></ruby>の<ruby>話<rt>はなし</rt></ruby>をするときに<ruby>使<rt>つか</rt></ruby>います。`
+      },
+      {
+        id: `g48`,
+        pattern: `～<ruby>向<rt>む</rt></ruby>け ／ ～<ruby>向<rt>む</rt></ruby>き`,
+        plain: `むけ むき 向け 向き`,
+        category: `会話・引用・敬語`,
+        source: `TRY! 第9章 / N3頻出`,
+        meaning: `「<ruby>向<rt>む</rt></ruby>け＝〜を<ruby>対象<rt>たいしょう</rt></ruby>に<ruby>作<rt>つく</rt></ruby>られた」「<ruby>向<rt>む</rt></ruby>き＝〜にちょうど<ruby>合<rt>あ</rt></ruby>う」`,
+        connection: `<ruby>名詞<rt>めいし</rt></ruby> ＋ <ruby>向<rt>む</rt></ruby>け（だ・の） ／ <ruby>向<rt>む</rt></ruby>き（だ・の）`,
+        example: `これはN3を<ruby>受験<rt>じゅけん</rt></ruby>する<ruby>学習者<rt>がくしゅうしゃ</rt></ruby><ruby>向<rt>む</rt></ruby>けの<ruby>文法<rt>ぶんぽう</rt></ruby>ノートです。`,
+        note: `「<ruby>子供<rt>こども</rt></ruby><ruby>向<rt>む</rt></ruby>けの<ruby>本<rt>ほん</rt></ruby>（<ruby>目的<rt>もくてき</rt></ruby>）」「<ruby>家族<rt>かぞく</rt></ruby><ruby>向<rt>む</rt></ruby>きの<ruby>部屋<rt>へや</rt></ruby>（<ruby>適性<rt>てきせい</rt></ruby>）」の<ruby>違<rt>ちが</rt></ruby>いを<ruby>整理<rt>せいり</rt></ruby>しましょう。`
+      },
+      {
+        id: `g49`,
+        pattern: `～ておく ／ ～せておく`,
+        plain: `ておく せておく`,
+        category: `会話・引用・敬語`,
+        source: `TRY! 第2章 / 2018年N3`,
+        meaning: `「<ruby>前<rt>まえ</rt></ruby>もって<ruby>準備<rt>じゅんび</rt></ruby>として〜する」「そのままにしておく」`,
+        connection: `<ruby>動詞<rt>どうし</rt></ruby>て<ruby>形<rt>けい</rt></ruby> ＋ おく（<ruby>口語<rt>こうご</rt></ruby>：〜とく）`,
+        example: `<ruby>今夜<rt>こんや</rt></ruby><ruby>行<rt>い</rt></ruby>くレストランは、<ruby>私<rt>わたし</rt></ruby>が<ruby>先<rt>さき</rt></ruby>に<ruby>予約<rt>よやく</rt></ruby>しておきますね。`,
+        note: `2018<ruby>年<rt>ねん</rt></ruby>N3の<ruby>問題<rt>もんだい</rt></ruby>1でも「<ruby>予約<rt>よやく</rt></ruby>しておくよ」が<ruby>正解<rt>せいかい</rt></ruby>として<ruby>出題<rt>しゅつだい</rt></ruby>されました。`
+      },
+      {
+        id: `g50`,
+        pattern: `～させていただく ／ <ruby>存<rt>ぞん</rt></ruby>じ<ruby>上<rt>あ</rt></ruby>げる`,
+        plain: `させていただく ぞんじあげる 存じ上げる`,
+        category: `会話・引用・敬語`,
+        source: `TRY! 第8章`,
+        meaning: `させていただく＝<ruby>許可<rt>きょか</rt></ruby>を<ruby>得<rt>え</rt></ruby>てする ／ <ruby>存<rt>ぞん</rt></ruby>じ<ruby>上<rt>あ</rt></ruby>げる＝<ruby>知<rt>し</rt></ruby>っている（<ruby>謙譲語<rt>けんじょうご</rt></ruby>）`,
+        connection: `<ruby>使役<rt>しえき</rt></ruby>て<ruby>形<rt>けい</rt></ruby>＋いただく ／ <ruby>名詞<rt>めいし</rt></ruby>＋を＋<ruby>存<rt>ぞん</rt></ruby>じ<ruby>上<rt>あ</rt></ruby>げる`,
+        example: `<ruby>田中<rt>たなか</rt></ruby><ruby>様<rt>さま</rt></ruby>のお<ruby>名前<rt>なまえ</rt></ruby>は<ruby>以前<rt>いぜん</rt></ruby>から<ruby>存<rt>ぞん</rt></ruby>じ<ruby>上<rt>あ</rt></ruby>げております。`,
+        note: `<ruby>面接<rt>めんせつ</rt></ruby>やビジネス<ruby>会話<rt>かいわ</rt></ruby>で<ruby>相手<rt>あいて</rt></ruby>に<ruby>敬意<rt>けいい</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>す<ruby>大切<rt>たいせつ</rt></ruby>な<ruby>敬語<rt>けいご</rt></ruby>です。`
+      }
+    ];
+
+    const appState = {
+      progress: {},
+      rubyOn: true,
+      statusFilter: 'all',
+      categoryFilter: 'all',
+      searchQuery: '',
+      deckOrder: GRAMMAR_CARDS.map(function (c) { return c.id; }),
+      currentIndex: 0,
+      isFlipped: false,
+      touchStartX: null,
+      touchStartY: null
+    };
+
+    function getCardById(id) {
+      for (let i = 0; i < GRAMMAR_CARDS.length; i++) {
+        if (GRAMMAR_CARDS[i].id === id) return GRAMMAR_CARDS[i];
+      }
+      return null;
+    }
+
+    function getCardStatus(id) {
+      return appState.progress[id] || 'unseen';
+    }
+
+    function getFilteredCards() {
+      const result = [];
+      for (let i = 0; i < appState.deckOrder.length; i++) {
+        const card = getCardById(appState.deckOrder[i]);
+        if (!card) continue;
+        const st = getCardStatus(card.id);
+        if (appState.statusFilter !== 'all' && st !== appState.statusFilter) continue;
+        if (appState.categoryFilter !== 'all' && card.category !== appState.categoryFilter) continue;
+        result.push(card);
+      }
+      return result;
+    }
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        try {
+          await window.notebookAppApi.setAppState({
+            progress: appState.progress,
+            rubyOn: appState.rubyOn,
+            statusFilter: appState.statusFilter,
+            categoryFilter: appState.categoryFilter,
+            deckOrder: appState.deckOrder,
+            currentIndex: appState.currentIndex
+          });
+        } catch (err) {
+          // Ignore transient host persistence errors
+        }
+      }
+    }
+
+    function showToast(htmlText) {
+      const toast = document.getElementById('toast-feedback');
+      if (!toast) return;
+      toast.innerHTML = htmlText;
+    }
+
+    function updateProgressSummary() {
+      let mastered = 0;
+      let review = 0;
+      let unseen = 0;
+      for (let i = 0; i < GRAMMAR_CARDS.length; i++) {
+        const st = getCardStatus(GRAMMAR_CARDS[i].id);
+        if (st === 'mastered') mastered++;
+        else if (st === 'review') review++;
+        else unseen++;
+      }
+
+      const ratioEl = document.getElementById('progress-ratio');
+      if (ratioEl) ratioEl.textContent = mastered + ' / ' + GRAMMAR_CARDS.length;
+
+      const masteredEl = document.getElementById('count-mastered');
+      if (masteredEl) masteredEl.innerHTML = '<ruby>覚<rt>おぼ</rt></ruby>えた: ' + mastered;
+
+      const reviewEl = document.getElementById('count-review');
+      if (reviewEl) reviewEl.innerHTML = '<ruby>要復習<rt>ようふくしゅう</rt></ruby>: ' + review;
+
+      const unseenEl = document.getElementById('count-unseen');
+      if (unseenEl) unseenEl.innerHTML = '<ruby>未確認<rt>みかくにん</rt></ruby>: ' + unseen;
+
+      const badgeAll = document.getElementById('badge-all');
+      if (badgeAll) badgeAll.textContent = String(GRAMMAR_CARDS.length);
+      const badgeRev = document.getElementById('badge-review');
+      if (badgeRev) badgeRev.textContent = String(review);
+      const badgeUns = document.getElementById('badge-unseen');
+      if (badgeUns) badgeUns.textContent = String(unseen);
+      const badgeMas = document.getElementById('badge-mastered');
+      if (badgeMas) badgeMas.textContent = String(mastered);
+
+      const pct = Math.round((mastered / GRAMMAR_CARDS.length) * 100);
+      const fillEl = document.getElementById('progress-fill');
+      if (fillEl) fillEl.style.width = pct + '%';
+
+      const wrapEl = document.getElementById('progress-bar-wrap');
+      if (wrapEl) wrapEl.setAttribute('aria-valuenow', String(mastered));
+    }
+
+    function updateFilterButtons() {
+      const statusBtns = document.querySelectorAll('#status-filter-row .chip-btn');
+      for (let i = 0; i < statusBtns.length; i++) {
+        const b = statusBtns[i];
+        b.setAttribute('aria-pressed', b.dataset.status === appState.statusFilter ? 'true' : 'false');
+      }
+      const catBtns = document.querySelectorAll('#category-filter-row .chip-btn');
+      for (let i = 0; i < catBtns.length; i++) {
+        const b = catBtns[i];
+        b.setAttribute('aria-pressed', b.dataset.cat === appState.categoryFilter ? 'true' : 'false');
+      }
+    }
+
+    function updateRubyDisplay() {
+      const root = document.getElementById('app-root');
+      const btn = document.getElementById('btn-ruby-toggle');
+      if (root) {
+        if (appState.rubyOn) root.classList.remove('hide-ruby');
+        else root.classList.add('hide-ruby');
+      }
+      if (btn) {
+        btn.setAttribute('aria-pressed', appState.rubyOn ? 'true' : 'false');
+        btn.textContent = appState.rubyOn ? 'ふりがな: ON' : 'ふりがな: OFF';
+      }
+    }
+
+    function getStatusBadgeHtml(status) {
+      if (status === 'mastered') {
+        return '<span class="status-badge status-mastered"><ruby>覚<rt>おぼ</rt></ruby>えた</span>';
+      }
+      if (status === 'review') {
+        return '<span class="status-badge status-review"><ruby>要復習<rt>ようふくしゅう</rt></ruby></span>';
+      }
+      return '<span class="status-badge"><ruby>未確認<rt>みかくにん</rt></ruby></span>';
+    }
+
+    const CATEGORY_RUBY = {
+      '接続・因果': '<ruby>接続<rt>せつぞく</rt></ruby>・<ruby>因果<rt>いんが</rt></ruby>',
+      '程度・比較・強調': '<ruby>程度<rt>ていど</rt></ruby>・<ruby>比較<rt>ひかく</rt></ruby>・<ruby>強調<rt>きょうちょう</rt></ruby>',
+      '推量・主張・制限': '<ruby>推量<rt>すいりょう</rt></ruby>・<ruby>主張<rt>しゅちょう</rt></ruby>・<ruby>制限<rt>せいげん</rt></ruby>',
+      '時間・状態・傾向': '<ruby>時間<rt>じかん</rt></ruby>・<ruby>状態<rt>じょうたい</rt></ruby>・<ruby>傾向<rt>けいこう</rt></ruby>',
+      '会話・引用・敬語': '<ruby>会話<rt>かいわ</rt></ruby>・<ruby>引用<rt>いんよう</rt></ruby>・<ruby>敬語<rt>けいご</rt></ruby>'
+    };
+
+    function formatCategoryRuby(cat) {
+      return CATEGORY_RUBY[cat] || cat;
+    }
+
+    function formatSourceRuby(src) {
+      return src
+        .replace(/第(\d+)・(\d+)章/g, '<ruby>第<rt>だい</rt></ruby>$1・$2<ruby>章<rt>しょう</rt></ruby>')
+        .replace(/第(\d+)章/g, '<ruby>第<rt>だい</rt></ruby>$1<ruby>章<rt>しょう</rt></ruby>')
+        .replace(/頻出文法/g, '<ruby>頻出<rt>ひんしゅつ</rt></ruby><ruby>文法<rt>ぶんぽう</rt></ruby>')
+        .replace(/頻出/g, '<ruby>頻出<rt>ひんしゅつ</rt></ruby>')
+        .replace(/年/g, '<ruby>年<rt>ねん</rt></ruby>');
+    }
+
+    function renderFlashcard() {
+      const cardEl = document.getElementById('active-flashcard');
+      const emptyBox = document.getElementById('empty-state-box');
+      const controls = document.getElementById('thumb-controls');
+      if (!cardEl || !emptyBox) return;
+
+      const filtered = getFilteredCards();
+
+      if (filtered.length === 0) {
+        cardEl.hidden = true;
+        emptyBox.hidden = false;
+        if (controls) controls.style.display = 'none';
+        return;
+      }
+
+      cardEl.hidden = false;
+      emptyBox.hidden = true;
+      if (controls) controls.style.display = 'grid';
+
+      if (appState.currentIndex >= filtered.length) {
+        appState.currentIndex = filtered.length - 1;
+      }
+      if (appState.currentIndex < 0) {
+        appState.currentIndex = 0;
+      }
+
+      const card = filtered[appState.currentIndex];
+      const status = getCardStatus(card.id);
+      const posLabel = String(appState.currentIndex + 1).padStart(2, '0') + ' / ' + String(filtered.length).padStart(2, '0');
+      const catHtml = formatCategoryRuby(card.category);
+      const srcHtml = formatSourceRuby(card.source);
+
+      let bodyHtml = '';
+      if (!appState.isFlipped) {
+        bodyHtml =
+          '<div class="card-front-body">' +
+            '<p class="pattern-display">' + card.pattern + '</p>' +
+            '<p class="source-caption">' + catHtml + ' ・ ' + srcHtml + '</p>' +
+          '</div>' +
+          '<div class="card-footer-hint">' +
+            '<span>カードをタップして<ruby>意味<rt>いみ</rt></ruby>・<ruby>例文<rt>れいぶん</rt></ruby>を<ruby>見<rt>み</rt></ruby>る</span>' +
+            '<span class="mono-index">OMOTE</span>' +
+          '</div>';
+      } else {
+        bodyHtml =
+          '<div class="card-back-body">' +
+            '<p class="pattern-compact">' + card.pattern + '</p>' +
+            '<div class="detail-block">' +
+              '<p class="detail-label"><ruby>意味<rt>いみ</rt></ruby></p>' +
+              '<p class="detail-text">' + card.meaning + '</p>' +
+            '</div>' +
+            '<div class="detail-block">' +
+              '<p class="detail-label"><ruby>接続<rt>せつぞく</rt></ruby></p>' +
+              '<div class="connection-box">' + card.connection + '</div>' +
+            '</div>' +
+            '<div class="example-box">' +
+              '<p class="detail-label"><ruby>例文<rt>れいぶん</rt></ruby>・ポイント</p>' +
+              '<p class="example-sentence">' + card.example + '</p>' +
+              '<p class="example-note">' + card.note + '</p>' +
+            '</div>' +
+          '</div>' +
+          '<div class="card-footer-hint">' +
+            '<span>タップで<ruby>表<rt>おもて</rt></ruby>に<ruby>戻<rt>もど</rt></ruby>す ／ <ruby>下<rt>した</rt></ruby>のボタンで<ruby>記録<rt>きろく</rt></ruby></span>' +
+            '<span class="mono-index">URA</span>' +
+          '</div>';
+      }
+
+      cardEl.innerHTML =
+        '<div class="flashcard-header">' +
+          '<div class="card-meta-left">' +
+            '<span class="mono-index">NO. ' + posLabel + '</span>' +
+            '<span class="tag-pill">' + catHtml + '</span>' +
+          '</div>' +
+          getStatusBadgeHtml(status) +
+        '</div>' +
+        bodyHtml;
+
+      const flipBtn = document.getElementById('btn-flip');
+      if (flipBtn) {
+        flipBtn.innerHTML = appState.isFlipped
+          ? '<ruby>表<rt>おもて</rt></ruby>に<ruby>戻<rt>もど</rt></ruby>す'
+          : '<ruby>答<rt>こた</rt></ruby>えを<ruby>見<rt>み</rt></ruby>る';
+      }
+
+      const prevBtn = document.getElementById('btn-prev');
+      if (prevBtn) prevBtn.disabled = filtered.length <= 1;
+      const nextBtn = document.getElementById('btn-next');
+      if (nextBtn) nextBtn.disabled = filtered.length <= 1;
+
+      const revBtn = document.getElementById('btn-mark-review');
+      if (revBtn) {
+        if (status === 'review') revBtn.classList.add('is-active');
+        else revBtn.classList.remove('is-active');
+      }
+    }
+
+    function renderIndexList() {
+      const listEl = document.getElementById('index-list');
+      if (!listEl) return;
+
+      const q = appState.searchQuery.trim().toLowerCase();
+      const filtered = getFilteredCards();
+      const currentCard = filtered[appState.currentIndex] || null;
+
+      let html = '';
+      let matchCount = 0;
+      for (let i = 0; i < GRAMMAR_CARDS.length; i++) {
+        const card = GRAMMAR_CARDS[i];
+        const plainHaystack = (card.plain + ' ' + card.category + ' ' + card.source).toLowerCase();
+        if (q && plainHaystack.indexOf(q) === -1) continue;
+        matchCount++;
+        const st = getCardStatus(card.id);
+        const isCurr = currentCard && currentCard.id === card.id;
+        let stLabel = '<ruby>未確認<rt>みかくにん</rt></ruby>';
+        if (st === 'mastered') stLabel = '<ruby>覚<rt>おぼ</rt></ruby>えた';
+        else if (st === 'review') stLabel = '<ruby>要復習<rt>ようふくしゅう</rt></ruby>';
+
+        html +=
+          '<button type="button" class="index-item' + (isCurr ? ' is-current' : '') + '" onclick="jumpToCard(\'' + card.id + '\')">' +
+            '<span class="index-item-title">' + card.pattern + '</span>' +
+            '<span class="index-item-meta">' + stLabel + '</span>' +
+          '</button>';
+      }
+
+      if (matchCount === 0) {
+        html = '<p class="detail-text"><ruby>一致<rt>いっち</rt></ruby>する<ruby>文法<rt>ぶんぽう</rt></ruby>が<ruby>見<rt>み</rt></ruby>つかりませんでした。</p>';
+      }
+      listEl.innerHTML = html;
+    }
+
+    function renderAll() {
+      updateProgressSummary();
+      updateFilterButtons();
+      updateRubyDisplay();
+      renderFlashcard();
+      renderIndexList();
+    }
+
+    /* Interactive Handlers (hoisted function declarations) */
+    function flipCard() {
+      appState.isFlipped = !appState.isFlipped;
+      renderFlashcard();
+    }
+
+    function nextCard() {
+      const filtered = getFilteredCards();
+      if (filtered.length <= 1) return;
+      appState.currentIndex = (appState.currentIndex + 1) % filtered.length;
+      appState.isFlipped = false;
+      showToast('');
+      renderFlashcard();
+      renderIndexList();
+      persistState();
+    }
+
+    function prevCard() {
+      const filtered = getFilteredCards();
+      if (filtered.length <= 1) return;
+      appState.currentIndex = (appState.currentIndex - 1 + filtered.length) % filtered.length;
+      appState.isFlipped = false;
+      showToast('');
+      renderFlashcard();
+      renderIndexList();
+      persistState();
+    }
+
+    function rateCurrentCard(newStatus) {
+      const filtered = getFilteredCards();
+      if (filtered.length === 0) return;
+      const card = filtered[appState.currentIndex];
+      if (!card) return;
+
+      const prevCount = filtered.length;
+      appState.progress[card.id] = newStatus;
+      appState.isFlipped = false;
+
+      if (newStatus === 'mastered') {
+        showToast('「<ruby>覚<rt>おぼ</rt></ruby>えた！」に<ruby>記録<rt>きろく</rt></ruby>しました');
+      } else {
+        showToast('「<ruby>要復習<rt>ようふくしゅう</rt></ruby>」に<ruby>記録<rt>きろく</rt></ruby>しました');
+      }
+
+      const afterFiltered = getFilteredCards();
+      if (afterFiltered.length > 0) {
+        if (afterFiltered.length === prevCount) {
+          appState.currentIndex = (appState.currentIndex + 1) % afterFiltered.length;
+        } else if (appState.currentIndex >= afterFiltered.length) {
+          appState.currentIndex = 0;
+        }
+      } else {
+        appState.currentIndex = 0;
+      }
+
+      renderAll();
+      persistState();
+    }
+
+    function toggleRuby() {
+      appState.rubyOn = !appState.rubyOn;
+      updateRubyDisplay();
+      persistState();
+    }
+
+    function shuffleDeck() {
+      const arr = appState.deckOrder.slice();
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = arr[i];
+        arr[i] = arr[j];
+        arr[j] = tmp;
+      }
+      appState.deckOrder = arr;
+      appState.currentIndex = 0;
+      appState.isFlipped = false;
+      showToast('カードの<ruby>順番<rt>じゅんばん</rt></ruby>をシャッフルしました');
+      renderAll();
+      persistState();
+    }
+
+    function setStatusFilter(status) {
+      appState.statusFilter = status;
+      appState.currentIndex = 0;
+      appState.isFlipped = false;
+      showToast('');
+      renderAll();
+      persistState();
+    }
+
+    function setCategoryFilter(category) {
+      appState.categoryFilter = category;
+      appState.currentIndex = 0;
+      appState.isFlipped = false;
+      showToast('');
+      renderAll();
+      persistState();
+    }
+
+    function clearFilters() {
+      appState.statusFilter = 'all';
+      appState.categoryFilter = 'all';
+      appState.currentIndex = 0;
+      appState.isFlipped = false;
+      showToast('');
+      renderAll();
+      persistState();
+    }
+
+    function jumpToCard(cardId) {
+      appState.statusFilter = 'all';
+      appState.categoryFilter = 'all';
+      const filtered = getFilteredCards();
+      for (let i = 0; i < filtered.length; i++) {
+        if (filtered[i].id === cardId) {
+          appState.currentIndex = i;
+          break;
+        }
+      }
+      appState.isFlipped = false;
+      showToast('');
+      renderAll();
+      persistState();
+      const stage = document.getElementById('flashcard-mount');
+      if (stage) stage.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function onSearchInput(val) {
+      appState.searchQuery = val || '';
+      renderIndexList();
+    }
+
+    function toggleAccordion(name) {
+      const btn = document.getElementById('btn-toggle-' + name);
+      const panel = document.getElementById('panel-' + name);
+      const icon = document.getElementById('icon-accordion-' + name);
+      if (!btn || !panel) return;
+      const expanded = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+      panel.hidden = expanded;
+      if (icon) icon.textContent = expanded ? '+' : '−';
+    }
+
+    function resetProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.innerHTML = 'もう<ruby>一度<rt>いちど</rt></ruby><ruby>押<rt>お</rt></ruby>すとリセット';
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.innerHTML = '<ruby>学習<rt>がくしゅう</rt></ruby><ruby>記録<rt>きろく</rt></ruby>をリセット';
+      appState.progress = {};
+      appState.statusFilter = 'all';
+      appState.categoryFilter = 'all';
+      appState.currentIndex = 0;
+      appState.isFlipped = false;
+      showToast('<ruby>学習<rt>がくしゅう</rt></ruby><ruby>記録<rt>きろく</rt></ruby>をリセットしました');
+      renderAll();
+      persistState();
+    }
+
+    function handleTouchStart(e) {
+      if (!e.changedTouches || e.changedTouches.length === 0) return;
+      appState.touchStartX = e.changedTouches[0].screenX;
+      appState.touchStartY = e.changedTouches[0].screenY;
+    }
+
+    function handleTouchEnd(e) {
+      if (appState.touchStartX === null || !e.changedTouches || e.changedTouches.length === 0) return;
+      const dx = e.changedTouches[0].screenX - appState.touchStartX;
+      const dy = e.changedTouches[0].screenY - appState.touchStartY;
+      appState.touchStartX = null;
+      appState.touchStartY = null;
+      if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+        if (dx < 0) nextCard();
+        else prevCard();
+      }
+    }
+
+    function handleCardKeydown(e) {
+      if (e.key === ' ' || e.key === 'Enter') {
+        e.preventDefault();
+        flipCard();
+      } else if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        nextCard();
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        prevCard();
+      }
+    }
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            if (saved.progress && typeof saved.progress === 'object') {
+              appState.progress = saved.progress;
+            }
+            if (typeof saved.rubyOn === 'boolean') {
+              appState.rubyOn = saved.rubyOn;
+            }
+            if (typeof saved.statusFilter === 'string') {
+              appState.statusFilter = saved.statusFilter;
+            }
+            if (typeof saved.categoryFilter === 'string') {
+              appState.categoryFilter = saved.categoryFilter;
+            }
+            if (Array.isArray(saved.deckOrder) && saved.deckOrder.length === GRAMMAR_CARDS.length) {
+              appState.deckOrder = saved.deckOrder;
+            }
+            if (typeof saved.currentIndex === 'number') {
+              appState.currentIndex = saved.currentIndex;
+            }
+          }
+        } catch (err) {
+          // Proceed with default empty state
+        }
+      }
+
+      const cardEl = document.getElementById('active-flashcard');
+      if (cardEl) {
+        cardEl.addEventListener('touchstart', handleTouchStart, { passive: true });
+        cardEl.addEventListener('touchend', handleTouchEnd, { passive: true });
+        cardEl.addEventListener('keydown', handleCardKeydown);
+      }
+
+      renderAll();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
