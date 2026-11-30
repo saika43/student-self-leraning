@@ -1,0 +1,1162 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>N3文法 スワイプカード</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;900&family=Outfit:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg-top: #0f172a;
+  --bg-bottom: #1e293b;
+  --card-front: #ffffff;
+  --card-back: #f8fafc;
+  --text-dark: #0f172a;
+  --text-sub: #475569;
+  --text-light: #f8fafc;
+  --accent: #38bdf8;
+  --accent-deep: #0284c7;
+  --accent-soft: #e0f2fe;
+  --ok: #10b981;
+  --ok-deep: #059669;
+  --ok-soft: #d1fae5;
+  --ng: #f43f5e;
+  --ng-deep: #e11d48;
+  --ng-soft: #ffe4e6;
+  --font-jp: 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-en: 'Outfit', sans-serif;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: linear-gradient(160deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+  color: var(--text-light);
+  font-family: var(--font-jp);
+  -webkit-font-smoothing: antialiased;
+}
+
+.app {
+  width: 100%;
+  max-width: 480px;
+  height: 100vh;
+  height: 100dvh;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
+  position: relative;
+}
+
+/* Header */
+.header {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px 8px;
+  gap: 8px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.brand-title {
+  font-size: 1.05rem;
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  color: #ffffff;
+  white-space: nowrap;
+}
+
+.filter-tag {
+  font-size: 0.72rem;
+  font-weight: 700;
+  background: rgba(56, 189, 248, 0.2);
+  color: #7dd3fc;
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  padding: 2px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 96px;
+}
+
+.header-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pill-btn {
+  height: 34px;
+  padding: 0 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.08);
+  color: #e2e8f0;
+  font-family: var(--font-jp);
+  font-size: 0.76rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+}
+
+.pill-btn.is-on {
+  background: var(--accent);
+  color: #0f172a;
+  border-color: var(--accent);
+}
+
+/* Segmented Progress */
+.progress-wrap {
+  flex-shrink: 0;
+  padding: 4px 16px 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.progress-bar-bg {
+  flex: 1;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #38bdf8, #34d399);
+  border-radius: 999px;
+  transition: width 0.25s ease;
+}
+
+.counter-text {
+  font-family: var(--font-en);
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: #cbd5e1;
+  white-space: nowrap;
+}
+
+.counter-text span {
+  color: #34d399;
+  margin-left: 6px;
+}
+
+/* Swipe Deck Arena */
+.deck-arena {
+  flex: 1;
+  min-height: 0;
+  padding: 4px 18px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.deck-container {
+  width: 100%;
+  height: 100%;
+  max-height: 490px;
+  position: relative;
+  perspective: 1400px;
+}
+
+/* Background Peek Card (Next Card Preview) */
+.peek-card {
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.92);
+  border-radius: 26px;
+  transform: scale(0.94) translateY(14px);
+  opacity: 0.55;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  pointer-events: none;
+  transition: transform 0.25s ease, opacity 0.25s ease;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+}
+
+.peek-text {
+  color: var(--text-dark);
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1.7;
+  opacity: 0.6;
+}
+
+/* Active Draggable & Flippable Card */
+.active-card {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transition: transform 0.38s cubic-bezier(0.2, 0.85, 0.3, 1.05);
+  cursor: grab;
+  touch-action: none; /* Critical: prevents mobile browser from cancelling swipe */
+  user-select: none;
+  z-index: 5;
+}
+
+.active-card.is-dragging {
+  transition: none !important;
+  cursor: grabbing;
+}
+
+.active-card.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 26px;
+  padding: 22px 22px 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+  overflow: hidden;
+}
+
+.face-front {
+  background: var(--card-front);
+  color: var(--text-dark);
+}
+
+.face-back {
+  background: var(--card-back);
+  color: var(--text-dark);
+  transform: rotateY(180deg);
+  border: 3px solid var(--accent);
+}
+
+/* Swipe Stamp Badges */
+.stamp {
+  position: absolute;
+  top: 24px;
+  padding: 6px 16px;
+  border-radius: 12px;
+  font-size: 1.25rem;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  border: 3.5px solid;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 30;
+}
+
+.stamp-right {
+  left: 20px;
+  color: var(--ok-deep);
+  border-color: var(--ok-deep);
+  background: rgba(209, 250, 229, 0.95);
+  transform: rotate(-12deg);
+}
+
+.stamp-left {
+  right: 20px;
+  color: var(--ng-deep);
+  border-color: var(--ng-deep);
+  background: rgba(255, 228, 230, 0.95);
+  transform: rotate(12deg);
+}
+
+/* Card Top Meta */
+.card-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.cat-badge {
+  font-size: 0.78rem;
+  font-weight: 800;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: #f1f5f9;
+  color: #334155;
+}
+
+.status-badge {
+  font-size: 0.75rem;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+.status-badge.review { background: var(--ng-soft); color: var(--ng-deep); }
+.status-badge.mastered { background: var(--ok-soft); color: var(--ok-deep); }
+
+/* Front Body */
+.front-main {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  padding: 10px 0;
+}
+
+.q-text {
+  margin: 0;
+  font-size: clamp(1.38rem, 5.6vw, 1.75rem);
+  font-weight: 800;
+  line-height: 1.75;
+  color: var(--text-dark);
+  word-break: normal;
+  overflow-wrap: break-word;
+}
+
+.blank-box {
+  display: inline-block;
+  min-width: 76px;
+  text-align: center;
+  padding: 0 10px;
+  margin: 0 4px;
+  background: var(--accent-soft);
+  color: var(--accent-deep);
+  border-bottom: 3.5px solid var(--accent-deep);
+  border-radius: 10px;
+  font-weight: 900;
+  line-height: 1.35;
+}
+
+/* Back Body */
+.back-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
+  overflow-y: auto;
+  padding: 6px 0;
+}
+
+.a-text {
+  margin: 0;
+  font-size: clamp(1.28rem, 5vw, 1.55rem);
+  font-weight: 800;
+  line-height: 1.7;
+  color: var(--text-dark);
+}
+
+.ans-fill {
+  display: inline-block;
+  padding: 1px 10px;
+  margin: 0 2px;
+  background: var(--accent-deep);
+  color: #ffffff;
+  border-radius: 8px;
+  font-weight: 900;
+}
+
+.grammar-note {
+  background: #ffffff;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.conn-text {
+  margin: 0;
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: var(--accent-deep);
+}
+
+.memo-text {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--text-sub);
+  padding-top: 8px;
+  border-top: 1px dashed #cbd5e1;
+}
+
+/* Card Gesture Footer */
+.card-footer-guide {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: #94a3b8;
+  padding-top: 8px;
+  border-top: 1px solid #f1f5f9;
+}
+
+.guide-left { color: var(--ng); }
+.guide-right { color: var(--ok-deep); }
+
+/* Ruby */
+ruby { ruby-position: over; }
+rt {
+  font-size: 0.52em;
+  color: #64748b;
+  font-weight: 600;
+}
+.ruby-off rt { display: none; }
+
+/* Completion View */
+.done-card {
+  position: absolute;
+  inset: 0;
+  background: #ffffff;
+  color: var(--text-dark);
+  border-radius: 26px;
+  padding: 28px 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  gap: 16px;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+  z-index: 10;
+}
+
+.done-title {
+  margin: 0;
+  font-size: 1.45rem;
+  font-weight: 900;
+}
+
+.done-stats {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.stat-tile {
+  background: #f8fafc;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 12px;
+}
+
+.stat-tile b {
+  display: block;
+  font-family: var(--font-en);
+  font-size: 1.9rem;
+  line-height: 1.2;
+}
+
+/* Bottom Thumb Dock */
+.thumb-dock {
+  flex-shrink: 0;
+  padding: 6px 18px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.dock-btn {
+  height: 54px;
+  border-radius: 16px;
+  border: none;
+  font-family: var(--font-jp);
+  font-size: 0.95rem;
+  font-weight: 900;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: transform 0.1s ease;
+}
+
+.dock-btn:active:not(:disabled) {
+  transform: scale(0.94);
+}
+
+.dock-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.btn-back {
+  width: 54px;
+  flex-shrink: 0;
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+}
+
+.btn-ng {
+  flex: 1;
+  background: var(--ng-soft);
+  color: var(--ng-deep);
+}
+
+.btn-flip {
+  flex: 1.15;
+  background: var(--accent);
+  color: #0f172a;
+  box-shadow: 0 6px 20px rgba(56, 189, 248, 0.35);
+}
+
+.btn-ok {
+  flex: 1;
+  background: var(--ok);
+  color: #ffffff;
+  box-shadow: 0 6px 20px rgba(16, 185, 129, 0.35);
+}
+
+.is-hidden {
+  display: none !important;
+}
+
+/* Filter Modal Sheet */
+.sheet-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(2, 6, 23, 0.65);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  z-index: 100;
+}
+
+.sheet-box {
+  width: 100%;
+  max-width: 480px;
+  background: #ffffff;
+  color: var(--text-dark);
+  border-radius: 26px 26px 0 0;
+  padding: 20px 18px calc(24px + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-height: 82dvh;
+  overflow-y: auto;
+}
+
+.sheet-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #e2e8f0;
+  padding-bottom: 10px;
+}
+
+.chip-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip {
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1.5px solid #cbd5e1;
+  background: #ffffff;
+  color: var(--text-dark);
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.chip.active {
+  background: var(--bg-top);
+  color: #ffffff;
+  border-color: var(--bg-top);
+}
+</style>
+</head>
+<body class="ruby-off">
+
+<div class="app">
+  <!-- Header -->
+  <header class="header">
+    <div class="brand">
+      <div class="brand-title">N3文法</div>
+      <span id="filter-badge" class="filter-tag is-hidden"></span>
+    </div>
+    <div class="header-controls">
+      <button type="button" id="btn-ruby" class="pill-btn" onclick="toggleRuby()">ふりがな</button>
+      <button type="button" class="pill-btn" onclick="openSheet()">絞り込み</button>
+    </div>
+  </header>
+
+  <!-- Progress -->
+  <div class="progress-wrap">
+    <div class="progress-bar-bg">
+      <div class="progress-bar-fill" id="progress-fill"></div>
+    </div>
+    <div class="counter-text">
+      <b id="cur-num">1</b> / <b id="tot-num">50</b>
+      <span>済 <b id="done-num">0</b></span>
+    </div>
+  </div>
+
+  <!-- Swipeable Card Deck -->
+  <main class="deck-arena">
+    <div class="deck-container" id="deck-container">
+      <!-- Next Card Underneath -->
+      <div class="peek-card" id="peek-card">
+        <div class="peek-text" id="peek-text"></div>
+      </div>
+
+      <!-- Current Active Card -->
+      <div class="active-card" id="active-card">
+        <div class="stamp stamp-right" id="stamp-right">覚えた！</div>
+        <div class="stamp stamp-left" id="stamp-left">要復習</div>
+
+        <!-- Front -->
+        <div class="face face-front">
+          <div class="card-meta">
+            <span class="cat-badge" id="front-cat"></span>
+            <span class="status-badge is-hidden" id="front-status"></span>
+          </div>
+          <div class="front-main">
+            <p class="q-text" id="front-q"></p>
+          </div>
+          <div class="card-footer-guide">
+            <span class="guide-left">← 左スワイプ: 要復習</span>
+            <span>タップで反転</span>
+            <span class="guide-right">右スワイプ: 覚えた →</span>
+          </div>
+        </div>
+
+        <!-- Back -->
+        <div class="face face-back">
+          <div class="card-meta">
+            <span class="cat-badge" id="back-cat"></span>
+            <span style="font-size:0.75rem; font-weight:800; color:var(--accent-deep);">タップで問題へ</span>
+          </div>
+          <div class="back-main">
+            <p class="a-text" id="back-a"></p>
+            <div class="grammar-note">
+              <p class="conn-text" id="back-conn"></p>
+              <p class="memo-text" id="back-memo"></p>
+            </div>
+          </div>
+          <div class="card-footer-guide">
+            <span class="guide-left">← 左スワイプ: 要復習</span>
+            <span>スワイプで次へ</span>
+            <span class="guide-right">右スワイプ: 覚えた →</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Round Finished Card -->
+      <div class="done-card is-hidden" id="done-card">
+        <h2 class="done-title" id="done-title">セット完了！</h2>
+        <p id="done-desc" style="margin:0; font-size:0.9rem; color:var(--text-sub);">すべてのカードを確認しました。</p>
+        <div class="done-stats">
+          <div class="stat-tile">
+            <span style="font-size:0.78rem; font-weight:700; color:var(--ok-deep);">覚えた！</span>
+            <b id="stat-ok" style="color:var(--ok-deep);">0</b>
+          </div>
+          <div class="stat-tile">
+            <span style="font-size:0.78rem; font-weight:700; color:var(--ng-deep);">要復習</span>
+            <b id="stat-ng" style="color:var(--ng-deep);">0</b>
+          </div>
+        </div>
+        <button type="button" id="btn-review-only" class="dock-btn btn-ng is-hidden" style="width:100%; flex:none;" onclick="startReviewOnly()">要復習だけ解く</button>
+        <button type="button" class="dock-btn btn-flip" style="width:100%; flex:none;" onclick="restartDeck()">最初からもう一度</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- Thumb Action Dock -->
+  <footer class="thumb-dock" id="thumb-dock">
+    <button type="button" id="btn-undo" class="dock-btn btn-back" onclick="undoCard()" aria-label="1つ戻る" disabled>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M9 14L4 9l5-5"></path>
+        <path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5v0a5.5 5.5 0 0 1-5.5 5.5H11"></path>
+      </svg>
+    </button>
+    <button type="button" class="dock-btn btn-ng" onclick="triggerSwipe('review')">要復習</button>
+    <button type="button" class="dock-btn btn-flip" onclick="flipCard()">めくる</button>
+    <button type="button" class="dock-btn btn-ok" onclick="triggerSwipe('mastered')">覚えた！</button>
+  </footer>
+</div>
+
+<!-- Filter Sheet -->
+<div class="sheet-overlay is-hidden" id="sheet-overlay" onclick="if(event.target===this) closeSheet()">
+  <div class="sheet-box">
+    <div class="sheet-top">
+      <strong style="font-size:1.05rem;">出題の絞り込み</strong>
+      <button type="button" class="chip" onclick="closeSheet()">閉じる</button>
+    </div>
+
+    <div>
+      <div style="font-size:0.8rem; font-weight:800; color:#64748b; margin-bottom:8px;">学習状況</div>
+      <div class="chip-list">
+        <button type="button" class="chip active" data-st="all" onclick="setStatusFilter('all')">すべて</button>
+        <button type="button" class="chip" data-st="unmastered" onclick="setStatusFilter('unmastered')">未習得のみ</button>
+        <button type="button" class="chip" data-st="review" onclick="setStatusFilter('review')">要復習のみ</button>
+      </div>
+    </div>
+
+    <div>
+      <div style="font-size:0.8rem; font-weight:800; color:#64748b; margin-bottom:8px;">文法ジャンル</div>
+      <div class="chip-list">
+        <button type="button" class="chip active" data-cat="all" onclick="setCatFilter('all')">全ジャンル</button>
+        <button type="button" class="chip" data-cat="時間・きっかけ" onclick="setCatFilter('時間・きっかけ')">時間・きっかけ</button>
+        <button type="button" class="chip" data-cat="原因・理由" onclick="setCatFilter('原因・理由')">原因・理由</button>
+        <button type="button" class="chip" data-cat="逆接・対比" onclick="setCatFilter('逆接・対比')">逆接・対比</button>
+        <button type="button" class="chip" data-cat="推量・比較" onclick="setCatFilter('推量・比較')">推量・比較</button>
+        <button type="button" class="chip" data-cat="会話・感情" onclick="setCatFilter('会話・感情')">会話・感情</button>
+        <button type="button" class="chip" data-cat="ルール・敬語" onclick="setCatFilter('ルール・敬語')">ルール・敬語</button>
+      </div>
+    </div>
+
+    <button type="button" id="btn-reset" class="dock-btn btn-ng" style="width:100%; flex:none; margin-top:4px;" onclick="resetAll(this)">学習記録をリセット</button>
+  </div>
+</div>
+
+<script>
+const CARDS = [
+  { id: `n3-01`, category: `時間・きっかけ`, tag: `日常・出来事`, frontHtml: `電車に乗った [ ＿＿ ]、雨が<ruby>降<rt>ふ</rt></ruby>り<ruby>出<rt>だ</rt></ruby>した。`, backHtml: `電車に乗った <span class="ans-fill">とたん</span>、雨が<ruby>降<rt>ふ</rt></ruby>り<ruby>出<rt>だ</rt></ruby>した。`, connection: `接続：Vた形 ＋ とたん（に）`, memo: `直後に予想外のことが起きる。自分の意志には使わない。` },
+  { id: `n3-02`, category: `時間・きっかけ`, tag: `会話・アドバイス`, frontHtml: `料理が<ruby>冷<rt>さ</rt></ruby>めない [ ＿＿ ]、早く食べよう。`, backHtml: `料理が<ruby>冷<rt>さ</rt></ruby>めない <span class="ans-fill">うちに</span>、早く食べよう。`, connection: `接続：V辞書形・ない形・いA・なAな・Nの ＋ うちに`, memo: `状態が変わる前に行動する。「〜している間」の意味も。` },
+  { id: `n3-03`, category: `時間・きっかけ`, tag: `丁寧・手続き`, frontHtml: `親に<ruby>相談<rt>そうだん</rt></ruby>して [ ＿＿ ]、決められません。`, backHtml: `親に<ruby>相談<rt>そうだん</rt></ruby>して <span class="ans-fill">からでなければ</span>、決められません。`, connection: `接続：Vて形 ＋ からでなければ（〜ない）`, memo: `前の動作が終わるまでは次のことができないという条件。` },
+  { id: `n3-04`, category: `時間・きっかけ`, tag: `日常・ハプニング`, frontHtml: `大事な会議の [ ＿＿ ]、電話が<ruby>鳴<rt>な</rt></ruby>った。`, backHtml: `大事な会議の <span class="ans-fill">最中に</span>、電話が<ruby>鳴<rt>な</rt></ruby>った。`, connection: `接続：Vている・Nの ＋ 最中に（さいちゅうに）`, memo: `ある行動のまさにピークの時に、別の出来事が起きる。` },
+  { id: `n3-05`, category: `時間・きっかけ`, tag: `日常・記憶`, frontHtml: `彼とは卒業式で会った [ ＿＿ ]、会っていない。`, backHtml: `彼とは卒業式で会った <span class="ans-fill">きり</span>、会っていない。`, connection: `接続：Vた形 ＋ きり（〜ない）`, memo: `「〜したのを最後に、ずっと別の状態が続いている」。` },
+  { id: `n3-06`, category: `時間・きっかけ`, tag: `感想・エッセイ`, frontHtml: `この写真を見る [ ＿＿ ]、高校時代を思い出す。`, backHtml: `この写真を見る <span class="ans-fill">たびに</span>、高校時代を思い出す。`, connection: `接続：V辞書形・Nの ＋ たびに`, memo: `「〜するときはいつも」。繰り返される習慣や反応に使う。` },
+  { id: `n3-07`, category: `時間・きっかけ`, tag: `日常会話・近況`, frontHtml: `先月日本に来た [ ＿＿ ] で、まだ<ruby>慣<rt>な</rt></ruby>れない。`, backHtml: `先月日本に来た <span class="ans-fill">ばかり</span> で、まだ<ruby>慣<rt>な</rt></ruby>れない。`, connection: `接続：Vた形 ＋ ばかり（だ）`, memo: `実際の時間より「話し手が最近だ」と感じるときに使う。` },
+  { id: `n3-08`, category: `時間・きっかけ`, tag: `ビジネス・丁寧`, frontHtml: `準備ができ [ ＿＿ ]、すぐにご連絡します。`, backHtml: `準備ができ <span class="ans-fill">次第</span>、すぐにご連絡します。`, connection: `接続：Vます形（ます削除）＋ 次第（しだい）`, memo: `「〜したらすぐに」を表す硬い表現。後ろは意志・予定。` },
+  { id: `n3-09`, category: `時間・きっかけ`, tag: `日常・状態`, frontHtml: `机の上に読み [ ＿＿ ] の本が置いてある。`, backHtml: `机の上に読み <span class="ans-fill">かけ</span> の本が置いてある。`, connection: `接続：Vます形（ます削除）＋ かけ（だ・の）`, memo: `途中で止まっている未完成の状態。「途中だ」を表す。` },
+  { id: `n3-10`, category: `原因・理由`, tag: `会話・感謝`, frontHtml: `先生の [ ＿＿ ]、N3に<ruby>合格<rt>ごうかく</rt></ruby>できました。`, backHtml: `先生の <span class="ans-fill">おかげで</span>、N3に<ruby>合格<rt>ごうかく</rt></ruby>できました。`, connection: `接続：普通形（なAな・Nの）＋ おかげで`, memo: `良い結果の原因を表す感謝の表現。悪い結果には使わない。` },
+  { id: `n3-11`, category: `原因・理由`, tag: `日常・不満`, frontHtml: `<ruby>寝不足<rt>ねぶそく</rt></ruby>の [ ＿＿ ]、朝から頭が痛い。`, backHtml: `<ruby>寝不足<rt>ねぶそく</rt></ruby>の <span class="ans-fill">せいで</span>、朝から頭が痛い。`, connection: `接続：普通形（なAな・Nの）＋ せいで`, memo: `悪い結果の原因を責める気持ち。良いことには使わない。` },
+  { id: `n3-12`, category: `原因・理由`, tag: `ニュース・硬め`, frontHtml: `大雪の [ ＿＿ ]、電車が止まっている。`, backHtml: `大雪の <span class="ans-fill">ため</span>、電車が止まっている。`, connection: `接続：普通形（なAな・Nの）＋ ため（に）`, memo: `客観的な原因・理由を表す硬めの表現。事実を淡々と述べる。` },
+  { id: `n3-13`, category: `原因・理由`, tag: `書き言葉・感情`, frontHtml: `<ruby>緊張<rt>きんちょう</rt></ruby>の [ ＿＿ ]、名前を言い間違えた。`, backHtml: `<ruby>緊張<rt>きんちょう</rt></ruby>の <span class="ans-fill">あまり</span>、名前を言い間違えた。`, connection: `接続：V辞書形・た形・Nの ＋ あまり`, memo: `気持ちや程度が強すぎて、思わず普通でない結果になる。` },
+  { id: `n3-14`, category: `原因・理由`, tag: `後悔・書き言葉`, frontHtml: `<ruby>嘘<rt>うそ</rt></ruby>をついた [ ＿＿ ]、友達を<ruby>失<rt>うしな</rt></ruby>ってしまった。`, backHtml: `<ruby>嘘<rt>うそ</rt></ruby>をついた <span class="ans-fill">ばかりに</span>、友達を<ruby>失<rt>うしな</rt></ruby>ってしまった。`, connection: `接続：普通形（なAな・Nである）＋ ばかりに`, memo: `「ただ〜したせいで」と残念な結果の原因を強調する。` },
+  { id: `n3-15`, category: `原因・理由`, tag: `主張・スピーチ`, frontHtml: `毎日練習した [ ＿＿ ]、試合に勝てたのだ。`, backHtml: `毎日練習した <span class="ans-fill">からこそ</span>、試合に勝てたのだ。`, connection: `接続：普通形 ＋ からこそ`, memo: `「他の理由ではなく、まさにそれが理由だ」と強く強調。` },
+  { id: `n3-16`, category: `原因・理由`, tag: `ビジネス・言い訳`, frontHtml: `道が<ruby>混<rt>こ</rt></ruby>んでいた [ ＿＿ ]、遅れてすみません。`, backHtml: `道が<ruby>混<rt>こ</rt></ruby>んでいた <span class="ans-fill">ものですから</span>、遅れてすみません。`, connection: `接続：普通形（なAな・Nな）＋ ものですから`, memo: `丁寧な会話で理由や言い訳をやわらかく伝える表現。` },
+  { id: `n3-17`, category: `原因・理由`, tag: `会話・性格判断`, frontHtml: `<ruby>真面目<rt>まじめ</rt></ruby>な田中さんの [ ＿＿ ]、時間通りに来るよ。`, backHtml: `<ruby>真面目<rt>まじめ</rt></ruby>な田中さんの <span class="ans-fill">ことだから</span>、時間通りに来るよ。`, connection: `接続：Nの ＋ ことだから`, memo: `「〜という性格だから当然〜だ」と予想するときに使う。` },
+  { id: `n3-18`, category: `逆接・対比`, tag: `口語・批判`, frontHtml: `自分は何もしない [ ＿＿ ]、<ruby>文句<rt>もんく</rt></ruby>ばかり言う。`, backHtml: `自分は何もしない <span class="ans-fill">くせに</span>、<ruby>文句<rt>もんく</rt></ruby>ばかり言う。`, connection: `接続：普通形（なAな・Nの）＋ くせに`, memo: `「〜なのに」と相手を責める・批判する気持ちが入る。` },
+  { id: `n3-19`, category: `逆接・対比`, tag: `日常・評価`, frontHtml: `この店は値段が安い [ ＿＿ ]、とても美味しい。`, backHtml: `この店は値段が安い <span class="ans-fill">わりに</span>、とても美味しい。`, connection: `接続：普通形（なAな・Nの）＋ わりに（は）`, memo: `基準から予想されるのと違う結果。プラスにもマイナスにも。` },
+  { id: `n3-20`, category: `逆接・対比`, tag: `会話・感想`, frontHtml: `日本に来て半年 [ ＿＿ ]、漢字が上手ですね。`, backHtml: `日本に来て半年 <span class="ans-fill">にしては</span>、漢字が上手ですね。`, connection: `接続：普通形・N ＋ にしては`, memo: `「その立場や条件を考えると意外だ」と事実を基準に評価。` },
+  { id: `n3-21`, category: `逆接・対比`, tag: `書き言葉・態度`, frontHtml: `彼女は<ruby>緊張<rt>きんちょう</rt></ruby>し [ ＿＿ ]、笑顔でスピーチした。`, backHtml: `彼女は<ruby>緊張<rt>きんちょう</rt></ruby>し <span class="ans-fill">ながらも</span>、笑顔でスピーチした。`, connection: `接続：Vます形・いA・なA・N ＋ ながらも`, memo: `「〜だけれども」と2つの状態を並べるやや硬い逆接。` },
+  { id: `n3-22`, category: `逆接・対比`, tag: `会話・強調`, frontHtml: `休みは旅行 [ ＿＿ ]、ずっと仕事だった。`, backHtml: `休みは旅行 <span class="ans-fill">どころか</span>、ずっと仕事だった。`, connection: `接続：普通形・N ＋ どころか`, memo: `「〜はおろか、実際は反対・もっとひどい」と差を強調。` },
+  { id: `n3-23`, category: `逆接・対比`, tag: `ニュース・解説`, frontHtml: `<ruby>物価<rt>ぶっか</rt></ruby>が上がる [ ＿＿ ]、給料は増えない。`, backHtml: `<ruby>物価<rt>ぶっか</rt></ruby>が上がる <span class="ans-fill">一方で</span>、給料は増えない。`, connection: `接続：普通形（なAな・Nの）＋ 一方で（いっぽうで）`, memo: `2つの対照的な側面や変化を並べて比べるときに使う。` },
+  { id: `n3-24`, category: `逆接・対比`, tag: `意見・助言`, frontHtml: `高い [ ＿＿ ]、必ず良い物とは限らない。`, backHtml: `高い <span class="ans-fill">からといって</span>、必ず良い物とは限らない。`, connection: `接続：普通形 ＋ からといって（〜ない）`, memo: `「〜という理由だけで〜とは言えない」と一般論を否定。` },
+  { id: `n3-25`, category: `逆接・対比`, tag: `意見・説明`, frontHtml: `有名な店がいつも美味しい [ ＿＿ ]。`, backHtml: `有名な店がいつも美味しい <span class="ans-fill">とは限らない</span>。`, connection: `接続：普通形 ＋ とは限らない`, memo: `「100%そうだとは言えない（例外もある）」の定番。` },
+  { id: `n3-26`, category: `推量・比較`, tag: `会話・確信`, frontHtml: `<ruby>鍵<rt>かぎ</rt></ruby>は机の上に忘れた [ ＿＿ ]。`, backHtml: `<ruby>鍵<rt>かぎ</rt></ruby>は机の上に忘れた <span class="ans-fill">に違いない</span>。`, connection: `接続：普通形（N・なAだなし）＋ に違いない`, memo: `根拠があって「絶対に〜だと思う」と強く確信する表現。` },
+  { id: `n3-27`, category: `推量・比較`, tag: `会話・強い否定`, frontHtml: `1日で100問も覚えられる [ ＿＿ ]。`, backHtml: `1日で100問も覚えられる <span class="ans-fill">わけがない</span>。`, connection: `接続：普通形（なAな・Nの）＋ わけがない`, memo: `常識や理由から考えて「絶対にありえない」と強く否定。` },
+  { id: `n3-28`, category: `推量・比較`, tag: `日常・予測`, frontHtml: `空が暗くて、今日は晴れ [ ＿＿ ]。`, backHtml: `空が暗くて、今日は晴れ <span class="ans-fill">そうもない</span>。`, connection: `接続：Vます形（ます削除）＋ そうもない`, memo: `様子を見て「これから〜しそうにない」と可能性を否定。` },
+  { id: `n3-29`, category: `推量・比較`, tag: `日常・確認`, frontHtml: `さっき送ったので、もう<ruby>届<rt>とど</rt></ruby>いている [ ＿＿ ] だ。`, backHtml: `さっき送ったので、もう<ruby>届<rt>とど</rt></ruby>いている <span class="ans-fill">はず</span> だ。`, connection: `接続：普通形（なAな・Nの）＋ はず`, memo: `客観的な理由・予定から「当然〜だ」と予想するときに使う。` },
+  { id: `n3-30`, category: `推量・比較`, tag: `日常・傾向`, frontHtml: `冬は運動不足になり [ ＿＿ ] だ。`, backHtml: `冬は運動不足になり <span class="ans-fill">がち</span> だ。`, connection: `接続：Vます形・N ＋ がち（だ・な・に）`, memo: `「よく〜してしまう」という、主に良くない傾向を表す。` },
+  { id: `n3-31`, category: `推量・比較`, tag: `会話・印象`, frontHtml: `兄は大人なのに、少し子ども [ ＿＿ ]。`, backHtml: `兄は大人なのに、少し子ども <span class="ans-fill">っぽい</span>。`, connection: `接続：N・Vます形・いA語幹 ＋ っぽい`, memo: `「〜のような特徴がある・〜しやすい」という口語表現。` },
+  { id: `n3-32`, category: `推量・比較`, tag: `説明・アドバイス`, frontHtml: `日本語は練習すればする [ ＿＿ ]、楽しくなる。`, backHtml: `日本語は練習すればする <span class="ans-fill">ほど</span>、楽しくなる。`, connection: `接続：Vば形 ＋ V辞書形 ＋ ほど`, memo: `「Aが増えると、比例してBも変わる」を表す定番表現。` },
+  { id: `n3-33`, category: `推量・比較`, tag: `会話・比較`, frontHtml: `今年の夏は、去年 [ ＿＿ ] 暑くない。`, backHtml: `今年の夏は、去年 <span class="ans-fill">ほど</span> 暑くない。`, connection: `接続：N・V辞書形 ＋ ほど ～ない`, memo: `「基準より程度が下だ」を表す。一番を強調する用法も。` },
+  { id: `n3-34`, category: `推量・比較`, tag: `ニュース・紹介`, frontHtml: `この町は景色が美しい [ ＿＿ ]、食べ物も美味しい。`, backHtml: `この町は景色が美しい <span class="ans-fill">ばかりでなく</span>、食べ物も美味しい。`, connection: `接続：普通形（N・なAな）＋ ばかりでなく`, memo: `「〜だけでなく、さらに別のものも」と追加を強調する。` },
+  { id: `n3-35`, category: `推量・比較`, tag: `会話・決意`, frontHtml: `<ruby>終電<rt>しゅうでん</rt></ruby>を<ruby>逃<rt>のが</rt></ruby>したので、歩いて帰る [ ＿＿ ]。`, backHtml: `<ruby>終電<rt>しゅうでん</rt></ruby>を<ruby>逃<rt>のが</rt></ruby>したので、歩いて帰る <span class="ans-fill">しかない</span>。`, connection: `接続：V辞書形 ＋ しかない`, memo: `「他に方法がないから、それをするだけだ」と覚悟を決める。` },
+  { id: `n3-36`, category: `会話・感情`, tag: `会話・後悔`, frontHtml: `<ruby>傘<rt>かさ</rt></ruby>を持って来れ [ ＿＿ ] なあ。`, backHtml: `<ruby>傘<rt>かさ</rt></ruby>を持って来れ <span class="ans-fill">ばよかった</span> なあ。`, connection: `接続：Vば形 ＋ よかった`, memo: `過去の行動に対する「〜すればよかったのに」という後悔。` },
+  { id: `n3-37`, category: `会話・感情`, tag: `会話・不満と助言`, frontHtml: `わからなければ、先生に聞け [ ＿＿ ]。`, backHtml: `わからなければ、先生に聞け <span class="ans-fill">ばいいのに</span>。`, connection: `接続：Vば形 ＋ いいのに`, memo: `相手がそうしないことへの軽い非難や助言の気持ち。` },
+  { id: `n3-38`, category: `会話・感情`, tag: `会話・断定`, frontHtml: `そんな時間に電話したら、<ruby>迷惑<rt>めいわく</rt></ruby> [ ＿＿ ]。`, backHtml: `そんな時間に電話したら、<ruby>迷惑<rt>めいわく</rt></ruby> <span class="ans-fill">に決まっている</span>。`, connection: `接続：普通形（N・なAだなし）＋ に決まっている`, memo: `「絶対に〜だ」という話し手の主観的な強い決めつけ。` },
+  { id: `n3-39`, category: `会話・感情`, tag: `会話・記憶確認`, frontHtml: `明日のテストは、何時から [ ＿＿ ]？`, backHtml: `明日のテストは、何時から <span class="ans-fill">だったっけ</span>？`, connection: `接続：普通形（主にた形・だった）＋ っけ`, memo: `忘れたことを思い出そうとして軽く確認する口語表現。` },
+  { id: `n3-40`, category: `会話・感情`, tag: `会話・強い否定`, frontHtml: `こんなに難しい漢字、覚えられ [ ＿＿ ] よ。`, backHtml: `こんなに難しい漢字、覚えられ <span class="ans-fill">っこない</span> よ。`, connection: `接続：Vます形（ます削除）＋ っこない`, memo: `「絶対に〜できない」をくだけた会話で強く言う表現。` },
+  { id: `n3-41`, category: `会話・感情`, tag: `日常・注意`, frontHtml: `部屋の電気がつけ [ ＿＿ ] だよ。`, backHtml: `部屋の電気がつけ <span class="ans-fill">っぱなし</span> だよ。`, connection: `接続：Vます形（ます削除）＋ っぱなし`, memo: `すべき後始末をせず、その状態のまま放置している不満。` },
+  { id: `n3-42`, category: `会話・感情`, tag: `会話・感情`, frontHtml: `テストの結果が心配で [ ＿＿ ]。`, backHtml: `テストの結果が心配で <span class="ans-fill">しょうがない</span>。`, connection: `接続：Vて形・いAくて・なAで ＋ しょうがない`, memo: `「我慢できないほど非常に〜だ」と感情や感覚を強調する。` },
+  { id: `n3-43`, category: `会話・感情`, tag: `書き言葉・感情`, frontHtml: `そのニュースを聞いて、<ruby>驚<rt>おどろ</rt></ruby>か [ ＿＿ ]。`, backHtml: `そのニュースを聞いて、<ruby>驚<rt>おどろ</rt></ruby>か <span class="ans-fill">ずにはいられない</span>。`, connection: `接続：Vない形（ない削除）＋ ずにはいられない`, memo: `「抑えようとしても自然に〜してしまう」という強い衝動。` },
+  { id: `n3-44`, category: `ルール・敬語`, tag: `会話・断り`, frontHtml: `風邪をひいたが、大事な会議を休む [ ＿＿ ]。`, backHtml: `風邪をひいたが、大事な会議を休む <span class="ans-fill">わけにはいかない</span>。`, connection: `接続：V辞書形・ない形 ＋ わけにはいかない`, memo: `規則や立場上「〜できない」と社会的な理由で断る。` },
+  { id: `n3-45`, category: `ルール・敬語`, tag: `規則・案内`, frontHtml: `図書館では、飲み物を飲んではいけない [ ＿＿ ]。`, backHtml: `図書館では、飲み物を飲んではいけない <span class="ans-fill">ことになっている</span>。`, connection: `接続：V辞書形・ない形 ＋ ことになっている`, memo: `学校や社会などのルール・決まり・予定を表す表現。` },
+  { id: `n3-46`, category: `ルール・敬語`, tag: `ビジネス・敬語`, frontHtml: `明日の会議は、少し<ruby>早退<rt>そうたい</rt></ruby> [ ＿＿ ] ます。`, backHtml: `明日の会議は、少し<ruby>早退<rt>そうたい</rt></ruby> <span class="ans-fill">させていただき</span> ます。`, connection: `接続：V使役て形（させて）＋ いただく`, memo: `相手の許可を得て自分が行動するときの丁寧な謙譲表現。` },
+  { id: `n3-47`, category: `ルール・敬語`, tag: `意見・ルール`, frontHtml: `約束の時間は、必ず守る [ ＿＿ ] だ。`, backHtml: `約束の時間は、必ず守る <span class="ans-fill">べき</span> だ。`, connection: `接続：V辞書形 ＋ べきだ（する→するべき/すべき）`, memo: `「当然〜しなければならない」と義務や強い勧めを表す。` },
+  { id: `n3-48`, category: `ルール・敬語`, tag: `書き言葉・立場`, frontHtml: `留学生 [ ＿＿ ]、日本の<ruby>家賃<rt>やちん</rt></ruby>は少し高い。`, backHtml: `留学生 <span class="ans-fill">にとって</span>、日本の<ruby>家賃<rt>やちん</rt></ruby>は少し高い。`, connection: `接続：N ＋ にとって（は・も）`, memo: `「その人の立場から見ると」を表す。評価の文とよく使う。` },
+  { id: `n3-49`, category: `ルール・敬語`, tag: `ビジネス・敬語`, frontHtml: `お忙しいところ、お<ruby>越<rt>こ</rt></ruby>し [ ＿＿ ] ありがとうございます。`, backHtml: `お忙しいところ、お<ruby>越<rt>こ</rt></ruby>し <span class="ans-fill">いただき</span> ありがとうございます。`, connection: `接続：お/ご ＋ Vます形・漢語N ＋ いただく`, memo: `相手がしてくれたことへの感謝を伝える丁寧な敬語。` },
+  { id: `n3-50`, category: `ルール・敬語`, tag: `呼びかけ・注意`, frontHtml: `風邪をひかない [ ＿＿ ]、気をつけてください。`, backHtml: `風邪をひかない <span class="ans-fill">ように</span>、気をつけてください。`, connection: `接続：V辞書形・ない形 ＋ ように`, memo: `「〜することを目的として」気をつける・努力する文で使う。` }
+];
+
+const state = {
+  statuses: {},
+  history: [],
+  statusFilter: 'all',
+  catFilter: 'all',
+  ruby: false,
+  index: 0,
+  flipped: false,
+  done: false
+};
+
+const cardEl = document.getElementById('active-card');
+const peekEl = document.getElementById('peek-card');
+const stampRight = document.getElementById('stamp-right');
+const stampLeft = document.getElementById('stamp-left');
+
+function getFiltered() {
+  return CARDS.filter(c => {
+    const st = state.statuses[c.id] || 'unseen';
+    if (state.statusFilter === 'review' && st !== 'review') return false;
+    if (state.statusFilter === 'unmastered' && st === 'mastered') return false;
+    if (state.catFilter !== 'all' && c.category !== state.catFilter) return false;
+    return true;
+  });
+}
+
+function render() {
+  const list = getFiltered();
+  const total = list.length;
+  const currentShown = total === 0 ? 0 : (state.done ? total : Math.min(state.index + 1, total));
+  const okCount = Object.values(state.statuses).filter(v => v === 'mastered').length;
+
+  document.getElementById('cur-num').textContent = currentShown;
+  document.getElementById('tot-num').textContent = total;
+  document.getElementById('done-num').textContent = okCount;
+  document.getElementById('progress-fill').style.width = total > 0 ? `${(currentShown / total) * 100}%` : '0%';
+
+  const fBadge = document.getElementById('filter-badge');
+  const tags = [];
+  if (state.statusFilter === 'review') tags.push('要復習');
+  if (state.statusFilter === 'unmastered') tags.push('未習得');
+  if (state.catFilter !== 'all') tags.push(state.catFilter);
+  if (tags.length > 0) {
+    fBadge.textContent = tags.join('・');
+    fBadge.classList.remove('is-hidden');
+  } else {
+    fBadge.classList.add('is-hidden');
+  }
+
+  document.getElementById('btn-undo').disabled = state.history.length === 0;
+
+  const doneCard = document.getElementById('done-card');
+  const dock = document.getElementById('thumb-dock');
+
+  if (total === 0 || state.done || state.index >= total) {
+    cardEl.classList.add('is-hidden');
+    peekEl.classList.add('is-hidden');
+    doneCard.classList.remove('is-hidden');
+    dock.classList.add('is-hidden');
+    renderDone(list);
+    return;
+  }
+
+  doneCard.classList.add('is-hidden');
+  cardEl.classList.remove('is-hidden');
+  dock.classList.remove('is-hidden');
+
+  const card = list[state.index];
+  const st = state.statuses[card.id] || 'unseen';
+
+  document.getElementById('front-cat').textContent = `${card.category}・${card.tag}`;
+  document.getElementById('back-cat').textContent = `${card.category}・${card.tag}`;
+
+  const stBadge = document.getElementById('front-status');
+  if (st === 'review') {
+    stBadge.textContent = '要復習';
+    stBadge.className = 'status-badge review';
+  } else if (st === 'mastered') {
+    stBadge.textContent = '習得済';
+    stBadge.className = 'status-badge mastered';
+  } else {
+    stBadge.className = 'status-badge is-hidden';
+  }
+
+  document.getElementById('front-q').innerHTML = card.frontHtml.replace('[ ＿＿ ]', '<span class="blank-box">＿＿</span>');
+  document.getElementById('back-a').innerHTML = card.backHtml;
+  document.getElementById('back-conn').textContent = card.connection;
+  document.getElementById('back-memo').textContent = card.memo;
+
+  // Next card preview underneath
+  if (state.index + 1 < total) {
+    peekEl.classList.remove('is-hidden');
+    document.getElementById('peek-text').innerHTML = list[state.index + 1].frontHtml.replace('[ ＿＿ ]', '<span class="blank-box">＿＿</span>');
+  } else {
+    peekEl.classList.add('is-hidden');
+  }
+
+  cardEl.style.transform = '';
+  cardEl.classList.toggle('is-flipped', state.flipped);
+  stampRight.style.opacity = 0;
+  stampLeft.style.opacity = 0;
+}
+
+function renderDone(list) {
+  const okCount = CARDS.filter(c => state.statuses[c.id] === 'mastered').length;
+  const ngCount = CARDS.filter(c => state.statuses[c.id] === 'review').length;
+  document.getElementById('stat-ok').textContent = okCount;
+  document.getElementById('stat-ng').textContent = ngCount;
+
+  if (list.length === 0) {
+    document.getElementById('done-title').textContent = '対象カードがありません';
+    document.getElementById('done-desc').textContent = '絞り込み条件を変更してください。';
+  } else {
+    document.getElementById('done-title').textContent = '1周完了しました！';
+    document.getElementById('done-desc').textContent = `全${list.length}問を確認しました。`;
+  }
+
+  const revBtn = document.getElementById('btn-review-only');
+  if (ngCount > 0) {
+    revBtn.textContent = `要復習だけ解く（${ngCount}問）`;
+    revBtn.classList.remove('is-hidden');
+  } else {
+    revBtn.classList.add('is-hidden');
+  }
+}
+
+function flipCard() {
+  if (state.done) return;
+  state.flipped = !state.flipped;
+  cardEl.style.transform = '';
+  cardEl.classList.toggle('is-flipped', state.flipped);
+}
+
+function commitGrade(grade) {
+  const list = getFiltered();
+  if (list.length === 0 || state.index >= list.length) return;
+
+  const card = list[state.index];
+  const prevStatus = state.statuses[card.id];
+
+  state.history.push({
+    id: card.id,
+    prevStatus: prevStatus,
+    prevIndex: state.index
+  });
+
+  state.statuses[card.id] = grade;
+  const nextList = getFiltered();
+  const stillExists = nextList.some(c => c.id === card.id);
+
+  if (!stillExists && prevStatus !== grade) {
+    if (state.index >= nextList.length) state.done = true;
+  } else {
+    if (state.index + 1 >= nextList.length) state.done = true;
+    else state.index += 1;
+  }
+
+  state.flipped = false;
+  peekEl.style.transform = 'scale(0.94) translateY(14px)';
+  peekEl.style.opacity = '0.55';
+  render();
+}
+
+function triggerSwipe(grade) {
+  if (state.done || isAnimating) return;
+  isAnimating = true;
+  const dir = grade === 'mastered' ? 1 : -1;
+  const rotY = state.flipped ? 'rotateY(180deg)' : 'rotateY(0deg)';
+  (dir > 0 ? stampRight : stampLeft).style.opacity = 1;
+  cardEl.style.transition = 'transform 0.24s ease-out';
+  cardEl.style.transform = `translateX(${dir * 420}px) rotateZ(${dir * 16}deg) ${rotY}`;
+  peekEl.style.transform = 'scale(1) translateY(0px)';
+  peekEl.style.opacity = '1';
+
+  setTimeout(() => {
+    cardEl.style.transition = '';
+    cardEl.style.transform = '';
+    isAnimating = false;
+    commitGrade(grade);
+  }, 220);
+}
+
+function undoCard() {
+  if (state.history.length === 0 || isAnimating) return;
+  const last = state.history.pop();
+  if (last.prevStatus === undefined) delete state.statuses[last.id];
+  else state.statuses[last.id] = last.prevStatus;
+  state.done = false;
+  state.index = Math.min(last.prevIndex, Math.max(0, getFiltered().length - 1));
+  state.flipped = false;
+  render();
+}
+
+/* Unified Touch + Mouse Swipe & Tap Physics */
+let startX = 0;
+let startY = 0;
+let deltaX = 0;
+let dragging = false;
+let moved = false;
+let isAnimating = false;
+
+function onDragStart(x, y) {
+  if (isAnimating || state.done) return;
+  startX = x;
+  startY = y;
+  deltaX = 0;
+  dragging = true;
+  moved = false;
+  cardEl.classList.add('is-dragging');
+}
+
+function onDragMove(x, y) {
+  if (!dragging) return;
+  const dx = x - startX;
+  const dy = y - startY;
+  if (Math.abs(dx) > 8 || Math.abs(dy) > 8) moved = true;
+  if (!moved) return;
+
+  deltaX = dx;
+  const rotZ = dx * 0.045;
+  const rotY = state.flipped ? 'rotateY(180deg)' : 'rotateY(0deg)';
+  cardEl.style.transform = `translateX(${dx}px) translateY(${Math.abs(dx) * 0.05}px) rotateZ(${rotZ}deg) ${rotY}`;
+
+  const ratio = Math.min(Math.abs(dx) / 85, 1);
+  if (dx > 12) {
+    stampRight.style.opacity = ratio;
+    stampLeft.style.opacity = 0;
+  } else if (dx < -12) {
+    stampLeft.style.opacity = ratio;
+    stampRight.style.opacity = 0;
+  } else {
+    stampRight.style.opacity = 0;
+    stampLeft.style.opacity = 0;
+  }
+
+  // Bring background peek card forward dynamically
+  const scale = 0.94 + (0.06 * ratio);
+  const ty = 14 - (14 * ratio);
+  peekEl.style.transform = `scale(${scale}) translateY(${ty}px)`;
+  peekEl.style.opacity = 0.55 + (0.45 * ratio);
+}
+
+function onDragEnd() {
+  if (!dragging) return;
+  dragging = false;
+  cardEl.classList.remove('is-dragging');
+
+  if (!moved) {
+    cardEl.style.transform = '';
+    flipCard();
+    return;
+  }
+
+  if (Math.abs(deltaX) > 80) {
+    triggerSwipe(deltaX > 0 ? 'mastered' : 'review');
+  } else {
+    // Snap back smoothly
+    cardEl.style.transform = '';
+    stampRight.style.opacity = 0;
+    stampLeft.style.opacity = 0;
+    peekEl.style.transform = 'scale(0.94) translateY(14px)';
+    peekEl.style.opacity = '0.55';
+  }
+}
+
+cardEl.addEventListener('touchstart', e => {
+  if (e.touches.length === 1) onDragStart(e.touches[0].clientX, e.touches[0].clientY);
+}, { passive: true });
+
+cardEl.addEventListener('touchmove', e => {
+  if (dragging && e.touches.length === 1) {
+    e.preventDefault();
+    onDragMove(e.touches[0].clientX, e.touches[0].clientY);
+  }
+}, { passive: false });
+
+cardEl.addEventListener('touchend', onDragEnd);
+cardEl.addEventListener('touchcancel', onDragEnd);
+
+cardEl.addEventListener('mousedown', e => {
+  if (e.button === 0) onDragStart(e.clientX, e.clientY);
+});
+window.addEventListener('mousemove', e => {
+  if (dragging) onDragMove(e.clientX, e.clientY);
+});
+window.addEventListener('mouseup', () => {
+  if (dragging) onDragEnd();
+});
+
+/* Controls & Filters */
+function toggleRuby() {
+  state.ruby = !state.ruby;
+  document.body.classList.toggle('ruby-off', !state.ruby);
+  document.getElementById('btn-ruby').classList.toggle('is-on', state.ruby);
+}
+
+function openSheet() {
+  document.getElementById('sheet-overlay').classList.remove('is-hidden');
+}
+
+function closeSheet() {
+  document.getElementById('sheet-overlay').classList.add('is-hidden');
+  const btn = document.getElementById('btn-reset');
+  btn.dataset.armed = 'false';
+  btn.textContent = '学習記録をリセット';
+}
+
+function setStatusFilter(val) {
+  state.statusFilter = val;
+  state.index = 0;
+  state.flipped = false;
+  state.done = false;
+  document.querySelectorAll('[data-st]').forEach(el => el.classList.toggle('active', el.dataset.st === val));
+  render();
+}
+
+function setCatFilter(val) {
+  state.catFilter = val;
+  state.index = 0;
+  state.flipped = false;
+  state.done = false;
+  document.querySelectorAll('[data-cat]').forEach(el => el.classList.toggle('active', el.dataset.cat === val));
+  render();
+}
+
+function startReviewOnly() {
+  setStatusFilter('review');
+  setCatFilter('all');
+}
+
+function restartDeck() {
+  if (getFiltered().length === 0) {
+    setStatusFilter('all');
+    setCatFilter('all');
+  } else {
+    state.index = 0;
+    state.flipped = false;
+    state.done = false;
+    render();
+  }
+}
+
+function resetAll(btn) {
+  if (btn.dataset.armed !== 'true') {
+    btn.dataset.armed = 'true';
+    btn.textContent = 'もう一度タップで完全にリセット';
+    return;
+  }
+  btn.dataset.armed = 'false';
+  btn.textContent = '学習記録をリセット';
+  state.statuses = {};
+  state.history = [];
+  setStatusFilter('all');
+  setCatFilter('all');
+  closeSheet();
+}
+
+document.addEventListener('keydown', e => {
+  if (!document.getElementById('sheet-overlay').classList.contains('is-hidden')) {
+    if (e.key === 'Escape') closeSheet();
+    return;
+  }
+  if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); flipCard(); }
+  if (e.key === 'ArrowLeft') triggerSwipe('review');
+  if (e.key === 'ArrowRight') triggerSwipe('mastered');
+});
+
+render();
+</script>
+</body>
+</html>
