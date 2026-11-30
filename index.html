@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>JLPT N3 直前文法振り返り</title>
+  <title>JLPT 直前文法振り返り</title>
   <style>
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      padding: 24px 16px;
+      padding: 24px 16px 40px;
       font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
       background-color: #f4f6f9;
       color: #1f2937;
@@ -32,17 +32,28 @@
       color: #6b7280;
       margin: 0;
     }
+    .section-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #374151;
+      margin: 24px 0 10px;
+      padding-left: 10px;
+      border-left: 4px solid #2563eb;
+    }
+    .section-title.n2 {
+      border-left-color: #059669;
+    }
     .quiz-list {
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 12px;
     }
     .quiz-card {
       display: block;
       background: #ffffff;
       border: 1px solid #e5e7eb;
       border-radius: 12px;
-      padding: 18px 20px;
+      padding: 16px 18px;
       text-decoration: none;
       color: inherit;
       box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
@@ -56,11 +67,17 @@
       display: inline-block;
       font-size: 0.75rem;
       font-weight: 700;
-      color: #1d4ed8;
-      background: #eff6ff;
       padding: 3px 10px;
       border-radius: 999px;
       margin-bottom: 8px;
+    }
+    .badge-n3 {
+      color: #1d4ed8;
+      background: #eff6ff;
+    }
+    .badge-n2 {
+      color: #047857;
+      background: #ecfdf5;
     }
     .quiz-title {
       font-size: 1.05rem;
@@ -77,32 +94,48 @@
 <body>
   <div class="container">
     <header>
-      <h1>JLPT N3 直前文法振り返り</h1>
-      <p class="subtitle">解きたいセットをタップしてください（全23問・目標20分）</p>
+      <h1>JLPT 直前文法振り返り</h1>
+      <p class="subtitle">自分のレベル・解きたい教材をタップしてください</p>
     </header>
 
+    <!-- ▼ N2 コーナー -->
+    <h2 class="section-title n2">JLPT N2</h2>
     <div class="quiz-list">
-      <!-- ▼ 1つ目の模試 -->
+      <a class="quiz-card" href="./JLPT_N2_文法パート_スマホ自習用模擬問題①.html">
+        <span class="badge badge-n2">N2 模試</span>
+        <p class="quiz-title">N2 文法パート 模擬問題①</p>
+        <p class="quiz-meta">スマホ自習用</p>
+      </a>
+
+      <a class="quiz-card" href="./JLPT_N2_文法パート_スマホ自習用模擬問題②.html">
+        <span class="badge badge-n2">N2 模試</span>
+        <p class="quiz-title">N2 文法パート 模擬問題②</p>
+        <p class="quiz-meta">スマホ自習用</p>
+      </a>
+      <!-- ▼ N2教材を増やすときは上に追加 -->
+    </div>
+
+    <!-- ▼ N3 コーナー -->
+    <h2 class="section-title">JLPT N3</h2>
+    <div class="quiz-list">
       <a class="quiz-card" href="./JLPT_N3_直前文法振り返り（スマホ用・復習＆解説一覧付き）.html">
-        <span class="badge">セット 1</span>
+        <span class="badge badge-n3">N3 模試</span>
         <p class="quiz-title">N3 直前文法振り返り①</p>
         <p class="quiz-meta">問題1 → 問題3 → 問題2（復習・解説一覧付き）</p>
       </a>
 
-      <!-- ▼ 2つ目の模試 -->
       <a class="quiz-card" href="./JLPT_N3_直前文法振り返り_スマホ用_新問題版.html">
-        <span class="badge">セット 2</span>
+        <span class="badge badge-n3">N3 模試</span>
         <p class="quiz-title">N3 直前文法振り返り②（新問題版）</p>
         <p class="quiz-meta">問題1 → 問題3 → 問題2（復習・解説一覧付き）</p>
       </a>
 
-      <!-- ▼ フラッシュカード -->
       <a class="quiz-card" href="./n3-flashcards.html">
-        <span class="badge">暗記カード</span>
+        <span class="badge badge-n3">N3 暗記カード</span>
         <p class="quiz-title">N3 文法フラッシュカード</p>
         <p class="quiz-meta">スマホでめくって意味・例文をチェック</p>
       </a>
-      <!-- ▼ 今後教材を増やすときは、上の <a class="quiz-card">...</a> をコピーしてここに追加してください -->
+      <!-- ▼ N3教材を増やすときは上に追加 -->
     </div>
   </div>
 </body>
