@@ -1,0 +1,2770 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="kiln">
+  <title>JLPT N2 文法フラッシュカード — 隙間時間マスター帳</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Noto+Sans+JP:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600&family=Shippori+Mincho:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: unbleached linen and river clay */
+      --background: #f4f1ea;
+      --surface-container-low: #ebe6db;
+      --surface-container: #e3ddd0;
+      --surface-container-high: #d9d1c2;
+
+      /* Ink */
+      --on-surface: #1c1b18;
+      --on-surface-variant: #5e5a51;
+
+      /* Rules */
+      --outline: #1c1b18;
+      --outline-variant: #d2cbbd;
+
+      /* Accents */
+      --primary: #1c1b18;
+      --on-primary: #f4f1ea;
+      --primary-container: #ebe6db;
+      --on-primary-container: #1c1b18;
+      --secondary: #4a5d46;
+      --tertiary: #9e3b2b;
+      --error: #9e2a22;
+      --on-error: #f4f1ea;
+
+      /* Data series */
+      --data-1: #4a5d46;
+      --data-2: #9e3b2b;
+      --data-3: #1c1b18;
+      --data-4: #8a6f48;
+      --data-context: #c7bfb0;
+
+      /* Semantic */
+      --positive: #3b5938;
+      --warning: #8a5a19;
+      --focus: #1c1b18;
+
+      /* Fonts */
+      --font-headline: 'Shippori Mincho', 'Noto Sans JP', serif;
+      --font-body: 'Noto Sans JP', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', 'Noto Sans JP', monospace;
+
+      /* Type scale (Focused Tool, tuned for Japanese legibility) */
+      --display-size: clamp(1.5rem, 1.25rem + 1.1vw, 2rem);
+      --headline-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.375rem);
+      --subhead-size: clamp(0.9375rem, 0.9rem + 0.2vw, 1.0625rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+      --card-sentence-size: clamp(1.125rem, 1rem + 0.65vw, 1.375rem);
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.125rem;
+      --rounded-full: 0.125rem;
+
+      /* Style effects */
+      --rule-sumi-left: 2px solid var(--outline);
+      --rule-sumi: 1px solid var(--outline);
+      --rule-linen: 1px solid var(--outline-variant);
+      --label-tracking: 0.08em;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-tap-highlight-color: transparent;
+    }
+    header { position: static !important; }
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+    button:focus-visible, input:focus-visible, summary:focus-visible, [tabindex]:focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .app-shell {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: var(--space-md) var(--space-md) var(--space-2xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .app-shell * { min-width: 0; }
+
+    /* Masthead */
+    .masthead {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--rule-linen);
+    }
+    .masthead-text {
+      flex: 1;
+    }
+    .display-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .subhead-moss {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--subhead-size);
+      color: var(--secondary);
+      margin: var(--space-xs) 0 0;
+      line-height: 1.35;
+    }
+    .seal-stamp {
+      border: 1px solid var(--tertiary);
+      color: var(--tertiary);
+      font-family: var(--font-label);
+      font-size: 0.6875rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      padding: var(--space-xs) var(--space-xs);
+      writing-mode: vertical-rl;
+      line-height: 1.2;
+      flex-shrink: 0;
+      user-select: none;
+    }
+
+    /* Compact Status & Controls Strip */
+    .status-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .progress-summary {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .progress-summary strong {
+      color: var(--on-surface);
+      font-weight: 500;
+    }
+    .progress-summary .leech-count strong {
+      color: var(--tertiary);
+    }
+    .quick-toggles {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .chip-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 36px;
+      padding: 0 var(--space-sm);
+      background: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .chip-btn:hover {
+      background: var(--surface-container-high);
+    }
+    .chip-btn[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* Progress Bar */
+    .mastery-track {
+      width: 100%;
+      height: 4px;
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+    .mastery-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--data-1);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* Category Tabs */
+    .tab-bar {
+      display: flex;
+      gap: var(--space-xs);
+      overflow-x: auto;
+      padding-bottom: var(--space-xs);
+      scrollbar-width: thin;
+      -webkit-overflow-scrolling: touch;
+    }
+    .tab-btn {
+      flex-shrink: 0;
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: var(--on-surface);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      white-space: nowrap;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .tab-btn:hover {
+      background: var(--surface-container-high);
+    }
+    .tab-btn[aria-selected="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .tab-count {
+      font-family: var(--font-label);
+      font-size: 0.7rem;
+      opacity: 0.8;
+    }
+
+    /* Flashcard Stage */
+    .card-stage {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .washi-card {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-top: var(--rule-linen);
+      border-right: var(--rule-linen);
+      border-bottom: var(--rule-linen);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      min-height: 250px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+      cursor: pointer;
+      user-select: none;
+      transition: background-color var(--dur-micro) var(--ease-out);
+      position: relative;
+    }
+    .washi-card:hover {
+      background: var(--surface-container);
+    }
+    .washi-card.is-back {
+      cursor: default;
+    }
+    .washi-card.is-back:hover {
+      background: var(--surface-container-low);
+    }
+
+    /* Card Top Metadata */
+    .card-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      border-bottom: var(--rule-linen);
+      padding-bottom: var(--space-sm);
+    }
+    .card-index {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      letter-spacing: 0.04em;
+    }
+    .card-meta-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      align-items: center;
+    }
+    .tag {
+      display: inline-block;
+      padding: 2px var(--space-sm);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      background: var(--background);
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--secondary);
+      line-height: 1.4;
+    }
+    .tag-type {
+      color: var(--on-surface);
+      border-color: var(--outline-variant);
+      background: var(--surface-container);
+    }
+    .tag-leech {
+      color: var(--tertiary);
+      border-color: var(--tertiary);
+      background: var(--background);
+    }
+    .icon-toggle-btn {
+      min-width: 36px;
+      min-height: 36px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: transparent;
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      padding: 0 var(--space-xs);
+      font-size: 0.75rem;
+      gap: var(--space-xs);
+    }
+    .icon-toggle-btn:hover {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+    .icon-toggle-btn[aria-pressed="true"] {
+      color: var(--tertiary);
+      border-color: var(--tertiary);
+      background: var(--background);
+    }
+
+    /* Card Body (Front & Back) */
+    .card-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: var(--space-md);
+      padding: var(--space-xs) 0;
+    }
+    .prompt-sentence {
+      font-size: var(--card-sentence-size);
+      font-weight: 500;
+      line-height: 1.95;
+      color: var(--on-surface);
+      margin: 0;
+      word-break: normal;
+      overflow-wrap: anywhere;
+    }
+    .blank {
+      display: inline-block;
+      padding: 0 var(--space-xs);
+      margin: 0 2px;
+      border-bottom: 2px solid var(--tertiary);
+      color: var(--tertiary);
+      font-weight: 700;
+      letter-spacing: 0.05em;
+    }
+    .choice-pill {
+      display: inline-block;
+      padding: 0 var(--space-xs);
+      border: 1px solid var(--secondary);
+      border-radius: var(--rounded);
+      background: var(--background);
+      color: var(--secondary);
+      font-weight: 700;
+      font-size: 0.92em;
+    }
+    .ans {
+      color: var(--tertiary);
+      font-weight: 700;
+      border-bottom: 2px solid var(--tertiary);
+      padding: 0 2px;
+    }
+
+    /* Ruby styling & toggle */
+    ruby {
+      ruby-align: center;
+    }
+    rt {
+      font-size: 0.56em;
+      font-weight: 400;
+      color: var(--on-surface-variant);
+      user-select: none;
+    }
+    body.hide-ruby rt {
+      display: none;
+    }
+
+    /* Back Face Specific Blocks (3 blocks max) */
+    .back-block-answer {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .back-rules {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      border-top: var(--rule-linen);
+      padding-top: var(--space-sm);
+    }
+    .rule-line {
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-sm);
+      font-size: 0.875rem;
+      line-height: 1.5;
+      margin: 0;
+    }
+    .rule-badge {
+      flex-shrink: 0;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 1px var(--space-xs);
+      border-radius: var(--rounded);
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+    .rule-badge.core {
+      background: var(--secondary);
+      color: var(--on-primary);
+    }
+    .rule-text {
+      color: var(--on-surface);
+    }
+
+    .card-footer-hint {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+      padding-top: var(--space-xs);
+    }
+    .tap-cue {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      color: var(--secondary);
+      font-weight: 500;
+    }
+
+    /* Thumb-Friendly Action Row */
+    .action-row {
+      display: grid;
+      grid-template-columns: 1fr 2fr 1fr;
+      gap: var(--space-sm);
+      align-items: stretch;
+    }
+    .action-row.back-mode {
+      grid-template-columns: auto 1fr 1fr;
+    }
+    .btn {
+      min-height: 48px;
+      padding: 0 var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      border: var(--rule-sumi);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover {
+      background: var(--on-surface-variant);
+      border-color: var(--on-surface-variant);
+    }
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--outline-variant);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-container-high);
+      border-color: var(--outline);
+    }
+    .btn-positive {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+    .btn-positive:hover {
+      background: var(--positive);
+      border-color: var(--positive);
+    }
+    .btn-leech {
+      background: var(--surface-container-low);
+      color: var(--tertiary);
+      border-color: var(--tertiary);
+    }
+    .btn-leech:hover {
+      background: var(--surface-container-high);
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* Empty State */
+    .empty-state {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-xl) var(--space-lg);
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .empty-state h2 {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      margin: 0;
+    }
+    .empty-state p {
+      margin: 0;
+      color: var(--on-surface-variant);
+    }
+
+    /* Index & Stats Drawer */
+    .drawer-section {
+      border-top: var(--rule-linen);
+      padding-top: var(--space-md);
+      margin-top: var(--space-sm);
+    }
+    .drawer-summary {
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      min-height: 44px;
+      cursor: pointer;
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      color: var(--on-surface);
+      padding: var(--space-xs) 0;
+    }
+    .drawer-summary::-webkit-details-marker { display: none; }
+    .drawer-body {
+      padding-top: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    /* Category Breakdown */
+    .cat-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .cat-stat-item {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .cat-stat-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8125rem;
+      font-weight: 500;
+    }
+    .cat-stat-num {
+      font-family: var(--font-label);
+      color: var(--secondary);
+    }
+    .cat-stat-bar {
+      height: 4px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+    .cat-stat-fill {
+      height: 100%;
+      background: var(--data-1);
+    }
+
+    /* Search & Card Directory */
+    .search-field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+    }
+    .search-input {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      font-size: var(--body-size);
+      color: var(--on-surface);
+    }
+    .search-input:focus {
+      border-color: var(--outline);
+    }
+    .index-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-xs);
+      max-height: 320px;
+      overflow-y: auto;
+      padding-right: var(--space-xs);
+    }
+    .index-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-sm);
+      min-height: 44px;
+      background: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      text-align: left;
+      font-size: 0.875rem;
+    }
+    .index-item:hover {
+      background: var(--surface-container-high);
+    }
+    .index-item-title {
+      font-weight: 500;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .index-item-badge {
+      font-family: var(--font-label);
+      font-size: 0.7rem;
+      color: var(--on-surface-variant);
+      flex-shrink: 0;
+    }
+    .index-item.is-mastered .index-item-badge {
+      color: var(--secondary);
+      font-weight: 700;
+    }
+    .index-item.is-leech .index-item-badge {
+      color: var(--tertiary);
+      font-weight: 700;
+    }
+
+    .footer-tools {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: var(--rule-linen);
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+    }
+
+    .hidden { display: none !important; }
+
+    @keyframes fadeReveal {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .reveal-anim {
+      animation: fadeReveal var(--dur-short) var(--ease-out);
+    }
+
+    @media (max-width: 640px) {
+      .app-shell {
+        padding: var(--space-sm) var(--space-sm) var(--space-xl);
+        gap: var(--space-sm);
+      }
+      .washi-card {
+        padding: var(--space-md);
+        min-height: 230px;
+      }
+      .action-row.back-mode {
+        grid-template-columns: 1fr 1fr;
+      }
+      .action-row.back-mode .btn-back-flip {
+        grid-column: 1 / -1;
+        order: 3;
+        min-height: 40px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="app-shell">
+    <!-- Masthead -->
+    <header class="masthead">
+      <div class="masthead-text">
+        <h1 class="display-title">JLPT N2 文法フラッシュカード</h1>
+        <p class="subhead-moss">1カード1判断・穴埋め主軸（TRY! N2 全139項目＋ノート要点）</p>
+      </div>
+      <div class="seal-stamp" aria-hidden="true">Ｎ２必携</div>
+    </header>
+
+    <!-- Status & Quick Toggles -->
+    <section aria-label="学習進捗と表示設定">
+      <div class="status-strip">
+        <div class="progress-summary">
+          <span>習得 <strong id="stat-mastered">0</strong> / <span id="stat-total">149</span></span>
+          <span class="leech-count">要復習 <strong id="stat-leech">0</strong></span>
+        </div>
+        <div class="quick-toggles">
+          <button type="button" class="chip-btn" id="btn-ruby" aria-pressed="true" onclick="toggleRuby()">
+            ふりがな
+          </button>
+          <button type="button" class="chip-btn" id="btn-shuffle" onclick="reshuffleCurrentDeck()">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="16 3 21 3 21 8"></polyline><line x1="4" y1="20" x2="21" y2="3"></line><polyline points="21 16 21 21 16 21"></polyline><line x1="15" y1="15" x2="21" y2="21"></line><line x1="4" y1="4" x2="9" y2="9"></line></svg>
+            シャッフル
+          </button>
+        </div>
+      </div>
+      <div class="mastery-track" style="margin-top: var(--space-xs);">
+        <div class="mastery-fill" id="mastery-fill"></div>
+      </div>
+    </section>
+
+    <!-- Category Tabs -->
+    <nav class="tab-bar" role="tablist" aria-label="文法カテゴリー" id="tab-bar"></nav>
+
+    <!-- Flashcard Stage -->
+    <section class="card-stage" aria-live="polite">
+      <div id="card-container" class="washi-card" tabindex="0" role="button" aria-label="カードをタップして解答を表示" onclick="handleCardTap(event)" onkeydown="handleCardKey(event)">
+        <div class="card-meta">
+          <span class="card-index" id="card-index">001 / 149</span>
+          <div class="card-meta-actions">
+            <button type="button" class="icon-toggle-btn" id="btn-speech" onclick="speakCard(event)" aria-label="完成文を音声で再生" title="音声再生">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+            </button>
+            <button type="button" class="icon-toggle-btn" id="btn-leech-flag" aria-pressed="false" onclick="toggleLeechFlag(event)" aria-label="要復習としてマーク">
+              ★ 要復習
+            </button>
+          </div>
+        </div>
+
+        <div class="card-body" id="card-body"></div>
+
+        <div class="card-footer-hint" id="card-footer-hint">
+          <span id="card-source-label">TRY! 1課</span>
+          <span class="tap-cue" id="tap-cue-text">タップしてめくる ↻</span>
+        </div>
+      </div>
+
+      <!-- Empty State (e.g., when 要復習 tab has 0 items) -->
+      <div id="empty-state" class="empty-state hidden">
+        <h2>要復習カードはありません</h2>
+        <p>間違えたカードや難しい文型で「もう一度」または「★ 要復習」を押すと、ここに自動で集約されます。</p>
+        <div>
+          <button type="button" class="btn btn-primary" onclick="selectCategory('all')">全シャッフルに戻る</button>
+        </div>
+      </div>
+
+      <!-- Bottom Thumb Action Bar -->
+      <div class="action-row" id="action-row-front">
+        <button type="button" class="btn btn-secondary" onclick="prevCard()">← 前へ</button>
+        <button type="button" class="btn btn-primary" onclick="flipToBack()">答えを見る</button>
+        <button type="button" class="btn btn-secondary" onclick="nextCard()">次へ →</button>
+      </div>
+
+      <div class="action-row back-mode hidden" id="action-row-back">
+        <button type="button" class="btn btn-secondary btn-back-flip" onclick="flipToFront()">表面に戻る</button>
+        <button type="button" class="btn btn-leech" onclick="markCard('leech')">もう一度 ↻</button>
+        <button type="button" class="btn btn-positive" onclick="markCard('mastered')">覚えた ✓</button>
+      </div>
+    </section>
+
+    <!-- Collapsible Index & Progress Breakdown -->
+    <details class="drawer-section" id="index-drawer">
+      <summary class="drawer-summary">
+        <span>カテゴリー別習得状況・全149項目索引</span>
+        <span style="font-size: 0.75rem; color: var(--secondary); font-family: var(--font-label);">開く / 閉じる</span>
+      </summary>
+      <div class="drawer-body">
+        <div class="cat-stats-grid" id="cat-stats-grid"></div>
+
+        <div class="search-field-group">
+          <label class="field-label" for="search-grammar">文法項目を検索してジャンプ</label>
+          <input type="search" id="search-grammar" class="search-input" placeholder="例：につき、かねない、敬語、2課" oninput="renderIndexList()">
+        </div>
+
+        <div class="index-list" id="index-list"></div>
+
+        <div class="footer-tools">
+          <span>出典：TRY! 日本語能力試験 N2（全139項目）・学習ノート補足・スマホ向け文法フラッシュカード構成案</span>
+          <button type="button" class="chip-btn" id="btn-reset" onclick="resetProgress(this)">進捗をリセット</button>
+        </div>
+      </div>
+    </details>
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    const CATEGORIES = [
+      { id: `all`, label: `全シャッフル` },
+      { id: `time`, label: `時間・進行・契機` },
+      { id: `scope`, label: `範囲・限定・付加` },
+      { id: `target`, label: `対象・基準・比較` },
+      { id: `contrast`, label: `逆接・譲歩・条件` },
+      { id: `reason`, label: `理由・結果・展開` },
+      { id: `stance`, label: `心情・判断・敬語` },
+      { id: `leech`, label: `要復習` }
+    ];
+
+    const TYPE_LABELS = {
+      cloze: `穴埋め`,
+      diff: `類義識別`,
+      conn: `接続判断`
+    };
+
+    const CARDS = [
+      // Ch 1
+      {
+        id: 1, ch: `TRY 1課`, cat: `reason`, type: `cloze`,
+        tags: [`お知らせ`, `硬め`, `理由`],
+        grammar: `〜につき`,
+        front: `<ruby>改装<rt>かいそう</rt></ruby><ruby>工事<rt>こうじ</rt></ruby><span class="blank">[ ＿＿ ]</span>、<ruby>本日<rt>ほんじつ</rt></ruby>は<ruby>休業<rt>きゅうぎょう</rt></ruby>いたします。`,
+        back: `<ruby>改装<rt>かいそう</rt></ruby><ruby>工事<rt>こうじ</rt></ruby><strong class="ans">につき</strong>、<ruby>本日<rt>ほんじつ</rt></ruby>は<ruby>休業<rt>きゅうぎょう</rt></ruby>いたします。`,
+        conn: `N ＋ につき`,
+        note: `掲示や案内で「〜なので」を示す硬い理由。日常会話には使わない。`
+      },
+      {
+        id: 2, ch: `TRY 1課`, cat: `scope`, type: `cloze`,
+        tags: [`求人・案内`, `硬め`, `無関係`],
+        grammar: `〜を問わず`,
+        front: `<ruby>経験<rt>けいけん</rt></ruby>の<ruby>有無<rt>うむ</rt></ruby><span class="blank">[ ＿＿ ]</span>、やる<ruby>気<rt>き</rt></ruby>のある<ruby>方<rt>かた</rt></ruby>を<ruby>募集<rt>ぼしゅう</rt></ruby>します。`,
+        back: `<ruby>経験<rt>けいけん</rt></ruby>の<ruby>有無<rt>うむ</rt></ruby><strong class="ans">を問わず</strong>、やる<ruby>気<rt>き</rt></ruby>のある<ruby>方<rt>かた</rt></ruby>を<ruby>募集<rt>ぼしゅう</rt></ruby>します。`,
+        conn: `N ＋ を問わず`,
+        note: `「性別・年齢・国籍・昼夜」など対になる名詞や基準を問わない意。`
+      },
+      {
+        id: 3, ch: `TRY 1課`, cat: `scope`, type: `cloze`,
+        tags: [`案内`, `硬め`, `限定`],
+        grammar: `〜に限り`,
+        front: `<ruby>本日<rt>ほんじつ</rt></ruby><span class="blank">[ ＿＿ ]</span>、<ruby>全品<rt>ぜんぴん</rt></ruby>20%オフで<ruby>販売<rt>はんばい</rt></ruby>します。`,
+        back: `<ruby>本日<rt>ほんじつ</rt></ruby><strong class="ans">に限り</strong>、<ruby>全品<rt>ぜんぴん</rt></ruby>20%オフで<ruby>販売<rt>はんばい</rt></ruby>します。`,
+        conn: `N ＋ に限り`,
+        note: `「〜だけ特別・例外」を表す公的表現。後ろに否定や働きかけは来ない。`
+      },
+      {
+        id: 4, ch: `TRY 1課`, cat: `target`, type: `cloze`,
+        tags: [`募集`, `硬め`, `対応`],
+        grammar: `〜に応じ`,
+        front: `<ruby>能力<rt>のうりょく</rt></ruby>や<ruby>経験<rt>けいけん</rt></ruby><span class="blank">[ ＿＿ ]</span>、<ruby>給料<rt>きゅうりょう</rt></ruby>を<ruby>決定<rt>けってい</rt></ruby>します。`,
+        back: `<ruby>能力<rt>のうりょく</rt></ruby>や<ruby>経験<rt>けいけん</rt></ruby><strong class="ans">に応じ（て）</strong>、<ruby>給料<rt>きゅうりょう</rt></ruby>を<ruby>決定<rt>けってい</rt></ruby>します。`,
+        conn: `N ＋ に応じ（て）`,
+        note: `相手の希望・年齢・人数・状況などの変化に合わせて変える意。`
+      },
+      {
+        id: 5, ch: `TRY 1課`, cat: `scope`, type: `diff`,
+        tags: [`案内`, `硬め`, `類義識別`],
+        grammar: `〜にかかわらず`,
+        front: `使い分け：〜にかかわらず vs 〜を問わず<br><ruby>天候<rt>てんこう</rt></ruby>（に／を）<span class="blank">[ ＿＿ ]</span>、イベントは<ruby>予定<rt>よてい</rt></ruby><ruby>通<rt>どお</rt></ruby>り<ruby>行<rt>おこな</rt></ruby>います。`,
+        back: `<ruby>天候<rt>てんこう</rt></ruby><strong class="ans">にかかわらず</strong>、イベントは<ruby>予定<rt>よてい</rt></ruby><ruby>通<rt>どお</rt></ruby>り<ruby>行<rt>おこな</rt></ruby>います。`,
+        conn: `N・普通体(〜かどうか) ＋ にかかわらず`,
+        note: `「〜に関係なく」の意。〜を問わずと違い、「〜する・しない」の形にも付く。`
+      },
+      {
+        id: 6, ch: `TRY 1課`, cat: `scope`, type: `cloze`,
+        tags: [`書き言葉`, `硬め`, `場所・場面`],
+        grammar: `〜において`,
+        front: `<ruby>入学<rt>にゅうがく</rt></ruby><ruby>式<rt>しき</rt></ruby>は<ruby>大<rt>だい</rt></ruby>ホール<span class="blank">[ ＿＿ ]</span><ruby>行<rt>おこな</rt></ruby>われます。`,
+        back: `<ruby>入学<rt>にゅうがく</rt></ruby><ruby>式<rt>しき</rt></ruby>は<ruby>大<rt>だい</rt></ruby>ホール<strong class="ans">において</strong><ruby>行<rt>おこな</rt></ruby>われます。`,
+        conn: `N ＋ において / における ＋ N`,
+        note: `場所・時間・分野を示す「で」の硬い書き言葉。`
+      },
+      {
+        id: 7, ch: `TRY 1課`, cat: `time`, type: `cloze`,
+        tags: [`案内`, `硬め`, `時点`],
+        grammar: `〜際`,
+        front: `お<ruby>帰<rt>かえ</rt></ruby>りの<span class="blank">[ ＿＿ ]</span>は、お<ruby>忘<rt>わす</rt></ruby>れ<ruby>物<rt>もの</rt></ruby>のないようご注意ください。`,
+        back: `お<ruby>帰<rt>かえ</rt></ruby>りの<strong class="ans">際</strong>は、お<ruby>忘<rt>わす</rt></ruby>れ<ruby>物<rt>もの</rt></ruby>のないようご注意ください。`,
+        conn: `V辞書形・Vた形・Nの ＋ 際（に）`,
+        note: `「〜するとき」の丁寧・硬い表現。日常の些細な事柄には使いにくい。`
+      },
+      {
+        id: 8, ch: `TRY 1課`, cat: `stance`, type: `cloze`,
+        tags: [`規則`, `書き言葉`, `指示`],
+        grammar: `〜こと（規則）`,
+        front: `<ruby>試験<rt>しけん</rt></ruby><ruby>中<rt>ちゅう</rt></ruby>は<ruby>携帯<rt>けいたい</rt></ruby><ruby>電話<rt>でんわ</rt></ruby>の<ruby>電源<rt>でんげん</rt></ruby>を<ruby>切<rt>き</rt></ruby>る<span class="blank">[ ＿＿ ]</span>。`,
+        back: `<ruby>試験<rt>しけん</rt></ruby><ruby>中<rt>ちゅう</rt></ruby>は<ruby>携帯<rt>けいたい</rt></ruby><ruby>電話<rt>でんわ</rt></ruby>の<ruby>電源<rt>でんげん</rt></ruby>を<ruby>切<rt>き</rt></ruby>る<strong class="ans">こと</strong>。`,
+        conn: `V辞書形・Vない形 ＋ こと`,
+        note: `規則や注意事項の文末で「〜しなさい／〜してはいけない」を硬く示す。`
+      },
+      // Ch 2(1)
+      {
+        id: 9, ch: `TRY 2課`, cat: `time`, type: `cloze`,
+        tags: [`挨拶`, `硬め`, `継続`],
+        grammar: `〜以来`,
+        front: `10<ruby>年<rt>ねん</rt></ruby><ruby>前<rt>まえ</rt></ruby>に<ruby>入社<rt>にゅうしゃ</rt></ruby>して<span class="blank">[ ＿＿ ]</span>、ずっと<ruby>営業<rt>えいぎょう</rt></ruby><ruby>部<rt>ぶ</rt></ruby>で<ruby>働<rt>はたら</rt></ruby>いています。`,
+        back: `10<ruby>年<rt>ねん</rt></ruby><ruby>前<rt>まえ</rt></ruby>に<ruby>入社<rt>にゅうしゃ</rt></ruby>して<strong class="ans">以来</strong>、ずっと<ruby>営業<rt>えいぎょう</rt></ruby><ruby>部<rt>ぶ</rt></ruby>で<ruby>働<rt>はたら</rt></ruby>いています。`,
+        conn: `Vて形・N ＋ 以来`,
+        note: `過去の時点から今まで同じ状態が続く。「昨日〜」など近すぎる過去には不可。`
+      },
+      {
+        id: 10, ch: `TRY 2課`, cat: `scope`, type: `cloze`,
+        tags: [`挨拶`, `硬め`, `代表例`],
+        grammar: `〜をはじめ`,
+        front: `<ruby>部長<rt>ぶちょう</rt></ruby><span class="blank">[ ＿＿ ]</span>、<ruby>同僚<rt>どうりょう</rt></ruby>の<ruby>皆<rt>みな</rt></ruby>さんには<ruby>大変<rt>たいへん</rt></ruby>お<ruby>世話<rt>せわ</rt></ruby>になりました。`,
+        back: `<ruby>部長<rt>ぶちょう</rt></ruby><strong class="ans">をはじめ</strong>、<ruby>同僚<rt>どうりょう</rt></ruby>の<ruby>皆<rt>みな</rt></ruby>さんには<ruby>大変<rt>たいへん</rt></ruby>お<ruby>世話<rt>せわ</rt></ruby>になりました。`,
+        conn: `N ＋ をはじめ（として）`,
+        note: `一番の代表例を挙げ「そのほかにもいろいろ」と続ける。後件に複数表現が来る。`
+      },
+      {
+        id: 11, ch: `TRY 2課`, cat: `target`, type: `cloze`,
+        tags: [`挨拶`, `硬め`, `環境・状況`],
+        grammar: `〜のもと`,
+        front: `<ruby>優<rt>やさ</rt></ruby>しい<ruby>上司<rt>じょうし</rt></ruby>の<ruby>指導<rt>しどう</rt></ruby><span class="blank">[ ＿＿ ]</span>、<ruby>多<rt>おお</rt></ruby>くのことを<ruby>学<rt>まな</rt></ruby>びました。`,
+        back: `<ruby>優<rt>やさ</rt></ruby>しい<ruby>上司<rt>じょうし</rt></ruby>の<ruby>指導<rt>しどう</rt></ruby><strong class="ans">のもと（で）</strong>、<ruby>多<rt>おお</rt></ruby>くのことを<ruby>学<rt>まな</rt></ruby>びました。`,
+        conn: `Nの ＋ もと（で／に）`,
+        note: `ある人物・制度・条件などの影響や状況の中で何かが行われる意。`
+      },
+      {
+        id: 12, ch: `TRY 2課`, cat: `scope`, type: `cloze`,
+        tags: [`硬め`, `累加`],
+        grammar: `〜はもとより`,
+        front: `<ruby>英語<rt>えいご</rt></ruby><span class="blank">[ ＿＿ ]</span>、<ruby>中国語<rt>ちゅうごくご</rt></ruby>やフランス<ruby>語<rt>ご</rt></ruby>も<ruby>話<rt>はな</rt></ruby>せる。`,
+        back: `<ruby>英語<rt>えいご</rt></ruby><strong class="ans">はもとより</strong>、<ruby>中国語<rt>ちゅうごくご</rt></ruby>やフランス<ruby>語<rt>ご</rt></ruby>も<ruby>話<rt>はな</rt></ruby>せる。`,
+        conn: `N（＋助詞） ＋ はもとより`,
+        note: `「〜はもちろん、ほかもそうだ」の硬い表現。後ろに「も」を伴うことが多い。`
+      },
+      {
+        id: 13, ch: `TRY 2課`, cat: `stance`, type: `cloze`,
+        tags: [`常識`, `判断`],
+        grammar: `〜ものだ（常識）`,
+        front: `<ruby>失敗<rt>しっぱい</rt></ruby>を<ruby>経験<rt>けいけん</rt></ruby>してこそ、<ruby>人<rt>ひと</rt></ruby>は<ruby>成長<rt>せいちょう</rt></ruby>する<span class="blank">[ ＿＿ ]</span>。`,
+        back: `<ruby>失敗<rt>しっぱい</rt></ruby>を<ruby>経験<rt>けいけん</rt></ruby>してこそ、<ruby>人<rt>ひと</rt></ruby>は<ruby>成長<rt>せいちょう</rt></ruby>する<strong class="ans">ものだ</strong>。`,
+        conn: `普通体（ナAな／Nな） ＋ ものだ`,
+        note: `一般的な常識・道理や「当然〜だ」という話者の実感を表す。`
+      },
+      {
+        id: 14, ch: `TRY 2課`, cat: `time`, type: `conn`,
+        tags: [`接続判断`, `硬め`],
+        grammar: `〜上(うえで)（〜するとき）`,
+        front: `接続テスト：<ruby>仕事<rt>しごと</rt></ruby>を<span class="choice-pill">[ <ruby>進<rt>すす</rt></ruby>める / <ruby>進<rt>すす</rt></ruby>めた ]</span> <span class="blank">[ ＿＿ ]</span>で、<ruby>チームワーク<rt>ちーむわーく</rt></ruby>が<ruby>大切<rt>たいせつ</rt></ruby>だ。`,
+        back: `<ruby>仕事<rt>しごと</rt></ruby>を<strong class="ans"><ruby>進<rt>すす</rt></ruby>める上で</strong>、<ruby>チームワーク<rt>ちーむわーく</rt></ruby>が<ruby>大切<rt>たいせつ</rt></ruby>だ。`,
+        conn: `V辞書形・Nの ＋ 上で`,
+        note: `「〜するとき・〜するにあたって」の意。「Vた＋上で（〜した後で）」と接続で区別！`
+      },
+      {
+        id: 15, ch: `TRY 2課`, cat: `contrast`, type: `cloze`,
+        tags: [`挨拶`, `逆接`],
+        grammar: `〜ながら（逆接）`,
+        front: `<ruby>残念<rt>ざんねん</rt></ruby><span class="blank">[ ＿＿ ]</span>、<ruby>今月<rt>こんげつ</rt></ruby>いっぱいで<ruby>退社<rt>たいしゃ</rt></ruby>することになりました。`,
+        back: `<ruby>残念<rt>ざんねん</rt></ruby><strong class="ans">ながら</strong>、<ruby>今月<rt>こんげつ</rt></ruby>いっぱいで<ruby>退社<rt>たいしゃ</rt></ruby>することになりました。`,
+        conn: `Vます・イA・ナA(×だ)・N ＋ ながら（も）`,
+        note: `「〜だけれども」の硬い逆接。「残念ながら」「狭いながらも」など慣用も多い。`
+      },
+      // Ch 2(2)
+      {
+        id: 16, ch: `TRY 2課`, cat: `target`, type: `cloze`,
+        tags: [`硬め`, `位置づけ`],
+        grammar: `〜を…とした`,
+        front: `<ruby>東京<rt>とうきょう</rt></ruby>を<ruby>中心<rt>ちゅうしん</rt></ruby><span class="blank">[ ＿＿ ]</span><ruby>店舗<rt>てんぽ</rt></ruby><ruby>展開<rt>てんかい</rt></ruby>を<ruby>進<rt>すす</rt></ruby>めています。`,
+        back: `<ruby>東京<rt>とうきょう</rt></ruby>を<ruby>中心<rt>ちゅうしん</rt></ruby><strong class="ans">とした</strong><ruby>店舗<rt>てんぽ</rt></ruby><ruby>展開<rt>てんかい</rt></ruby>を<ruby>進<rt>すす</rt></ruby>めています。`,
+        conn: `N1 ＋ を ＋ N2 ＋ とした ＋ N3`,
+        note: `N1をN2の位置や役割に設定する。「〜を中心として」「〜を目的とした」など。`
+      },
+      {
+        id: 17, ch: `TRY 2課`, cat: `time`, type: `cloze`,
+        tags: [`挨拶`, `契機`],
+        grammar: `〜をきっかけに`,
+        front: `<ruby>友人<rt>ゆうじん</rt></ruby>の<ruby>言葉<rt>ことば</rt></ruby><span class="blank">[ ＿＿ ]</span>、<ruby>起業<rt>きぎょう</rt></ruby>を<ruby>決意<rt>けつい</rt></ruby>しました。`,
+        back: `<ruby>友人<rt>ゆうじん</rt></ruby>の<ruby>言葉<rt>ことば</rt></ruby><strong class="ans">をきっかけに</strong>、<ruby>起業<rt>きぎょう</rt></ruby>を<ruby>決意<rt>けつい</rt></ruby>しました。`,
+        conn: `N ＋ をきっかけに（して）／きっかけで`,
+        note: `ある出来事や一言が原因・スタート地点となって大きな変化が起きる。`
+      },
+      {
+        id: 18, ch: `TRY 2課`, cat: `reason`, type: `cloze`,
+        tags: [`決意`, `当然`],
+        grammar: `〜からには`,
+        front: `<ruby>引<rt>ひ</rt></ruby>き<ruby>受<rt>う</rt></ruby>けた<span class="blank">[ ＿＿ ]</span>、<ruby>最後<rt>さいご</rt></ruby>まで<ruby>責任<rt>せきにん</rt></ruby>を<ruby>持<rt>も</rt></ruby>ってやり<ruby>遂<rt>と</rt></ruby>げます。`,
+        back: `<ruby>引<rt>ひ</rt></ruby>き<ruby>受<rt>う</rt></ruby>けた<strong class="ans">からには</strong>、<ruby>最後<rt>さいご</rt></ruby>まで<ruby>責任<rt>せきにん</rt></ruby>を<ruby>持<rt>も</rt></ruby>ってやり<ruby>遂<rt>と</rt></ruby>げます。`,
+        conn: `普通体（Nである） ＋ からには`,
+        note: `「〜した以上は、当然〜すべきだ／〜したい」と決意や義務が続く。`
+      },
+      {
+        id: 19, ch: `TRY 2課`, cat: `stance`, type: `cloze`,
+        tags: [`挨拶`, `部分否定`],
+        grammar: `〜わけではない`,
+        front: `<ruby>仕事<rt>しごと</rt></ruby>が<ruby>嫌<rt>きら</rt></ruby>いになった<span class="blank">[ ＿＿ ]</span>が、<ruby>新<rt>あたら</rt></ruby>しい<ruby>環境<rt>かんきょう</rt></ruby>で<ruby>挑戦<rt>ちょうせん</rt></ruby>したい。`,
+        back: `<ruby>仕事<rt>しごと</rt></ruby>が<ruby>嫌<rt>きら</rt></ruby>いになった<strong class="ans">わけではない</strong>が、<ruby>新<rt>あたら</rt></ruby>しい<ruby>環境<rt>かんきょう</rt></ruby>で<ruby>挑戦<rt>ちょうせん</rt></ruby>したい。`,
+        conn: `普通体（ナAな／Nな・である） ＋ わけではない`,
+        note: `「全面的にそうではない」と誤解を解いたり部分否定したりする表現。`
+      },
+      {
+        id: 20, ch: `TRY 2課`, cat: `stance`, type: `cloze`,
+        tags: [`硬め`, `付帯状況`],
+        grammar: `〜ことなく`,
+        front: `<ruby>困難<rt>こんなん</rt></ruby>に<ruby>負<rt>ま</rt></ruby>ける<span class="blank">[ ＿＿ ]</span>、<ruby>目標<rt>もくひょう</rt></ruby>に<ruby>向<rt>む</rt></ruby>かって<ruby>進<rt>すす</rt></ruby>み<ruby>続<rt>つづ</rt></ruby>けたい。`,
+        back: `<ruby>困難<rt>こんなん</rt></ruby>に<ruby>負<rt>ま</rt></ruby>ける<strong class="ans">ことなく</strong>、<ruby>目標<rt>もくひょう</rt></ruby>に<ruby>向<rt>む</rt></ruby>かって<ruby>進<rt>すす</rt></ruby>み<ruby>続<rt>つづ</rt></ruby>けたい。`,
+        conn: `V辞書形 ＋ ことなく`,
+        note: `「〜しないで」の硬い書き言葉・挨拶表現。`
+      },
+      {
+        id: 21, ch: `TRY 2課`, cat: `contrast`, type: `conn`,
+        tags: [`接続判断`, `硬め`, `逆接`],
+        grammar: `〜にもかかわらず`,
+        front: `接続テスト：<ruby>大雨<rt>おおあめ</rt></ruby> <span class="choice-pill">[ だ / × ]</span> <span class="blank">[ ＿＿ ]</span>、<ruby>大勢<rt>おおぜい</rt></ruby>の<ruby>客<rt>きゃく</rt></ruby>が<ruby>集<rt>あつ</rt></ruby>まった。`,
+        back: `<ruby>大雨<rt>おおあめ</rt></ruby><strong class="ans">にもかかわらず</strong>、<ruby>大勢<rt>おおぜい</rt></ruby>の<ruby>客<rt>きゃく</rt></ruby>が<ruby>集<rt>あつ</rt></ruby>まった。`,
+        conn: `普通体（N・ナAは「だ」不要） ＋ にもかかわらず`,
+        note: `「〜なのに、予想に反して」の硬い逆接。名詞とナ形容詞に「だ」を付けないのが鉄則。`
+      },
+      // Ch 3
+      {
+        id: 22, ch: `TRY 3課`, cat: `target`, type: `cloze`,
+        tags: [`仕事`, `資格・立場`],
+        grammar: `〜として`,
+        front: `<ruby>接客<rt>せっきゃく</rt></ruby>のプロ<span class="blank">[ ＿＿ ]</span>、<ruby>常<rt>つね</rt></ruby>に<ruby>笑顔<rt>えがお</rt></ruby>を<ruby>忘<rt>わす</rt></ruby>れないようにしています。`,
+        back: `<ruby>接客<rt>せっきゃく</rt></ruby>のプロ<strong class="ans">として</strong>、<ruby>常<rt>つね</rt></ruby>に<ruby>笑顔<rt>えがお</rt></ruby>を<ruby>忘<rt>わす</rt></ruby>れないようにしています。`,
+        conn: `N ＋ として / としての ＋ N`,
+        note: `資格・立場・役割・用途を示す。後件にはその立場にふさわしい行動が来る。`
+      },
+      {
+        id: 23, ch: `TRY 3課`, cat: `contrast`, type: `cloze`,
+        tags: [`仕事`, `条件継続`],
+        grammar: `〜限り（状況継続）`,
+        front: `このホテルで<ruby>働<rt>はたら</rt></ruby>く<span class="blank">[ ＿＿ ]</span>、お<ruby>客様<rt>きゃくさま</rt></ruby>を<ruby>第一<rt>だいいち</rt></ruby>に<ruby>考<rt>かんが</rt></ruby>えます。`,
+        back: `このホテルで<ruby>働<rt>はたら</rt></ruby>く<strong class="ans">限り（は）</strong>、お<ruby>客様<rt>きゃくさま</rt></ruby>を<ruby>第一<rt>だいいち</rt></ruby>に<ruby>考<rt>かんが</rt></ruby>えます。`,
+        conn: `V辞書形・ない形・状態＋ 限り（は）`,
+        note: `「〜という状況が変わらない間は」の意。条件の意味なので後件に過去の文は来ない。`
+      },
+      {
+        id: 24, ch: `TRY 3課`, cat: `stance`, type: `conn`,
+        tags: [`接続判断`, `硬め`, `やむを得ない`],
+        grammar: `〜ざるを得ない`,
+        front: `接続テスト：<ruby>規則<rt>きそく</rt></ruby>なので、お<ruby>断<rt>ことわ</rt></ruby>り <span class="choice-pill">[ し / せ ]</span> <span class="blank">[ ＿＿ ]</span>。`,
+        back: `<ruby>規則<rt>きそく</rt></ruby>なので、お<ruby>断<rt>ことわ</rt></ruby>り<strong class="ans">せざるを得ない</strong>。`,
+        conn: `Vない形(×ない) ＋ ざるを得ない（する→せざる）`,
+        note: `本心ではしたくないが事情により「〜するしかない」。「する」だけ「せざる」に注意！`
+      },
+      {
+        id: 25, ch: `TRY 3課`, cat: `stance`, type: `cloze`,
+        tags: [`判断`, `硬め`, `部分否定`],
+        grammar: `〜というものではない`,
+        front: `<ruby>笑顔<rt>えがお</rt></ruby>さえ<ruby>作<rt>つく</rt></ruby>れば、いいサービスができる<span class="blank">[ ＿＿ ]</span>。`,
+        back: `<ruby>笑顔<rt>えがお</rt></ruby>さえ<ruby>作<rt>つく</rt></ruby>れば、いいサービスができる<strong class="ans">というものではない</strong>。`,
+        conn: `普通体 ＋ というものではない`,
+        note: `「〜がすべて／本質ではない」と一般論や単純な見方をやわらかく否定する。`
+      },
+      {
+        id: 26, ch: `TRY 3課`, cat: `stance`, type: `cloze`,
+        tags: [`保留`, `対比`],
+        grammar: `〜はともかく`,
+        front: `<ruby>値段<rt>ねだん</rt></ruby><span class="blank">[ ＿＿ ]</span>、まずは<ruby>品質<rt>ひんしつ</rt></ruby>の<ruby>良<rt>よ</rt></ruby>さを<ruby>確<rt>たし</rt></ruby>かめてください。`,
+        back: `<ruby>値段<rt>ねだん</rt></ruby><strong class="ans">はともかく</strong>、まずは<ruby>品質<rt>ひんしつ</rt></ruby>の<ruby>良<rt>よ</rt></ruby>さを<ruby>確<rt>たし</rt></ruby>かめてください。`,
+        conn: `N ＋ はともかく（として）`,
+        note: `「〜は一度横に置いておいて、別のことが大切だ」と話題を絞る。`
+      },
+      {
+        id: 27, ch: `TRY 3課`, cat: `stance`, type: `diff`,
+        tags: [`類義識別`, `危険推量`],
+        grammar: `〜かねない`,
+        front: `使い分け：〜かねる vs 〜かねない<br>そんな<ruby>態度<rt>たいど</rt></ruby>では、クレームに<ruby>発展<rt>はってん</rt></ruby>し<span class="blank">[ ＿＿ ]</span>。`,
+        back: `そんな<ruby>態度<rt>たいど</rt></ruby>では、クレームに<ruby>発展<rt>はってん</rt></ruby>し<strong class="ans">かねない</strong>。`,
+        conn: `Vます形 ＋ かねない`,
+        note: `かねない＝「（悪いことが）起きる可能性がある」。かねる＝「（丁寧に）〜できない」。`
+      },
+      {
+        id: 28, ch: `TRY 3課`, cat: `target`, type: `cloze`,
+        tags: [`言い換え`, `比較`],
+        grammar: `〜というより`,
+        front: `このホテルの<ruby>接客<rt>せっきゃく</rt></ruby>は、<ruby>仕事<rt>しごと</rt></ruby><span class="blank">[ ＿＿ ]</span>、おもてなしの<ruby>心<rt>こころ</rt></ruby>そのものだ。`,
+        back: `このホテルの<ruby>接客<rt>せっきゃく</rt></ruby>は、<ruby>仕事<rt>しごと</rt></ruby><strong class="ans">というより</strong>、おもてなしの<ruby>心<rt>こころ</rt></ruby>そのものだ。`,
+        conn: `普通体・N ＋ というより（は）`,
+        note: `「Aと言うよりもむしろBの方がぴったりだ」と言い換える表現。`
+      },
+      {
+        id: 29, ch: `TRY 3課`, cat: `stance`, type: `cloze`,
+        tags: [`切迫`, `否定`],
+        grammar: `〜てはいられない`,
+        front: `もうすぐチェックインの時間だ。ゆっくり<ruby>休<rt>やす</rt></ruby>ん<span class="blank">[ ＿＿ ]</span>。`,
+        back: `もうすぐチェックインの時間だ。ゆっくり<ruby>休<rt>やす</rt></ruby>ん<strong class="ans">ではいられない</strong>。`,
+        conn: `Vて形 ＋ はいられない`,
+        note: `状況が緊迫していて「このままのんびり〜している余裕はない」の意。`
+      },
+      // Ch 4
+      {
+        id: 30, ch: `TRY 4課`, cat: `time`, type: `cloze`,
+        tags: [`ニュース`, `硬め`, `並行`],
+        grammar: `〜つつ`,
+        front: `<ruby>天気<rt>てんき</rt></ruby><ruby>予報<rt>よほう</rt></ruby>を<ruby>確認<rt>かくにん</rt></ruby>し<span class="blank">[ ＿＿ ]</span>、<ruby>避難<rt>ひなん</rt></ruby>の<ruby>準備<rt>じゅんび</rt></ruby>をする。`,
+        back: `<ruby>天気<rt>てんき</rt></ruby><ruby>予報<rt>よほう</rt></ruby>を<ruby>確認<rt>かくにん</rt></ruby>し<strong class="ans">つつ</strong>、<ruby>避難<rt>ひなん</rt></ruby>の<ruby>準備<rt>じゅんび</rt></ruby>をする。`,
+        conn: `Vます形 ＋ つつ`,
+        note: `「〜しながら」の硬い言い方。考える・確認するなど時間の幅がある動詞に付く。`
+      },
+      {
+        id: 31, ch: `TRY 4課`, cat: `scope`, type: `cloze`,
+        tags: [`ニュース`, `硬め`, `広い範囲`],
+        grammar: `〜にわたって`,
+        front: `<ruby>関東<rt>かんとう</rt></ruby>から<ruby>東北<rt>とうほく</rt></ruby>の<ruby>広<rt>ひろ</rt></ruby>い<ruby>範囲<rt>はんい</rt></ruby><span class="blank">[ ＿＿ ]</span>、<ruby>大雨<rt>おおあめ</rt></ruby>が<ruby>降<rt>ふ</rt></ruby>りました。`,
+        back: `<ruby>関東<rt>かんとう</rt></ruby>から<ruby>東北<rt>とうほく</rt></ruby>の<ruby>広<rt>ひろ</rt></ruby>い<ruby>範囲<rt>はんい</rt></ruby><strong class="ans">にわたって</strong>、<ruby>大雨<rt>おおあめ</rt></ruby>が<ruby>降<rt>ふ</rt></ruby>りました。`,
+        conn: `N ＋ にわたって / にわたる ＋ N`,
+        note: `場所・時間・回数など「広い範囲全体にその状態が広がる」を表す。`
+      },
+      {
+        id: 32, ch: `TRY 4課`, cat: `time`, type: `cloze`,
+        tags: [`ニュース`, `範囲`],
+        grammar: `〜から…にかけて`,
+        front: `<ruby>今夜<rt>こんや</rt></ruby><span class="blank">[ ＿＿ ]</span><ruby>明日<rt>あした</rt></ruby>の<ruby>朝<rt>あさ</rt></ruby><span class="blank">[ ＿＿ ]</span>、<ruby>風<rt>かぜ</rt></ruby>が<ruby>強<rt>つよ</rt></ruby>まるでしょう。`,
+        back: `<ruby>今夜<rt>こんや</rt></ruby><strong class="ans">から</strong><ruby>明日<rt>あした</rt></ruby>の<ruby>朝<rt>あさ</rt></ruby><strong class="ans">にかけて</strong>、<ruby>風<rt>かぜ</rt></ruby>が<ruby>強<rt>つよ</rt></ruby>まるでしょう。`,
+        conn: `N1 ＋ から ＋ N2 ＋ にかけて`,
+        note: `「〜から…までだいたいずっと」という幅のある時間・場所の範囲。区切りは曖昧。`
+      },
+      {
+        id: 33, ch: `TRY 4課`, cat: `time`, type: `cloze`,
+        tags: [`ニュース`, `硬め`, `連動変化`],
+        grammar: `〜にともない`,
+        front: `<ruby>台風<rt>たいふう</rt></ruby>の<ruby>接近<rt>せっきん</rt></ruby><span class="blank">[ ＿＿ ]</span>、<ruby>交通<rt>こうつう</rt></ruby><ruby>機関<rt>きかん</rt></ruby>に<ruby>乱<rt>みだ</rt></ruby>れが<ruby>生<rt>しょう</rt></ruby>じています。`,
+        back: `<ruby>台風<rt>たいふう</rt></ruby>の<ruby>接近<rt>せっきん</rt></ruby><strong class="ans">にともない</strong>、<ruby>交通<rt>こうつう</rt></ruby><ruby>機関<rt>きかん</rt></ruby>に<ruby>乱<rt>みだ</rt></ruby>れが<ruby>生<rt>しょう</rt></ruby>じています。`,
+        conn: `V辞書形・N ＋ にともない / にともなって`,
+        note: `ある変化が起きると、それに合わせて別の変化も一緒に起きる硬い表現。`
+      },
+      {
+        id: 34, ch: `TRY 4課`, cat: `reason`, type: `cloze`,
+        tags: [`ニュース`, `硬め`, `危険`],
+        grammar: `〜おそれがある`,
+        front: `<ruby>河川<rt>かせん</rt></ruby>が<ruby>氾濫<rt>はんらん</rt></ruby>する<span class="blank">[ ＿＿ ]</span>ため、早めの<ruby>避難<rt>ひなん</rt></ruby>が必要です。`,
+        back: `<ruby>河川<rt>かせん</rt></ruby>が<ruby>氾濫<rt>はんらん</rt></ruby>する<strong class="ans">おそれがある</strong>ため、早めの<ruby>避難<rt>ひなん</rt></ruby>が必要です。`,
+        conn: `V辞書形・Nの ＋ おそれがある`,
+        note: `「〜という悪いことが起きる危険性がある」を表すニュースや公的文書の定番。`
+      },
+      {
+        id: 35, ch: `TRY 4課`, cat: `time`, type: `cloze`,
+        tags: [`硬め`, `同時進行`],
+        grammar: `〜とともに`,
+        front: `<ruby>技術<rt>ぎじゅつ</rt></ruby>の<ruby>進歩<rt>しんぽ</rt></ruby><span class="blank">[ ＿＿ ]</span>、<ruby>天気<rt>てんき</rt></ruby><ruby>予報<rt>よほう</rt></ruby>の<ruby>精度<rt>せいど</rt></ruby>も<ruby>高<rt>たか</rt></ruby>まった。`,
+        back: `<ruby>技術<rt>ぎじゅつ</rt></ruby>の<ruby>進歩<rt>しんぽ</rt></ruby><strong class="ans">とともに</strong>、<ruby>天気<rt>てんき</rt></ruby><ruby>予報<rt>よほう</rt></ruby>の<ruby>精度<rt>せいど</rt></ruby>も<ruby>高<rt>たか</rt></ruby>まった。`,
+        conn: `V辞書形・N ＋ とともに`,
+        note: `「〜と一緒に」「〜の変化につれて同時に」の2つの意味がある。`
+      },
+      {
+        id: 36, ch: `TRY 4課`, cat: `time`, type: `conn`,
+        tags: [`接続判断`, `硬め`, `直後`],
+        grammar: `〜次第（〜たらすぐ）`,
+        front: `接続テスト：<ruby>詳細<rt>しょうさい</rt></ruby>が <span class="choice-pill">[ <ruby>分<rt>わ</rt></ruby>かり / <ruby>分<rt>わ</rt></ruby>かった ]</span> <span class="blank">[ ＿＿ ]</span>、お知らせします。`,
+        back: `<ruby>詳細<rt>しょうさい</rt></ruby>が<strong class="ans"><ruby>分<rt>わ</rt></ruby>かり次第</strong>、お知らせします。`,
+        conn: `Vます形(×ます) ＋ 次第`,
+        note: `「〜が実現したらすぐ次の行動をする」。後件には話者の意向・依頼文が来る。`
+      },
+      // Ch 5(1)
+      {
+        id: 37, ch: `TRY 5課`, cat: `time`, type: `cloze`,
+        tags: [`会話`, `変化なし`],
+        grammar: `〜きり`,
+        front: `<ruby>面接<rt>めんせつ</rt></ruby>を<ruby>受<rt>う</rt></ruby>けた<span class="blank">[ ＿＿ ]</span>、<ruby>会社<rt>かいしゃ</rt></ruby>からまったく<ruby>連絡<rt>れんらく</rt></ruby>が来ない。`,
+        back: `<ruby>面接<rt>めんせつ</rt></ruby>を<ruby>受<rt>う</rt></ruby>けた<strong class="ans">きり</strong>、<ruby>会社<rt>かいしゃ</rt></ruby>からまったく<ruby>連絡<rt>れんらく</rt></ruby>が来ない。`,
+        conn: `Vた形・N ＋ きり`,
+        note: `「〜した後、ずっとそのままで次の変化が起きない」という不満や残念な気持ち。`
+      },
+      {
+        id: 38, ch: `TRY 5課`, cat: `stance`, type: `cloze`,
+        tags: [`会話`, `状況`],
+        grammar: `〜どころじゃない`,
+        front: `<ruby>明日<rt>あした</rt></ruby>の<ruby>発表<rt>はっぴょう</rt></ruby>の<ruby>準備<rt>じゅんび</rt></ruby>で<ruby>忙<rt>いそが</rt></ruby>しくて、<ruby>遊<rt>あそ</rt></ruby>ぶ<span class="blank">[ ＿＿ ]</span>。`,
+        back: `<ruby>明日<rt>あした</rt></ruby>の<ruby>発表<rt>はっぴょう</rt></ruby>の<ruby>準備<rt>じゅんび</rt></ruby>で<ruby>忙<rt>いそが</rt></ruby>しくて、<ruby>遊<rt>あそ</rt></ruby>ぶ<strong class="ans">どころじゃない</strong>。`,
+        conn: `V辞書形・N ＋ どころではない / どころじゃない`,
+        note: `「〜する余裕や状況ではない」と強く否定する口語的表現。`
+      },
+      {
+        id: 39, ch: `TRY 5課`, cat: `contrast`, type: `cloze`,
+        tags: [`逆接`, `認容`],
+        grammar: `〜ものの`,
+        front: `<ruby>履歴書<rt>りれきしょ</rt></ruby>は<ruby>出<rt>だ</rt></ruby>した<span class="blank">[ ＿＿ ]</span>、<ruby>書類<rt>しょるい</rt></ruby><ruby>選考<rt>せんこう</rt></ruby>を<ruby>通<rt>とお</rt></ruby>るか<ruby>不安<rt>ふあん</rt></ruby>だ。`,
+        back: `<ruby>履歴書<rt>りれきしょ</rt></ruby>は<ruby>出<rt>だ</rt></ruby>した<strong class="ans">ものの</strong>、<ruby>書類<rt>しょるい</rt></ruby><ruby>選考<rt>せんこう</rt></ruby>を<ruby>通<rt>とお</rt></ruby>るか<ruby>不安<rt>ふあん</rt></ruby>だ。`,
+        conn: `普通体（ナAな／Nである） ＋ ものの`,
+        note: `「確かに〜だが、しかし満足いかない／気がかりだ」と認めた上で逆接を述べる。`
+      },
+      {
+        id: 40, ch: `TRY 5課`, cat: `stance`, type: `cloze`,
+        tags: [`感情強調`, `倒置`],
+        grammar: `〜ことに`,
+        front: `<ruby>残念<rt>ざんねん</rt></ruby>な<span class="blank">[ ＿＿ ]</span>、<ruby>希望<rt>きぼう</rt></ruby>していた<ruby>会社<rt>かいしゃ</rt></ruby>には<ruby>受<rt>う</rt></ruby>からなかった。`,
+        back: `<ruby>残念<rt>ざんねん</rt></ruby>な<strong class="ans">ことに</strong>、<ruby>希望<rt>きぼう</rt></ruby>していた<ruby>会社<rt>かいしゃ</rt></ruby>には<ruby>受<rt>う</rt></ruby>からなかった。`,
+        conn: `感情を表すイA・ナAな・Vた ＋ ことに`,
+        note: `「驚くことに」「嬉しいことに」など、話者の感情を先に出して強く伝える。`
+      },
+      {
+        id: 41, ch: `TRY 5課`, cat: `contrast`, type: `cloze`,
+        tags: [`評価`, `基準外`],
+        grammar: `〜にしては`,
+        front: `<ruby>初<rt>はじ</rt></ruby>めて<ruby>面接<rt>めんせつ</rt></ruby>を<ruby>受<rt>う</rt></ruby>けた<span class="blank">[ ＿＿ ]</span>、落ち着いて<ruby>答<rt>こた</rt></ruby>えられた。`,
+        back: `<ruby>初<rt>はじ</rt></ruby>めて<ruby>面接<rt>めんせつ</rt></ruby>を<ruby>受<rt>う</rt></ruby>けた<strong class="ans">にしては</strong>、落ち着いて<ruby>答<rt>こた</rt></ruby>えられた。`,
+        conn: `普通体（N・ナAは「だ」不要） ＋ にしては`,
+        note: `前の事実から普通予想されるレベルと違い、意外な結果であることを表す。`
+      },
+      {
+        id: 42, ch: `TRY 5課`, cat: `stance`, type: `cloze`,
+        tags: [`感嘆`, `強調`],
+        grammar: `〜ことか`,
+        front: `内定の<ruby>通知<rt>つうち</rt></ruby>をもらった<ruby>時<rt>とき</rt></ruby>、どれほど<ruby>嬉<rt>うれ</rt></ruby>しかった<span class="blank">[ ＿＿ ]</span>。`,
+        back: `内定の<ruby>通知<rt>つうち</rt></ruby>をもらった<ruby>時<rt>とき</rt></ruby>、どれほど<ruby>嬉<rt>うれ</rt></ruby>しかった<strong class="ans">ことか</strong>。`,
+        conn: `疑問詞(どんなに・どれほど)＋普通体 ＋ ことか`,
+        note: `「どんなに〜だろう」という深い感動や驚きを詠嘆的に表す。`
+      },
+      // Ch 5(2)
+      {
+        id: 43, ch: `TRY 5課`, cat: `contrast`, type: `cloze`,
+        tags: [`最低条件`],
+        grammar: `〜さえ…ば`,
+        front: `<ruby>健康<rt>けんこう</rt></ruby><span class="blank">[ ＿＿ ]</span>あれ<span class="blank">[ ＿＿ ]</span>、どんな<ruby>仕事<rt>しごと</rt></ruby>でもがんばれる。`,
+        back: `<ruby>健康<rt>けんこう</rt></ruby><strong class="ans">さえ</strong>あれ<strong class="ans">ば</strong>、どんな<ruby>仕事<rt>しごと</rt></ruby>でもがんばれる。`,
+        conn: `N・Vます＋さえ＋〜ば（ナA・イAく＋さえあれば）`,
+        note: `「他のことは不要で、これ1つだけ満たせば十分」という最低限の条件。`
+      },
+      {
+        id: 44, ch: `TRY 5課`, cat: `reason`, type: `cloze`,
+        tags: [`不可能`, `方法なし`],
+        grammar: `〜ようがない`,
+        front: `<ruby>連絡先<rt>れんらくさき</rt></ruby>を<ruby>消<rt>け</rt></ruby>してしまったので、<ruby>連絡<rt>れんらく</rt></ruby>のし<span class="blank">[ ＿＿ ]</span>。`,
+        back: `<ruby>連絡先<rt>れんらくさき</rt></ruby>を<ruby>消<rt>け</rt></ruby>してしまったので、<ruby>連絡<rt>れんらく</rt></ruby>のし<strong class="ans">ようがない</strong>。`,
+        conn: `Vます形(×ます) ＋ ようがない`,
+        note: `手段や方法がまったく見つからず「どうにも〜できない」の意。`
+      },
+      {
+        id: 45, ch: `TRY 5課`, cat: `reason`, type: `diff`,
+        tags: [`類義識別`, `結果`],
+        grammar: `〜あげく`,
+        front: `使い分け：〜あげく vs 〜末に<br><ruby>長<rt>なが</rt></ruby>く<ruby>迷<rt>まよ</rt></ruby>った<span class="blank">[ ＿＿ ]</span>、どちらの<ruby>会社<rt>かいしゃ</rt></ruby>も<ruby>断<rt>ことわ</rt></ruby>ってしまった。`,
+        back: `<ruby>長<rt>なが</rt></ruby>く<ruby>迷<rt>まよ</rt></ruby>った<strong class="ans">あげく</strong>、どちらの<ruby>会社<rt>かいしゃ</rt></ruby>も<ruby>断<rt>ことわ</rt></ruby>ってしまった。`,
+        conn: `Vた形・Nの ＋ あげく（に）`,
+        note: `「いろいろ悩んだ末に（残念・マイナスの結果になった）」。末には良い結果にも使える。`
+      },
+      {
+        id: 46, ch: `TRY 5課`, cat: `stance`, type: `cloze`,
+        tags: [`助言`, `話し言葉`],
+        grammar: `〜もんじゃない`,
+        front: `一度<ruby>失敗<rt>しっぱい</rt></ruby>したくらいで、すぐにあきらめる<span class="blank">[ ＿＿ ]</span>よ。`,
+        back: `一度<ruby>失敗<rt>しっぱい</rt></ruby>したくらいで、すぐにあきらめる<strong class="ans">もんじゃない</strong>よ。`,
+        conn: `V辞書形 ＋ ものではない / もんじゃない`,
+        note: `「常識的に〜すべきではない」と忠告・助言する言い方。`
+      },
+      {
+        id: 47, ch: `TRY 5課`, cat: `stance`, type: `cloze`,
+        tags: [`会話`, `試し`],
+        grammar: `〜だけ（てみる）`,
+        front: `ダメかもしれないけど、<ruby>頼<rt>たの</rt></ruby>む<span class="blank">[ ＿＿ ]</span><ruby>頼<rt>たの</rt></ruby>んでみたら？`,
+        back: `ダメかもしれないけど、<ruby>頼<rt>たの</rt></ruby>む<strong class="ans">だけ</strong><ruby>頼<rt>たの</rt></ruby>んでみたら？`,
+        conn: `V辞書形1 ＋ だけ ＋ V1(てみる等)`,
+        note: `同じ動詞を繰り返し、「結果はともかく一応やってみる」という気持ちを表す。`
+      },
+      // Ch 6(1)
+      {
+        id: 48, ch: `TRY 6課`, cat: `reason`, type: `cloze`,
+        tags: [`後悔`, `原因`],
+        grammar: `〜ばかりに`,
+        front: `うっかり<ruby>寝坊<rt>ねぼう</rt></ruby>した<span class="blank">[ ＿＿ ]</span>、<ruby>大切<rt>たいせつ</rt></ruby>な<ruby>試験<rt>しけん</rt></ruby>に<ruby>遅刻<rt>ちこく</rt></ruby>してしまった。`,
+        back: `うっかり<ruby>寝坊<rt>ねぼう</rt></ruby>した<strong class="ans">ばかりに</strong>、<ruby>大切<rt>たいせつ</rt></ruby>な<ruby>試験<rt>しけん</rt></ruby>に<ruby>遅刻<rt>ちこく</rt></ruby>してしまった。`,
+        conn: `普通体（ナAな／Nな・である） ＋ ばかりに`,
+        note: `「ただ〜という原因のせいで」という、残念・後悔の結果への強い原因強調。`
+      },
+      {
+        id: 49, ch: `TRY 6課`, cat: `stance`, type: `cloze`,
+        tags: [`励まし`, `不必要`],
+        grammar: `〜ことはない`,
+        front: `そんなに<ruby>一人<rt>ひとり</rt></ruby>で<ruby>落<rt>お</rt></ruby>ち<ruby>込<rt>こ</rt></ruby>む<span class="blank">[ ＿＿ ]</span>よ。次があるさ。`,
+        back: `そんなに<ruby>一人<rt>ひとり</rt></ruby>で<ruby>落<rt>お</rt></ruby>ち<ruby>込<rt>こ</rt></ruby>む<strong class="ans">ことはない</strong>よ。次があるさ。`,
+        conn: `V辞書形 ＋ ことはない`,
+        note: `「〜する必要はない／しなくてもよい」と相手を安心させたり励ましたりする。`
+      },
+      {
+        id: 50, ch: `TRY 6課`, cat: `target`, type: `cloze`,
+        tags: [`比較`],
+        grammar: `〜に比べて`,
+        front: `5<ruby>年<rt>ねん</rt></ruby><ruby>前<rt>まえ</rt></ruby><span class="blank">[ ＿＿ ]</span>、ずいぶん<ruby>日本語<rt>にほんご</rt></ruby>が<ruby>上達<rt>じょうたつ</rt></ruby>したね。`,
+        back: `5<ruby>年<rt>ねん</rt></ruby><ruby>前<rt>まえ</rt></ruby><strong class="ans">に比べて</strong>、ずいぶん<ruby>日本語<rt>にほんご</rt></ruby>が<ruby>上達<rt>じょうたつ</rt></ruby>したね。`,
+        conn: `N ＋ に比べて`,
+        note: `2つのものを比較して、程度や状態の違いを述べる。`
+      },
+      {
+        id: 51, ch: `TRY 6課`, cat: `stance`, type: `cloze`,
+        tags: [`強い否定`, `会話`],
+        grammar: `〜ものか`,
+        front: `こんなところで<ruby>負<rt>ま</rt></ruby>けてたまる<span class="blank">[ ＿＿ ]</span>。絶対にあきらめない！`,
+        back: `こんなところで<ruby>負<rt>ま</rt></ruby>けてたまる<strong class="ans">ものか</strong>。絶対にあきらめない！`,
+        conn: `普通体（ナAな／Nな） ＋ ものか / もんか`,
+        note: `「絶対に〜しないぞ」という話者の強い決意や反発（反語）。`
+      },
+      {
+        id: 52, ch: `TRY 6課`, cat: `stance`, type: `cloze`,
+        tags: [`会話`, `一般論`],
+        grammar: `〜というものよ`,
+        front: `<ruby>努力<rt>どりょく</rt></ruby>すればいつかは<ruby>報<rt>むく</rt></ruby>われる<span class="blank">[ ＿＿ ]</span>。`,
+        back: `<ruby>努力<rt>どりょく</rt></ruby>すればいつかは<ruby>報<rt>むく</rt></ruby>われる<strong class="ans">というものよ</strong>。`,
+        conn: `普通体 ＋ というものだ / というものよ`,
+        note: `「（世間の見方として）そういうものなのだ」と一般的な意見・感想を述べる。`
+      },
+      // Ch 6(2)
+      {
+        id: 53, ch: `TRY 6課`, cat: `reason`, type: `cloze`,
+        tags: [`硬め`, `理由強調`],
+        grammar: `〜ばこそ`,
+        front: `あなたのことを<ruby>思<rt>おも</rt></ruby>え<span class="blank">[ ＿＿ ]</span>、<ruby>厳<rt>きび</rt></ruby>しいことも<ruby>言<rt>い</rt></ruby>うのです。`,
+        back: `あなたのことを<ruby>思<rt>おも</rt></ruby>え<strong class="ans">ばこそ</strong>、<ruby>厳<rt>きび</rt></ruby>しいことも<ruby>言<rt>い</rt></ruby>うのです。`,
+        conn: `仮定形(〜ば) ＋ こそ（Nであればこそ）`,
+        note: `「まさに〜だから特別に」と理由を強く取り立てる表現。`
+      },
+      {
+        id: 54, ch: `TRY 6課`, cat: `stance`, type: `cloze`,
+        tags: [`二重否定`, `控えめ`],
+        grammar: `〜ないことはなかった`,
+        front: `<ruby>留学<rt>りゅうがく</rt></ruby>を<ruby>辞<rt>や</rt></ruby>めたいと<ruby>思<rt>おも</rt></ruby>わ<span class="blank">[ ＿＿ ]</span>が、なんとか乗り越えた。`,
+        back: `<ruby>留学<rt>りゅうがく</rt></ruby>を<ruby>辞<rt>や</rt></ruby>めたいと<ruby>思<rt>おも</rt></ruby>わ<strong class="ans">ないことはなかった</strong>が、なんとか乗り越えた。`,
+        conn: `Vない形(×ない) ＋ ないこともない / ないことはなかった`,
+        note: `二重否定で「少しはその気持ちもあった／できなくもない」と控えめに肯定する。`
+      },
+      {
+        id: 55, ch: `TRY 6課`, cat: `scope`, type: `cloze`,
+        tags: [`限界`],
+        grammar: `〜だけ（限界まで）`,
+        front: `<ruby>体力<rt>たいりょく</rt></ruby>の<ruby>続<rt>つづ</rt></ruby>く<ruby>限<rt>かぎ</rt></ruby>り、できる<span class="blank">[ ＿＿ ]</span><ruby>練習<rt>れんしゅう</rt></ruby>しました。`,
+        back: `<ruby>体力<rt>たいりょく</rt></ruby>の<ruby>続<rt>つづ</rt></ruby>く<ruby>限<rt>かぎ</rt></ruby>り、できる<strong class="ans">だけ</strong><ruby>練習<rt>れんしゅう</rt></ruby>しました。`,
+        conn: `可能動詞辞書形・ほしい・好きな ＋ だけ`,
+        note: `「範囲の限界まで全部」を表す。瞬間的な動詞には付かない。`
+      },
+      {
+        id: 56, ch: `TRY 6課`, cat: `stance`, type: `cloze`,
+        tags: [`会話`, `言い訳`],
+        grammar: `〜もん`,
+        front: `「どうして<ruby>買<rt>か</rt></ruby>ったの？」「だって、すごく<ruby>安<rt>やす</rt></ruby>かったんだ<span class="blank">[ ＿＿ ]</span>。」`,
+        back: `「どうして<ruby>買<rt>か</rt></ruby>ったの？」「だって、すごく<ruby>安<rt>やす</rt></ruby>かったんだ<strong class="ans">もん</strong>。」`,
+        conn: `普通体(んだ・のだ) ＋ もん / もの`,
+        note: `親しい会話で甘えや言い訳、理由を主張するくだけた文末表現。`
+      },
+      {
+        id: 57, ch: `TRY 6課`, cat: `stance`, type: `diff`,
+        tags: [`類義識別`, `義務・制約`],
+        grammar: `〜わけにはいかない`,
+        front: `使い分け：〜わけにはいかない vs 〜ざるを得ない<br><ruby>約束<rt>やくそく</rt></ruby>した以上、今さら<ruby>断<rt>ことわ</rt></ruby>る<span class="blank">[ ＿＿ ]</span>。`,
+        back: `<ruby>約束<rt>やくそく</rt></ruby>した以上、今さら<ruby>断<rt>ことわ</rt></ruby>る<strong class="ans">わけにはいかない</strong>。`,
+        conn: `V辞書形・Vない形 ＋ わけにはいかない`,
+        note: `「社会常識・義理・心情的に〜できない」。〜ないわけにはいかない＝「〜しなければならない」。`
+      },
+      {
+        id: 58, ch: `TRY 6課`, cat: `scope`, type: `cloze`,
+        tags: [`硬め`, `限定`],
+        grammar: `〜のみ`,
+        front: `この<ruby>施設<rt>しせつ</rt></ruby>は<ruby>会員<rt>かいいん</rt></ruby><span class="blank">[ ＿＿ ]</span>ご<ruby>利用<rt>りよう</rt></ruby>いただけます。`,
+        back: `この<ruby>施設<rt>しせつ</rt></ruby>は<ruby>会員<rt>かいいん</rt></ruby><strong class="ans">のみ</strong>ご<ruby>利用<rt>りよう</rt></ruby>いただけます。`,
+        conn: `N・普通体 ＋ のみ`,
+        note: `「〜だけ」の硬い書き言葉。掲示や規約で頻出する。`
+      },
+      {
+        id: 59, ch: `TRY 6課`, cat: `stance`, type: `cloze`,
+        tags: [`比喩的決意`],
+        grammar: `〜つもり（気持ちで）`,
+        front: `<ruby>死<rt>し</rt></ruby>んだ<span class="blank">[ ＿＿ ]</span>でやれば、どんな<ruby>苦労<rt>くろう</rt></ruby>も乗り越えられる。`,
+        back: `<ruby>死<rt>し</rt></ruby>んだ<strong class="ans">つもり</strong>でやれば、どんな<ruby>苦労<rt>くろう</rt></ruby>も乗り越えられる。`,
+        conn: `Vた形・Vている・Nの ＋ つもりで`,
+        note: `「実際はそうではないが、そのような気持ちになって」の意。「計画（V辞書＋つもり）」と区別。`
+      },
+      // Ch 7(1)
+      {
+        id: 60, ch: `TRY 7課`, cat: `target`, type: `cloze`,
+        tags: [`論文`, `視点`],
+        grammar: `〜から見ると`,
+        front: `<ruby>生態系<rt>せいたいけい</rt></ruby>の<ruby>観点<rt>かんてん</rt></ruby><span class="blank">[ ＿＿ ]</span>、オオカミの<ruby>存在<rt>そんざい</rt></ruby>は<ruby>重要<rt>じゅうよう</rt></ruby>だ。`,
+        back: `<ruby>生態系<rt>せいたいけい</rt></ruby>の<ruby>観点<rt>かんてん</rt></ruby><strong class="ans">から見ると</strong>、オオカミの<ruby>存在<rt>そんざい</rt></ruby>は<ruby>重要<rt>じゅうよう</rt></ruby>だ。`,
+        conn: `N ＋ から見ると / から見れば`,
+        note: `ある立場や視点から判断・評価することを表す。`
+      },
+      {
+        id: 61, ch: `TRY 7課`, cat: `contrast`, type: `cloze`,
+        tags: [`論文`, `対比`],
+        grammar: `〜一方で`,
+        front: `<ruby>都市<rt>とし</rt></ruby>の<ruby>人口<rt>じんこう</rt></ruby>が<ruby>増<rt>ふ</rt></ruby>える<span class="blank">[ ＿＿ ]</span>、<ruby>地方<rt>ちほう</rt></ruby>では<ruby>過疎化<rt>かそか</rt></ruby>が<ruby>進<rt>すす</rt></ruby>んでいる。`,
+        back: `<ruby>都市<rt>とし</rt></ruby>の<ruby>人口<rt>じんこう</rt></ruby>が<ruby>増<rt>ふ</rt></ruby>える<strong class="ans">一方で</strong>、<ruby>地方<rt>ちほう</rt></ruby>では<ruby>過疎化<rt>かそか</rt></ruby>が<ruby>進<rt>すす</rt></ruby>んでいる。`,
+        conn: `普通体（ナAな・である／Nである） ＋ 一方（で）`,
+        note: `大きく異なる2つの状況や側面を並べて対比する。`
+      },
+      {
+        id: 62, ch: `TRY 7課`, cat: `reason`, type: `cloze`,
+        tags: [`論文`, `由来・根拠`],
+        grammar: `〜ことから`,
+        front: `<ruby>形<rt>かたち</rt></ruby>が<ruby>富士山<rt>ふじさん</rt></ruby>に<ruby>似<rt>に</rt></ruby>ている<span class="blank">[ ＿＿ ]</span>、この<ruby>山<rt>やま</rt></ruby>は「○○<ruby>富士<rt>ふじ</rt></ruby>」と<ruby>呼<rt>よ</rt></ruby>ばれている。`,
+        back: `<ruby>形<rt>かたち</rt></ruby>が<ruby>富士山<rt>ふじさん</rt></ruby>に<ruby>似<rt>に</rt></ruby>ている<strong class="ans">ことから</strong>、この<ruby>山<rt>やま</rt></ruby>は「○○<ruby>富士<rt>ふじ</rt></ruby>」と<ruby>呼<rt>よ</rt></ruby>ばれている。`,
+        conn: `普通体（ナAな／Nである） ＋ ことから`,
+        note: `「〜という事実・根拠から（名付けられた・判断できる）」を表す。`
+      },
+      {
+        id: 63, ch: `TRY 7課`, cat: `scope`, type: `cloze`,
+        tags: [`論文`, `硬め`, `累加`],
+        grammar: `〜のみならず`,
+        front: `この<ruby>問題<rt>もんだい</rt></ruby>は<ruby>日本<rt>にほん</rt></ruby><span class="blank">[ ＿＿ ]</span>、<ruby>世界中<rt>せかいじゅう</rt></ruby>で<ruby>議論<rt>ぎろん</rt></ruby>されている。`,
+        back: `この<ruby>問題<rt>もんだい</rt></ruby>は<ruby>日本<rt>にほん</rt></ruby><strong class="ans">のみならず</strong>、<ruby>世界中<rt>せかいじゅう</rt></ruby>で<ruby>議論<rt>ぎろん</rt></ruby>されている。`,
+        conn: `N・普通体 ＋ のみならず`,
+        note: `「〜だけでなく、ほかにも」の硬い表現。同レベルのものも同様だと言いたい時にも。`
+      },
+      {
+        id: 64, ch: `TRY 7課`, cat: `scope`, type: `cloze`,
+        tags: [`論文`, `例示`],
+        grammar: `〜といった`,
+        front: `オオカミやクマ<span class="blank">[ ＿＿ ]</span><ruby>大型<rt>おおがた</rt></ruby><ruby>動物<rt>どうぶつ</rt></ruby>が<ruby>減<rt>へ</rt></ruby>っている。`,
+        back: `オオカミやクマ<strong class="ans">といった</strong><ruby>大型<rt>おおがた</rt></ruby><ruby>動物<rt>どうぶつ</rt></ruby>が<ruby>減<rt>へ</rt></ruby>っている。`,
+        conn: `N1・N2 ＋ といった ＋ N（上位概念）`,
+        note: `具体的な例をいくつか挙げて、「そのような種類の〜」とまとめる。`
+      },
+      {
+        id: 65, ch: `TRY 7課`, cat: `time`, type: `cloze`,
+        tags: [`論文`, `比例変化`],
+        grammar: `〜にしたがって`,
+        front: `<ruby>標高<rt>ひょうこう</rt></ruby>が<ruby>高<rt>たか</rt></ruby>くなる<span class="blank">[ ＿＿ ]</span>、<ruby>気温<rt>きおん</rt></ruby>は<ruby>低<rt>ひく</rt></ruby>くなっていく。`,
+        back: `<ruby>標高<rt>ひょうこう</rt></ruby>が<ruby>高<rt>たか</rt></ruby>くなる<strong class="ans">にしたがって</strong>、<ruby>気温<rt>きおん</rt></ruby>は<ruby>低<rt>ひく</rt></ruby>くなっていく。`,
+        conn: `V辞書形・N ＋ にしたがって`,
+        note: `一方が変化すると、それに合わせて他方も変化する（比例・連動）。`
+      },
+      // Ch 7(2)
+      {
+        id: 66, ch: `TRY 7課`, cat: `reason`, type: `conn`,
+        tags: [`接続判断`, `論文`, `可能性`],
+        grammar: `〜得る（うる／える）`,
+        front: `接続テスト：<ruby>環境<rt>かんきょう</rt></ruby>が変われば、<ruby>絶滅<rt>ぜつめつ</rt></ruby>も <span class="choice-pill">[ 起<rt>お</rt>こり / 起<rt>お</rt>こる ]</span> <span class="blank">[ ＿＿ ]</span>。`,
+        back: `<ruby>環境<rt>かんきょう</rt></ruby>が変われば、<ruby>絶滅<rt>ぜつめつ</rt></ruby>も<strong class="ans">起こり得る</strong>。`,
+        conn: `Vます形(×ます) ＋ 得る（うる／える・えない）`,
+        note: `「十分に可能性がある」。否定は「あり得ない（えない）」のみ（うない×）。`
+      },
+      {
+        id: 67, ch: `TRY 7課`, cat: `contrast`, type: `cloze`,
+        tags: [`硬め`, `反予想`],
+        grammar: `〜に反して`,
+        front: `<ruby>専門家<rt>せんもんか</rt></ruby>の<ruby>予想<rt>よそう</rt></ruby><span class="blank">[ ＿＿ ]</span>、<ruby>動物<rt>どうぶつ</rt></ruby>の<ruby>数<rt>かず</rt></ruby>は<ruby>急速<rt>きゅうそく</rt></ruby>に<ruby>回復<rt>かいふく</rt></ruby>した。`,
+        back: `<ruby>専門家<rt>せんもんか</rt></ruby>の<ruby>予想<rt>よそう</rt></ruby><strong class="ans">に反して</strong>、<ruby>動物<rt>どうぶつ</rt></ruby>の<ruby>数<rt>かず</rt></ruby>は<ruby>急速<rt>きゅうそく</rt></ruby>に<ruby>回復<rt>かいふく</rt></ruby>した。`,
+        conn: `N ＋ に反して / に反する ＋ N`,
+        note: `「予想・期待・規則・意志」などに逆らって逆の結果になる意。`
+      },
+      {
+        id: 68, ch: `TRY 7課`, cat: `target`, type: `diff`,
+        tags: [`類義識別`, `硬め`],
+        grammar: `〜に関して`,
+        front: `使い分け：〜について vs 〜に関して<br><ruby>絶滅<rt>ぜつめつ</rt></ruby><ruby>危惧種<rt>きぐしゅ</rt></ruby>の<ruby>保護<rt>ほご</rt></ruby><span class="blank">[ ＿＿ ]</span>、レポートを<ruby>書<rt>か</rt></ruby>いている。`,
+        back: `<ruby>絶滅<rt>ぜつめつ</rt></ruby><ruby>危惧種<rt>きぐしゅ</rt></ruby>の<ruby>保護<rt>ほご</rt></ruby><strong class="ans">に関して</strong>、レポートを<ruby>書<rt>か</rt></ruby>いている。`,
+        conn: `N ＋ に関して / に関する ＋ N`,
+        note: `「〜について」より硬く、周辺を含む大きなテーマ（年齢・名前等の単純事実には×）。`
+      },
+      {
+        id: 69, ch: `TRY 7課`, cat: `contrast`, type: `cloze`,
+        tags: [`論文`, `両面対比`],
+        grammar: `〜反面`,
+        front: `ネットは<ruby>便利<rt>べんり</rt></ruby>な<span class="blank">[ ＿＿ ]</span>、<ruby>情報<rt>じょうほう</rt></ruby><ruby>漏洩<rt>ろうえい</rt></ruby>の<ruby>危険<rt>きけん</rt></ruby>もある。`,
+        back: `ネットは<ruby>便利<rt>べんり</rt></ruby>な<strong class="ans">反面</strong>、<ruby>情報<rt>じょうほう</rt></ruby><ruby>漏洩<rt>ろうえい</rt></ruby>の<ruby>危険<rt>きけん</rt></ruby>もある。`,
+        conn: `普通体（ナAな／Nである） ＋ 反面`,
+        note: `同じ対象の中にある「プラス面とマイナス面」などの相反する2側面を対比する。`
+      },
+      {
+        id: 70, ch: `TRY 7課`, cat: `target`, type: `cloze`,
+        tags: [`視点`, `接尾語`],
+        grammar: `〜上(じょう)（〜の視点）`,
+        front: `<ruby>法律<rt>ほうりつ</rt></ruby><span class="blank">[ ＿＿ ]</span>は<ruby>問題<rt>もんだい</rt></ruby>ないが、<ruby>道徳的<rt>どうとくてき</rt></ruby>にはどうだろうか。`,
+        back: `<ruby>法律<rt>ほうりつ</rt></ruby><strong class="ans"><ruby>上<rt>じょう</rt></ruby></strong>は<ruby>問題<rt>もんだい</rt></ruby>ないが、<ruby>道徳的<rt>どうとくてき</rt></ruby>にはどうだろうか。`,
+        conn: `漢字語名詞（法律・教育・計算等） ＋ 上（じょう）`,
+        note: `「〜の立場・観点から見れば」を表す。「うえ」ではなく「じょう」と読む！`
+      },
+      {
+        id: 71, ch: `TRY 7課`, cat: `time`, type: `cloze`,
+        tags: [`論文`, `進行中`],
+        grammar: `〜つつある`,
+        front: `<ruby>自然<rt>しぜん</rt></ruby><ruby>環境<rt>かんきょう</rt></ruby>は<ruby>少<rt>すこ</rt></ruby>しずつ<ruby>回復<rt>かいふく</rt></ruby>し<span class="blank">[ ＿＿ ]</span>。`,
+        back: `<ruby>自然<rt>しぜん</rt></ruby><ruby>環境<rt>かんきょう</rt></ruby>は<ruby>少<rt>すこ</rt></ruby>しずつ<ruby>回復<rt>かいふく</rt></ruby>し<strong class="ans">つつある</strong>。`,
+        conn: `Vます形(×ます) ＋ つつある`,
+        note: `「今まさにその変化が進行中だ」という書き言葉。変化を表す動詞に付く。`
+      },
+      {
+        id: 72, ch: `TRY 7課`, cat: `scope`, type: `cloze`,
+        tags: [`論文`, `非限定`],
+        grammar: `〜に限らず`,
+        front: `この<ruby>公園<rt>こうえん</rt></ruby>は<ruby>子ども<rt>こども</rt></ruby><span class="blank">[ ＿＿ ]</span>、<ruby>大人<rt>おとな</rt></ruby>も<ruby>楽<rt>たの</rt></ruby>しめる。`,
+        back: `この<ruby>公園<rt>こうえん</rt></ruby>は<ruby>子ども<rt>こども</rt></ruby><strong class="ans">に限らず</strong>、<ruby>大人<rt>おとな</rt></ruby>も<ruby>楽<rt>たの</rt></ruby>しめる。`,
+        conn: `N ＋ に限らず`,
+        note: `「〜だけでなく、さらに広い範囲の人もものも」を表す。`
+      },
+      // Ch 8
+      {
+        id: 73, ch: `TRY 8課`, cat: `stance`, type: `cloze`,
+        tags: [`敬語`, `ビジネス`, `尊敬語`],
+        grammar: `お見えになりました`,
+        front: `「A<ruby>社<rt>しゃ</rt></ruby>の<ruby>佐藤<rt>さとう</rt></ruby><ruby>様<rt>さま</rt></ruby>が<span class="blank">[ ＿＿ ]</span>。」`,
+        back: `「A<ruby>社<rt>しゃ</rt></ruby>の<ruby>佐藤<rt>さとう</rt></ruby><ruby>様<rt>さま</rt></ruby>が<strong class="ans">お<ruby>見<rt>み</rt></ruby>えになりました</strong>。」`,
+        conn: `来訪の尊敬語（お見えになる＝いらっしゃる）`,
+        note: `社外の来客が到着したことを伝える、ビジネス定番の丁寧な尊敬語。`
+      },
+      {
+        id: 74, ch: `TRY 8課`, cat: `stance`, type: `cloze`,
+        tags: [`敬語`, `ビジネス`, `依頼`],
+        grammar: `ご〜願えます`,
+        front: `「こちらの<ruby>書類<rt>しょるい</rt></ruby>にご<ruby>署名<rt>しょめい</rt></ruby><span class="blank">[ ＿＿ ]</span>でしょうか。」`,
+        back: `「こちらの<ruby>書類<rt>しょるい</rt></ruby>にご<ruby>署名<rt>しょめい</rt></ruby><strong class="ans"><ruby>願<rt>ねが</rt></ruby>えます</strong>でしょうか。」`,
+        conn: `ご ＋ 漢語名詞 ＋ 願えますか / 願えませんでしょうか`,
+        note: `「〜していただけますか」より硬く丁寧なビジネス依頼表現。`
+      },
+      {
+        id: 75, ch: `TRY 8課`, cat: `stance`, type: `cloze`,
+        tags: [`敬語`, `ビジネス`, `謙譲語`],
+        grammar: `ご〜申し上げ`,
+        front: `「<ruby>心<rt>こころ</rt></ruby>よりお<ruby>詫<rt>わ</rt></ruby>び<span class="blank">[ ＿＿ ]</span>ます。」`,
+        back: `「<ruby>心<rt>こころ</rt></ruby>よりお<ruby>詫<rt>わ</rt></ruby>び<strong class="ans"><ruby>申<rt>もう</rt></ruby>し<ruby>上<rt>あ</rt></ruby>げ</strong>ます。」`,
+        conn: `お(ご) ＋ Vます・漢語名詞 ＋ 申し上げる`,
+        note: `「お〜する」よりも一段改まった最高レベルの謙譲表現。`
+      },
+      {
+        id: 76, ch: `TRY 8課`, cat: `stance`, type: `cloze`,
+        tags: [`ビジネス`, `希望`],
+        grammar: `〜ばと思います`,
+        front: `「ぜひご<ruby>検討<rt>けんとう</rt></ruby>いただけれ<span class="blank">[ ＿＿ ]</span>。」`,
+        back: `「ぜひご<ruby>検討<rt>けんとう</rt></ruby>いただけれ<strong class="ans">ばと<ruby>思<rt>おも</rt></ruby>います</strong>。」`,
+        conn: `V仮定形(〜ば) ＋ と思います`,
+        note: `自分の希望や提案を控えめに、やわらかく伝えるビジネス定番。`
+      },
+      {
+        id: 77, ch: `TRY 8課`, cat: `target`, type: `cloze`,
+        tags: [`敬語`, `ビジネス`],
+        grammar: `〜につきまして`,
+        front: `「<ruby>来月<rt>らいげつ</rt></ruby>の<ruby>企画<rt>きかく</rt></ruby><span class="blank">[ ＿＿ ]</span>、ご<ruby>説明<rt>せつめい</rt></ruby>いたします。」`,
+        back: `「<ruby>来月<rt>らいげつ</rt></ruby>の<ruby>企画<rt>きかく</rt></ruby><strong class="ans">につきまして</strong>、ご<ruby>説明<rt>せつめい</rt></ruby>いたします。」`,
+        conn: `N ＋ につきまして（は）`,
+        note: `「〜について」を丁寧・改まった言い方にしたビジネス表現。`
+      },
+      // Ch 9(1)
+      {
+        id: 78, ch: `TRY 9課`, cat: `stance`, type: `cloze`,
+        tags: [`会話`, `程度強調`],
+        grammar: `〜のなんのって`,
+        front: `この店のケーキ、<ruby>美味<rt>おい</rt></ruby>しい<span class="blank">[ ＿＿ ]</span>！もう3つも食べたよ。`,
+        back: `この店のケーキ、<ruby>美味<rt>おい</rt></ruby>しい<strong class="ans">のなんのって</strong>！もう3つも食べたよ。`,
+        conn: `イA・ナAな・V辞書形 ＋ のなんのって`,
+        note: `「とても〜で言葉では言い表せないほどだ」と感情を込めて言う口語表現。`
+      },
+      {
+        id: 79, ch: `TRY 9課`, cat: `time`, type: `cloze`,
+        tags: [`状態`, `直後`],
+        grammar: `〜たて`,
+        front: `この<ruby>焼<rt>や</rt></ruby>き<span class="blank">[ ＿＿ ]</span>のパン、まだあたたかくていい<ruby>香<rt>かお</rt></ruby>りだね。`,
+        back: `この<ruby>焼<rt>や</rt></ruby>き<strong class="ans">たて</strong>のパン、まだあたたかくていい<ruby>香<rt>かお</rt></ruby>りだね。`,
+        conn: `Vます形(×ます) ＋ たて（のN）`,
+        note: `「〜したばかりでまだ新しい・良い状態」を表す（作りたて・生まれたて）。`
+      },
+      {
+        id: 80, ch: `TRY 9課`, cat: `stance`, type: `cloze`,
+        tags: [`会話`, `批判・呆れ`],
+        grammar: `〜ったら`,
+        front: `うちの<ruby>弟<rt>おとうと</rt></ruby><span class="blank">[ ＿＿ ]</span>、また<ruby>私<rt>わたし</rt></ruby>のお<ruby>菓子<rt>かし</rt></ruby>を勝手に食べちゃったのよ。`,
+        back: `うちの<ruby>弟<rt>おとうと</rt></ruby><strong class="ans">ったら</strong>、また<ruby>私<rt>わたし</rt></ruby>のお<ruby>菓子<rt>かし</rt></ruby>を勝手に食べちゃったのよ。`,
+        conn: `N ＋ ったら / ときたら`,
+        note: `人やものを取り上げて、呆れや批判・不満の気持ちを込めて話題にする。`
+      },
+      {
+        id: 81, ch: `TRY 9課`, cat: `reason`, type: `cloze`,
+        tags: [`仕組み`, `システム`],
+        grammar: `〜ようになっている`,
+        front: `この<ruby>自販機<rt>じはんき</rt></ruby>は、スマホをかざせば<ruby>買<rt>か</rt></ruby>える<span class="blank">[ ＿＿ ]</span>。`,
+        back: `この<ruby>自販機<rt>じはんき</rt></ruby>は、スマホをかざせば<ruby>買<rt>か</rt></ruby>える<strong class="ans">ようになっている</strong>。`,
+        conn: `V辞書形・Vない形 ＋ ようになっている`,
+        note: `機械や制度などの「仕組み・ルールとしてそういう設計だ」を説明する。`
+      },
+      {
+        id: 82, ch: `TRY 9課`, cat: `reason`, type: `cloze`,
+        tags: [`納得`, `理由`],
+        grammar: `〜わけだ`,
+        front: `「ここ、シェフが<ruby>有名<rt>ゆうめい</rt></ruby>なんだって」「それでいつも<ruby>混<rt>こ</rt></ruby>んでいる<span class="blank">[ ＿＿ ]</span>ね。」`,
+        back: `「ここ、シェフが<ruby>有名<rt>ゆうめい</rt></ruby>なんだって」「それでいつも<ruby>混<rt>こ</rt></ruby>んでいる<strong class="ans">わけだ</strong>ね。」`,
+        conn: `普通体（ナAな／Nな） ＋ わけだ`,
+        note: `理由や事情を聞いて「なるほど、だからそうなのか」と納得した時の表現。`
+      },
+      {
+        id: 83, ch: `TRY 9課`, cat: `contrast`, type: `cloze`,
+        tags: [`否定対比`, `強調`],
+        grammar: `〜どころか`,
+        front: `<ruby>食べ放題<rt>たべほうだい</rt></ruby>で<ruby>元<rt>もと</rt></ruby>を取る<span class="blank">[ ＿＿ ]</span>、一皿でお<ruby>腹<rt>なか</rt></ruby>がいっぱいになった。`,
+        back: `<ruby>食べ放題<rt>たべほうだい</rt></ruby>で<ruby>元<rt>もと</rt></ruby>を取る<strong class="ans">どころか</strong>、一皿でお<ruby>腹<rt>なか</rt></ruby>がいっぱいになった。`,
+        conn: `普通体・N ＋ どころか`,
+        note: `「Aはまったくなく、それとは逆にずっと程度がひどいBだ」という強い対比。`
+      },
+      {
+        id: 84, ch: `TRY 9課`, cat: `contrast`, type: `cloze`,
+        tags: [`会話`, `批判的条件`],
+        grammar: `〜ようじゃ`,
+        front: `こんな<ruby>少<rt>すく</rt></ruby>ない<ruby>量<rt>りょう</rt></ruby>で<ruby>残<rt>のこ</rt></ruby>す<span class="blank">[ ＿＿ ]</span>、<ruby>食べ放題<rt>たべほうだい</rt></ruby>に来ても<ruby>損<rt>そん</rt></ruby>するよ。`,
+        back: `こんな<ruby>少<rt>すく</rt></ruby>ない<ruby>量<rt>りょう</rt></ruby>で<ruby>残<rt>のこ</rt></ruby>す<strong class="ans">ようじゃ</strong>、<ruby>食べ放題<rt>たべほうだい</rt></ruby>に来ても<ruby>損<rt>そん</rt></ruby>するよ。`,
+        conn: `V辞書形・Vない形・Vている ＋ ようでは / ようじゃ`,
+        note: `今のよくない状態を仮定して「もしそんな様子ならダメだ」と批判・忠告する。`
+      },
+      // Ch 9(2)
+      {
+        id: 85, ch: `TRY 9課`, cat: `stance`, type: `cloze`,
+        tags: [`会話`, `態度`],
+        grammar: `〜ぶって`,
+        front: `<ruby>彼<rt>かれ</rt></ruby>、いつも<ruby>詳<rt>くわ</rt></ruby>しい<ruby>人<rt>ひと</rt></ruby><span class="blank">[ ＿＿ ]</span>いるけど、本当は何も知らないんだ。`,
+        back: `<ruby>彼<rt>かれ</rt></ruby>、いつも<ruby>詳<rt>くわ</rt></ruby>しい<ruby>人<rt>ひと</rt></ruby><strong class="ans">ぶって</strong>いるけど、本当は何も知らないんだ。`,
+        conn: `N・ナA(×だ)・イA(×い) ＋ ぶる / ぶって`,
+        note: `本当はそうではないのに「わざと〜のように振る舞う」と批判的に見る接尾語。`
+      },
+      {
+        id: 86, ch: `TRY 9課`, cat: `scope`, type: `cloze`,
+        tags: [`皮肉`, `不運`],
+        grammar: `〜に限って`,
+        front: `<ruby>傘<rt>かさ</rt></ruby>を<ruby>持<rt>も</rt></ruby>っていない日<span class="blank">[ ＿＿ ]</span>、急におお<ruby>雨<rt>あめ</rt></ruby>が<ruby>降<rt>ふ</rt></ruby>り出す。`,
+        back: `<ruby>傘<rt>かさ</rt></ruby>を<ruby>持<rt>も</rt></ruby>っていない日<strong class="ans">に限って</strong>、急におお<ruby>雨<rt>あめ</rt></ruby>が<ruby>降<rt>ふ</rt></ruby>り出す。`,
+        conn: `N ＋ に限って`,
+        note: `「あいにくそういう時に限って悪いことが重なる」。信頼の「〜に限って〜ない」用法も有。`
+      },
+      {
+        id: 87, ch: `TRY 9課`, cat: `stance`, type: `cloze`,
+        tags: [`助言`, `忠告`],
+        grammar: `〜ことだ（助言）`,
+        front: `<ruby>健康<rt>けんこう</rt></ruby>でいたければ、毎日少しずつでも<ruby>運動<rt>うんどう</rt></ruby>する<span class="blank">[ ＿＿ ]</span>。`,
+        back: `<ruby>健康<rt>けんこう</rt></ruby>でいたければ、毎日少しずつでも<ruby>運動<rt>うんどう</rt></ruby>する<strong class="ans">ことだ</strong>。`,
+        conn: `V辞書形・Vない形 ＋ ことだ`,
+        note: `「〜するのが一番大切だ／よい」と話者の判断・アドバイスを示す。`
+      },
+      {
+        id: 88, ch: `TRY 9課`, cat: `scope`, type: `cloze`,
+        tags: [`強調`, `全部`],
+        grammar: `〜という〜`,
+        front: `<ruby>今日<rt>きょう</rt></ruby>は<ruby>店<rt>みせ</rt></ruby>のデザート<span class="blank">[ ＿＿ ]</span>デザートを全部<ruby>制覇<rt>せいは</rt></ruby>しよう！`,
+        back: `<ruby>今日<rt>きょう</rt></ruby>は<ruby>店<rt>みせ</rt></ruby>のデザート<strong class="ans">という</strong>デザートを全部<ruby>制覇<rt>せいは</rt></ruby>しよう！`,
+        conn: `N1 ＋ という ＋ N1（同じ名詞）`,
+        note: `同じ名詞を繰り返して「すべてのN1を残らず」と強調する表現。`
+      },
+      {
+        id: 89, ch: `TRY 9課`, cat: `reason`, type: `cloze`,
+        tags: [`危機一髪`],
+        grammar: `〜ところだった`,
+        front: `あと一歩で<ruby>階段<rt>かいだん</rt></ruby>から<ruby>落<rt>お</rt></ruby>ちる<span class="blank">[ ＿＿ ]</span>。あぶない！`,
+        back: `あと一歩で<ruby>階段<rt>かいだん</rt></ruby>から<ruby>落<rt>お</rt></ruby>ちる<strong class="ans">ところだった</strong>。あぶない！`,
+        conn: `V辞書形・Vない形 ＋ ところだった`,
+        note: `「すんでのところで悪い事態になるところだったが、ギリギリ免れた」の意。`
+      },
+      {
+        id: 90, ch: `TRY 9課`, cat: `contrast`, type: `cloze`,
+        tags: [`比較選択`],
+        grammar: `〜くらいなら…`,
+        front: `あんな<ruby>高<rt>たか</rt></ruby>くてまずい店に<ruby>行<rt>い</rt></ruby>く<span class="blank">[ ＿＿ ]</span>、コンビニで<ruby>買<rt>か</rt></ruby>うほうがまだいい。`,
+        back: `あんな<ruby>高<rt>たか</rt></ruby>くてまずい店に<ruby>行<rt>い</rt></ruby>く<strong class="ans">くらいなら</strong>、コンビニで<ruby>買<rt>か</rt></ruby>うほうがまだいい。`,
+        conn: `V辞書形 ＋ くらいなら / ぐらいなら`,
+        note: `「いやなAをするぐらいなら、まだしもBを選ぶ」という消極的選択。`
+      },
+      {
+        id: 91, ch: `TRY 9課`, cat: `contrast`, type: `cloze`,
+        tags: [`会話`, `妥協選択`],
+        grammar: `〜ほうがましだ`,
+        front: `<ruby>文句<rt>もんく</rt></ruby>を<ruby>言<rt>い</rt></ruby>われながら働くくらいなら、一人でやるほうが<span class="blank">[ ＿＿ ]</span>。`,
+        back: `<ruby>文句<rt>もんく</rt></ruby>を<ruby>言<rt>い</rt></ruby>われながら働くくらいなら、一人でやるほうが<strong class="ans">ましだ</strong>。`,
+        conn: `V辞書形・Nのほうが ＋ ましだ`,
+        note: `両方とも完璧ではないが、比較して「こちらのほうがまだ良い」と述べる。`
+      },
+      // Ch 10(1)
+      {
+        id: 92, ch: `TRY 10課`, cat: `stance`, type: `cloze`,
+        tags: [`エッセイ`, `実感`],
+        grammar: `〜ものがある`,
+        front: `<ruby>毎朝<rt>まいあさ</rt></ruby>の<ruby>満員<rt>まんいん</rt></ruby><ruby>電車<rt>でんしゃ</rt></ruby>の<ruby>苦<rt>くる</rt></ruby>しさは、<ruby>言葉<rt>ことば</rt></ruby>では<ruby>表<rt>あらわ</rt></ruby>せない<span class="blank">[ ＿＿ ]</span>。`,
+        back: `<ruby>毎朝<rt>まいあさ</rt></ruby>の<ruby>満員<rt>まんいん</rt></ruby><ruby>電車<rt>でんしゃ</rt></ruby>の<ruby>苦<rt>くる</rt></ruby>しさは、<ruby>言葉<rt>ことば</rt></ruby>では<ruby>表<rt>あらわ</rt></ruby>せない<strong class="ans">ものがある</strong>。`,
+        conn: `普通体（イA・ナAな・V辞書/ない） ＋ ものがある`,
+        note: `「言葉にしにくいが、確かにそう感じられる要素がある」というエッセイ的実感。`
+      },
+      {
+        id: 93, ch: `TRY 10課`, cat: `stance`, type: `conn`,
+        tags: [`接続判断`, `硬め`, `打消推量`],
+        grammar: `〜まい`,
+        front: `接続テスト：<ruby>二度<rt>にど</rt></ruby>とこんな<ruby>混雑<rt>こんざつ</rt></ruby>した路線には <span class="choice-pill">[ <ruby>乗<rt>の</rt></ruby>り / <ruby>乗<rt>の</rt></ruby>る ]</span> <span class="blank">[ ＿＿ ]</span>。`,
+        back: `<ruby>二度<rt>にど</rt></ruby>とこんな<ruby>混雑<rt>こんざつ</rt></ruby>した路線には<strong class="ans"><ruby>乗<rt>の</rt></ruby>るまい</strong>。`,
+        conn: `Ⅰ・Ⅲ辞書形 / Ⅱ辞書・ます形 ＋ まい（する→すまい/するまい）`,
+        note: `「〜しないだろう（推量）」または「絶対〜しない（意志）」の硬い表現。`
+      },
+      {
+        id: 94, ch: `TRY 10課`, cat: `time`, type: `cloze`,
+        tags: [`エッセイ`, `契機反復`],
+        grammar: `〜につけ`,
+        front: `<ruby>通勤<rt>つうきん</rt></ruby><ruby>電車<rt>でんしゃ</rt></ruby>に<ruby>揺<rt>ゆ</rt></ruby>られる<span class="blank">[ ＿＿ ]</span>、<ruby>田舎<rt>いなか</rt></ruby>の<ruby>静<rt>しず</rt></ruby>かな<ruby>生活<rt>せいかつ</rt></ruby>を<ruby>思<rt>おも</rt></ruby>い<ruby>出<rt>だ</rt></ruby>す。`,
+        back: `<ruby>通勤<rt>つうきん</rt></ruby><ruby>電車<rt>でんしゃ</rt></ruby>に<ruby>揺<rt>ゆ</rt></ruby>られる<strong class="ans">につけ</strong>、<ruby>田舎<rt>いなか</rt></ruby>の<ruby>静<rt>しず</rt></ruby>かな<ruby>生活<rt>せいかつ</rt></ruby>を<ruby>思<rt>おも</rt></ruby>い<ruby>出<rt>だ</rt></ruby>す。`,
+        conn: `V辞書形・イA・N ＋ につけ（〜につけ…につけ）`,
+        note: `「〜するたびにいつも自然と〜という気持ちがわく」を表す。`
+      },
+      {
+        id: 95, ch: `TRY 10課`, cat: `contrast`, type: `cloze`,
+        tags: [`比較`, `割に合わない/意外`],
+        grammar: `〜わりに`,
+        front: `この<ruby>列車<rt>れっしゃ</rt></ruby>は<ruby>特急<rt>とっきゅう</rt></ruby><ruby>料金<rt>りょうきん</rt></ruby>が高い<span class="blank">[ ＿＿ ]</span>、あまり<ruby>速<rt>はや</rt></ruby>くない。`,
+        back: `この<ruby>列車<rt>れっしゃ</rt></ruby>は<ruby>特急<rt>とっきゅう</rt></ruby><ruby>料金<rt>りょうきん</rt></ruby>が高い<strong class="ans">わりに</strong>、あまり<ruby>速<rt>はや</rt></ruby>くない。`,
+        conn: `普通体（ナAな／Nの） ＋ わりに（は）`,
+        note: `前の事実から期待・予想される程度に比べて、結果が伴わない（または逆）意。`
+      },
+      // Ch 10(2)
+      {
+        id: 96, ch: `TRY 10課`, cat: `time`, type: `cloze`,
+        tags: [`連続動作`, `瞬間`],
+        grammar: `〜か…ないかのうちに`,
+        front: `ドアが<ruby>開<rt>あ</rt></ruby>く<span class="blank">[ ＿＿ ]</span><ruby>開<rt>あ</rt></ruby>かない<span class="blank">[ ＿＿ ]</span>、<ruby>乗客<rt>じょうきゃく</rt></ruby>が一斉に<ruby>乗<rt>の</rt></ruby>り<ruby>込<rt>こ</rt></ruby>んだ。`,
+        back: `ドアが<ruby>開<rt>あ</rt></ruby>く<strong class="ans">か</strong><ruby>開<rt>あ</rt></ruby>かない<strong class="ans">かのうちに</strong>、<ruby>乗客<rt>じょうきゃく</rt></ruby>が一斉に<ruby>乗<rt>の</rt></ruby>り<ruby>込<rt>こ</rt></ruby>んだ。`,
+        conn: `V辞書/た形 ＋ か ＋ Vない形 ＋ かのうちに`,
+        note: `「Aが終わるか終わらないかのまさにその瞬間にBが起きた」という非常に短い時間差。`
+      },
+      {
+        id: 97, ch: `TRY 10課`, cat: `stance`, type: `cloze`,
+        tags: [`印象`, `描写`],
+        grammar: `〜げ`,
+        front: `<ruby>窓<rt>まど</rt></ruby>の<ruby>外<rt>そと</rt></ruby>を<ruby>見<rt>み</rt></ruby>つめる<ruby>乗客<rt>じょうきゃく</rt></ruby>は、どこか<ruby>疲<rt>つか</rt></ruby>れ<span class="blank">[ ＿＿ ]</span>に見えた。`,
+        back: `<ruby>窓<rt>まど</rt></ruby>の<ruby>外<rt>そと</rt></ruby>を<ruby>見<rt>み</rt></ruby>つめる<ruby>乗客<rt>じょうきゃく</rt></ruby>は、どこか<ruby>疲<rt>つか</rt></ruby>れ<strong class="ans">げ</strong>に見えた。`,
+        conn: `イA(×い)・ナA(×だ)・Vた/て(×た/て) ＋ げ（に/だ）`,
+        note: `外見や様子から「〜そうに見える」と感じた印象（寂しげ・自信ありげ等）。`
+      },
+      {
+        id: 98, ch: `TRY 10課`, cat: `scope`, type: `cloze`,
+        tags: [`列挙`, `雑多`],
+        grammar: `〜やら…やら`,
+        front: `<ruby>車内<rt>しゃない</rt></ruby>は<ruby>暑<rt>あつ</rt></ruby>い<span class="blank">[ ＿＿ ]</span>、<ruby>狭<rt>せま</rt></ruby>い<span class="blank">[ ＿＿ ]</span>で、立っているのも大変だった。`,
+        back: `<ruby>車内<rt>しゃない</rt></ruby>は<ruby>暑<rt>あつ</rt></ruby>い<strong class="ans">やら</strong>、<ruby>狭<rt>せま</rt></ruby>い<strong class="ans">やら</strong>で、立っているのも大変だった。`,
+        conn: `普通体（ナA・Nは「だ」不要） ＋ やら…やら`,
+        note: `いくつもの動作や感情・状態がごちゃまぜに重なる様子（困惑や雑多な場面に多い）。`
+      },
+      {
+        id: 99, ch: `TRY 10課`, cat: `time`, type: `cloze`,
+        tags: [`連続変化`, `予想外`],
+        grammar: `〜かと思うと`,
+        front: `<ruby>電車<rt>でんしゃ</rt></ruby>が<ruby>空<rt>す</rt></ruby>いた<span class="blank">[ ＿＿ ]</span>、次の<ruby>駅<rt>えき</rt></ruby>でまたどっと人が乗ってきた。`,
+        back: `<ruby>電車<rt>でんしゃ</rt></ruby>が<ruby>空<rt>す</rt></ruby>いた<strong class="ans">かと思うと</strong>、次の<ruby>駅<rt>えき</rt></ruby>でまたどっと人が乗ってきた。`,
+        conn: `Vた形 ＋ かと思うと / かと思ったら`,
+        note: `「Aしたと思ったらすぐ対照的なBになった」という意外な素早い変化。`
+      },
+      // Ch 11
+      {
+        id: 100, ch: `TRY 11課`, cat: `reason`, type: `cloze`,
+        tags: [`紹介記事`, `硬め`, `断定`],
+        grammar: `〜にほかならない`,
+        front: `このラーメンの人気の<ruby>秘密<rt>ひみつ</rt></ruby>は、<ruby>店主<rt>てんしゅ</rt></ruby>の<ruby>努力<rt>どりょく</rt></ruby><span class="blank">[ ＿＿ ]</span>。`,
+        back: `このラーメンの人気の<ruby>秘密<rt>ひみつ</rt></ruby>は、<ruby>店主<rt>てんしゅ</rt></ruby>の<ruby>努力<rt>どりょく</rt></ruby><strong class="ans">にほかならない</strong>。`,
+        conn: `N・普通体(こと/から) ＋ にほかならない`,
+        note: `「他の何でもなく、まさにこれだ」と理由や本質を強く断定する硬い表現。`
+      },
+      {
+        id: 101, ch: `TRY 11課`, cat: `scope`, type: `cloze`,
+        tags: [`記事`, `限定評価`],
+        grammar: `〜にすぎない`,
+        front: `<ruby>当初<rt>とうしょ</rt></ruby>は<ruby>駅<rt>えき</rt></ruby>の近くの小さな<ruby>屋台<rt>やたい</rt></ruby><span class="blank">[ ＿＿ ]</span>が、今や<ruby>全国<rt>ぜんこく</rt></ruby>的だ。`,
+        back: `<ruby>当初<rt>とうしょ</rt></ruby>は<ruby>駅<rt>えき</rt></ruby>の近くの小さな<ruby>屋台<rt>やたい</rt></ruby><strong class="ans">にすぎなかった</strong>が、今や<ruby>全国<rt>ぜんこく</rt></ruby>的だ。`,
+        conn: `普通体（ナA・Nは「だ」不要） ＋ にすぎない`,
+        note: `「せいぜい〜程度のもので大したことはない」と控えめ・低く評価する表現。`
+      },
+      {
+        id: 102, ch: `TRY 11課`, cat: `scope`, type: `cloze`,
+        tags: [`追加`, `極性一致`],
+        grammar: `〜上(うえ)（さらに）`,
+        front: `この店はスープが<ruby>絶品<rt>ぜっぴん</rt></ruby>な<span class="blank">[ ＿＿ ]</span>、値段もリーズナブルだ。`,
+        back: `この店はスープが<ruby>絶品<rt>ぜっぴん</rt></ruby>な<strong class="ans"><ruby>上<rt>うえ</rt></ruby>（に）</strong>、値段もリーズナブルだ。`,
+        conn: `普通体（ナAな／Nの・である） ＋ 上（に）`,
+        note: `「それだけでなくさらに」。前後は同じ評価（＋と＋、または−と−）を並べる。`
+      },
+      {
+        id: 103, ch: `TRY 11課`, cat: `contrast`, type: `cloze`,
+        tags: [`譲歩`, `説明`],
+        grammar: `〜といっても`,
+        front: `<ruby>激辛<rt>げきから</rt></ruby><span class="blank">[ ＿＿ ]</span>、うまみがあるので誰でも食べられる。`,
+        back: `<ruby>激辛<rt>げきから</rt></ruby><strong class="ans">といっても</strong>、うまみがあるので誰でも食べられる。`,
+        conn: `普通体・N ＋ といっても`,
+        note: `「そうは言うものの、実際イメージするほどではない」と程度を修正する。`
+      },
+      {
+        id: 104, ch: `TRY 11課`, cat: `stance`, type: `cloze`,
+        tags: [`記事`, `ベスト推薦`],
+        grammar: `〜に限る`,
+        front: `<ruby>寒<rt>さむ</rt></ruby>い<ruby>冬<rt>ふゆ</rt></ruby>の夜は、あつあつのラーメン<span class="blank">[ ＿＿ ]</span>。`,
+        back: `<ruby>寒<rt>さむ</rt></ruby>い<ruby>冬<rt>ふゆ</rt></ruby>の夜は、あつあつのラーメン<strong class="ans">に限る</strong>。`,
+        conn: `N・V辞書形・Vない形 ＋ に限る`,
+        note: `「〜が一番いい！それに勝るものはない」と話者の主観的なおすすめを述べる。`
+      },
+      {
+        id: 105, ch: `TRY 11課`, cat: `reason`, type: `cloze`,
+        tags: [`記事`, `納得・賞賛`],
+        grammar: `〜だけあって`,
+        front: `<ruby>老舗<rt>しにせ</rt></ruby>のラーメン屋<span class="blank">[ ＿＿ ]</span>、<ruby>味<rt>あじ</rt></ruby>に深いコクがある。`,
+        back: `<ruby>老舗<rt>しにせ</rt></ruby>のラーメン屋<strong class="ans">だけあって</strong>、<ruby>味<rt>あじ</rt></ruby>に深いコクがある。`,
+        conn: `普通体（ナAな／Nは「だ」不要） ＋ だけあって`,
+        note: `「さすがに〜という高い価値・立場にふさわしく、やはり素晴らしい」と称賛する。`
+      },
+      {
+        id: 106, ch: `TRY 11課`, cat: `contrast`, type: `cloze`,
+        tags: [`並列譲歩`],
+        grammar: `〜にしろ…にしろ`,
+        front: `<ruby>醤油<rt>しょうゆ</rt></ruby><span class="blank">[ ＿＿ ]</span><ruby>味噌<rt>みそ</rt></ruby><span class="blank">[ ＿＿ ]</span>、この店の味はレベルが高い。`,
+        back: `<ruby>醤油<rt>しょうゆ</rt></ruby><strong class="ans">にしろ</strong><ruby>味噌<rt>みそ</rt></ruby><strong class="ans">にしろ</strong>、この店の味はレベルが高い。`,
+        conn: `N・普通体 ＋ にしろ…にしろ（／にせよ…にせよ）`,
+        note: `「AにしてもBにしても、どちらであっても同じ結論だ」の意。`
+      },
+      // Ch 12(1)
+      {
+        id: 107, ch: `TRY 12課`, cat: `stance`, type: `cloze`,
+        tags: [`会議`, `伝聞`],
+        grammar: `〜とか`,
+        front: `<ruby>他社<rt>たしゃ</rt></ruby>も同じようなシューズを<ruby>開発<rt>かいはつ</rt></ruby>している<span class="blank">[ ＿＿ ]</span>。`,
+        back: `<ruby>他社<rt>たしゃ</rt></ruby>も同じようなシューズを<ruby>開発<rt>かいはつ</rt></ruby>している<strong class="ans">とか</strong>。`,
+        conn: `普通体 ＋ とか（聞いた）`,
+        note: `「〜らしい／と聞いた」と不確かな伝聞情報を伝える文末表現。`
+      },
+      {
+        id: 108, ch: `TRY 12課`, cat: `target`, type: `cloze`,
+        tags: [`会議`, `基準準拠`],
+        grammar: `〜に沿って`,
+        front: `<ruby>顧客<rt>こきゃく</rt></ruby>のニーズ<span class="blank">[ ＿＿ ]</span>、<ruby>新<rt>しん</rt></ruby>モデルを設計しましょう。`,
+        back: `<ruby>顧客<rt>こきゃく</rt></ruby>のニーズ<strong class="ans">に沿って</strong>、<ruby>新<rt>しん</rt></ruby>モデルを設計しましょう。`,
+        conn: `N ＋ に沿って / に沿った ＋ N`,
+        note: `方針・計画・要望・川など「ラインや基準から外れないように従って」の意。`
+      },
+      {
+        id: 109, ch: `TRY 12課`, cat: `target`, type: `cloze`,
+        tags: [`得意分野`],
+        grammar: `〜にかけては`,
+        front: `<ruby>靴<rt>くつ</rt></ruby>の<ruby>素材<rt>そざい</rt></ruby><ruby>開発<rt>かいはつ</rt></ruby><span class="blank">[ ＿＿ ]</span>、<ruby>鈴木<rt>すずき</rt></ruby>さんの<ruby>右<rt>みぎ</rt></ruby>に出るものはいない。`,
+        back: `<ruby>靴<rt>くつ</rt></ruby>の<ruby>素材<rt>そざい</rt></ruby><ruby>開発<rt>かいはつ</rt></ruby><strong class="ans">にかけては</strong>、<ruby>鈴木<rt>すずき</rt></ruby>さんの<ruby>右<rt>みぎ</rt></ruby>に出るものはいない。`,
+        conn: `N ＋ にかけては`,
+        note: `技術や能力について「その分野なら誰よりも優れている」と評価する。`
+      },
+      {
+        id: 110, ch: `TRY 12課`, cat: `contrast`, type: `cloze`,
+        tags: [`必須条件`],
+        grammar: `〜ないことには`,
+        front: `実際に<ruby>履<rt>は</rt></ruby>いてみ<span class="blank">[ ＿＿ ]</span>、<ruby>歩<rt>ある</rt></ruby>きやすさは分からない。`,
+        back: `実際に<ruby>履<rt>は</rt></ruby>いてみ<strong class="ans">ないことには</strong>、<ruby>歩<rt>ある</rt></ruby>きやすさは分からない。`,
+        conn: `Vない形(×ない) ＋ ないことには`,
+        note: `「もし〜しなければ、後ろのことは実現しない／わからない」。後件に否定的な文が続く。`
+      },
+      {
+        id: 111, ch: `TRY 12課`, cat: `reason`, type: `cloze`,
+        tags: [`傾向`, `マイナス傾向`],
+        grammar: `〜がち`,
+        front: `<ruby>運動不足<rt>うんどうぶそく</rt></ruby>になり<span class="blank">[ ＿＿ ]</span>な現代人向けの靴が売れている。`,
+        back: `<ruby>運動不足<rt>うんどうぶそく</rt></ruby>になり<strong class="ans">がち</strong>な現代人向けの靴が売れている。`,
+        conn: `Vます形(×ます)・N ＋ がち（だ／な／の）`,
+        note: `「よく〜という（あまり良くない）状態になる傾向がある」。病気がち・忘れがち等。`
+      },
+      {
+        id: 112, ch: `TRY 12課`, cat: `contrast`, type: `cloze`,
+        tags: [`逆接`, `同時`],
+        grammar: `〜つつも`,
+        front: `<ruby>毎日<rt>まいにち</rt></ruby>歩かなければと<ruby>思<rt>おも</rt></ruby>い<span class="blank">[ ＿＿ ]</span>、なかなか続かない。`,
+        back: `<ruby>毎日<rt>まいにち</rt></ruby>歩かなければと<ruby>思<rt>おも</rt></ruby>い<strong class="ans">つつも</strong>、なかなか続かない。`,
+        conn: `Vます形(×ます) ＋ つつ（も）`,
+        note: `「〜しながらも／〜と分かっていながら、実際はそうできない」という硬めの逆接。`
+      },
+      // Ch 12(2)
+      {
+        id: 113, ch: `TRY 12課`, cat: `contrast`, type: `cloze`,
+        tags: [`会議`, `仮定`],
+        grammar: `〜としたら`,
+        front: `価格を1万円に<ruby>設定<rt>せってい</rt></ruby>する<span class="blank">[ ＿＿ ]</span>、どれくらい利益が出るか。`,
+        back: `価格を1万円に<ruby>設定<rt>せってい</rt></ruby>する<strong class="ans">としたら</strong>、どれくらい利益が出るか。`,
+        conn: `普通体 ＋ としたら / とすれば / とすると`,
+        note: `「仮に〜という条件・前提を置いた場合」という仮定の議論に使う。`
+      },
+      {
+        id: 114, ch: `TRY 12課`, cat: `target`, type: `cloze`,
+        tags: [`会議`, `決定要因`],
+        grammar: `〜次第だ（〜によって）`,
+        front: `<ruby>売<rt>う</rt></ruby>れ<ruby>行<rt>ゆ</rt></ruby>きは、来月の<ruby>宣伝<rt>せんでん</rt></ruby>方法<span class="blank">[ ＿＿ ]</span>。`,
+        back: `<ruby>売<rt>う</rt></ruby>れ<ruby>行<rt>ゆ</rt></ruby>きは、来月の<ruby>宣伝<rt>せんでん</rt></ruby>方法<strong class="ans">次第だ</strong>。`,
+        conn: `N ＋ 次第だ / 次第で（は）`,
+        note: `「〜がどうなるかによって結果が決まる」。「Vます＋次第（すぐ）」と区別！`
+      },
+      {
+        id: 115, ch: `TRY 12課`, cat: `time`, type: `cloze`,
+        tags: [`変化進行`, `一方的`],
+        grammar: `〜一方だ`,
+        front: `高齢化に伴い、健康シューズの需要は<ruby>増<rt>ふ</rt></ruby>える<span class="blank">[ ＿＿ ]</span>。`,
+        back: `高齢化に伴い、健康シューズの需要は<ruby>増<rt>ふ</rt></ruby>える<strong class="ans">一方だ</strong>。`,
+        conn: `V辞書形 ＋ 一方だ（／ばかりだ）`,
+        note: `「ある一方向にどんどん変化が進み続ける」。増える・悪くなるなど変化動詞に付く。`
+      },
+      {
+        id: 116, ch: `TRY 12課`, cat: `time`, type: `cloze`,
+        tags: [`会議`, `硬め`, `事前`],
+        grammar: `〜に先立って`,
+        front: `<ruby>全国<rt>ぜんこく</rt></ruby><ruby>発売<rt>はつばい</rt></ruby><span class="blank">[ ＿＿ ]</span>、<ruby>都内<rt>とない</rt></ruby>で<ruby>体験<rt>たいけん</rt></ruby>イベントを開きます。`,
+        back: `<ruby>全国<rt>ぜんこく</rt></ruby><ruby>発売<rt>はつばい</rt></ruby><strong class="ans">に先立って</strong>、<ruby>都内<rt>とない</rt></ruby>で<ruby>体験<rt>たいけん</rt></ruby>イベントを開きます。`,
+        conn: `N・V辞書形 ＋ に先立って / に先立ち`,
+        note: `「重要なイベントや作業が始まるより前に準備・前段として〜する」の硬い表現。`
+      },
+      {
+        id: 117, ch: `TRY 12課`, cat: `time`, type: `conn`,
+        tags: [`接続判断`, `事後手順`],
+        grammar: `〜上(うえで)（〜してから）`,
+        front: `接続テスト：モニター調査を <span class="choice-pill">[ <ruby>行<rt>おこな</rt></ruby>う / <ruby>行<rt>おこな</rt></ruby>った ]</span> <span class="blank">[ ＿＿ ]</span>で、<ruby>改良<rt>かいりょう</rt></ruby>します。`,
+        back: `モニター調査を<strong class="ans"><ruby>行<rt>おこな</rt></ruby>った上で</strong>、<ruby>改良<rt>かいりょう</rt></ruby>します。`,
+        conn: `Vた形・Nの ＋ 上で`,
+        note: `準備としてまず前件を完了してから次の意志的行為をする。前後は同一主語。`
+      },
+      {
+        id: 118, ch: `TRY 12課`, cat: `target`, type: `cloze`,
+        tags: [`ビジネス`, `対応`],
+        grammar: `〜にこたえて`,
+        front: `ファンの熱い<ruby>要望<rt>ようぼう</rt></ruby><span class="blank">[ ＿＿ ]</span>、<ruby>限定<rt>げんてい</rt></ruby>カラーを<ruby>復刻<rt>ふっこく</rt></ruby>した。`,
+        back: `ファンの熱い<ruby>要望<rt>ようぼう</rt></ruby><strong class="ans">にこたえて</strong>、<ruby>限定<rt>げんてい</rt></ruby>カラーを<ruby>復刻<rt>ふっこく</rt></ruby>した。`,
+        conn: `N（期待・要望・希望・アンコール等） ＋ にこたえて`,
+        note: `期待や要望が叶うように行動する。付く名詞が限られる点に注意。`
+      },
+      // Ch 13(1)
+      {
+        id: 119, ch: `TRY 13課`, cat: `stance`, type: `cloze`,
+        tags: [`物語`, `仮定・設定`],
+        grammar: `〜たことにする`,
+        front: `<ruby>失敗<rt>しっぱい</rt></ruby>はなかった<span class="blank">[ ＿＿ ]</span>、明日からまた新しく始めよう。`,
+        back: `<ruby>失敗<rt>しっぱい</rt></ruby>はなかった<strong class="ans">ことにして</strong>、明日からまた新しく始めよう。`,
+        conn: `普通体（Vた/ない・イA・ナAな・Nの） ＋ ことにする`,
+        note: `事実とは違っても、都合のいいように「そういう設定・扱い」に決める。`
+      },
+      {
+        id: 120, ch: `TRY 13課`, cat: `stance`, type: `cloze`,
+        tags: [`物語`, `本人の感覚`],
+        grammar: `〜つもり（感覚）`,
+        front: `しっかり準備した<span class="blank">[ ＿＿ ]</span>だったが、まだ詰めが甘かったようだ。`,
+        back: `しっかり準備した<strong class="ans">つもり</strong>だったが、まだ詰めが甘かったようだ。`,
+        conn: `Vた形・Vている・イA・ナAな・Nの ＋ つもり`,
+        note: `本人はそう思っている・その感覚だが、客観的な事実と食い違っている時に使う。`
+      },
+      {
+        id: 121, ch: `TRY 13課`, cat: `stance`, type: `cloze`,
+        tags: [`心情`, `強い感情`],
+        grammar: `〜てならなかった`,
+        front: `故郷の<ruby>家族<rt>かぞく</rt></ruby>のことが<ruby>心配<rt>しんぱい</rt></ruby>で<span class="blank">[ ＿＿ ]</span>。`,
+        back: `故郷の<ruby>家族<rt>かぞく</rt></ruby>のことが<ruby>心配<rt>しんぱい</rt></ruby><strong class="ans">でならなかった</strong>。`,
+        conn: `Vて形・イAくて・ナAで ＋ ならない / ならなかった`,
+        note: `自然と「非常に強く〜と感じる／我慢できないほど〜だ」。「〜てたまらない」と同類。`
+      },
+      {
+        id: 122, ch: `TRY 13課`, cat: `contrast`, type: `cloze`,
+        tags: [`物語`, `不可能願望`],
+        grammar: `〜ものなら`,
+        front: `<ruby>過去<rt>かこ</rt></ruby>に<ruby>戻<rt>もど</rt></ruby>れる<span class="blank">[ ＿＿ ]</span>、もう一度あの日にやり直したい。`,
+        back: `<ruby>過去<rt>かこ</rt></ruby>に<ruby>戻<rt>もど</rt></ruby>れる<strong class="ans">ものなら</strong>、もう一度あの日にやり直したい。`,
+        conn: `V可能形辞書形 ＋ ものなら`,
+        note: `「実現がほぼ不可能だと思われるが、もし仮に〜できるなら…」という強い願望。`
+      },
+      {
+        id: 123, ch: `TRY 13課`, cat: `stance`, type: `cloze`,
+        tags: [`心情`, `迷い`],
+        grammar: `〜(よ)うか…まいか`,
+        front: `<ruby>転職<rt>てんしょく</rt></ruby><ruby>届<rt>とどけ</rt></ruby>を<ruby>出<rt>だ</rt></ruby>そうか<span class="blank">[ ＿＿ ]</span>、一晩中<ruby>迷<rt>まよ</rt></ruby>い<ruby>続<rt>つづ</rt></ruby>けた。`,
+        back: `<ruby>転職<rt>てんしょく</rt></ruby><ruby>届<rt>とどけ</rt></ruby>を<ruby>出<rt>だ</rt></ruby>そうか<strong class="ans"><ruby>出<rt>だ</rt></ruby>すまいか</strong>、一晩中<ruby>迷<rt>まよ</rt></ruby>い<ruby>続<rt>つづ</rt></ruby>けた。`,
+        conn: `V意向形 ＋ か ＋ V辞書形(Ⅱます形も可) ＋ まいか`,
+        note: `「しようか、それともやめようか」と心の中で葛藤・迷っている様子。`
+      },
+      {
+        id: 124, ch: `TRY 13課`, cat: `time`, type: `cloze`,
+        tags: [`物語`, `結末`],
+        grammar: `〜末（に）`,
+        front: `<ruby>長<rt>なが</rt></ruby>年の<ruby>苦労<rt>くろう</rt></ruby>の<span class="blank">[ ＿＿ ]</span>、ついに自分の店を持つことができた。`,
+        back: `<ruby>長<rt>なが</rt></ruby>年の<ruby>苦労<rt>くろう</rt></ruby>の<strong class="ans"><ruby>末<rt>すえ</rt></ruby>（に）</strong>、ついに自分の店を持つことができた。`,
+        conn: `Vた形・Nの ＋ 末（に）`,
+        note: `長い過程や苦労を経た最終的な結果。良い結果にも悪い結果にも使える。`
+      },
+      // Ch 13(2)
+      {
+        id: 125, ch: `TRY 13課`, cat: `contrast`, type: `cloze`,
+        tags: [`決意`, `譲歩条件`],
+        grammar: `たとえ〜ても`,
+        front: `<span class="blank">[ ＿＿ ]</span><ruby>失敗<rt>しっぱい</rt></ruby>し<span class="blank">[ ＿＿ ]</span>、<ruby>挑戦<rt>ちょうせん</rt></ruby>したことに<ruby>後悔<rt>こうかい</rt></ruby>はない。`,
+        back: `<strong class="ans">たとえ</strong><ruby>失敗<rt>しっぱい</rt></ruby>し<strong class="ans">ても</strong>、<ruby>挑戦<rt>ちょうせん</rt></ruby>したことに<ruby>後悔<rt>こうかい</rt></ruby>はない。`,
+        conn: `たとえ ＋ Vても / イAくても / ナA・Nでも`,
+        note: `極端な場合を仮定しても「それでも結論は変わらない」という強い意志・主張。`
+      },
+      {
+        id: 126, ch: `TRY 13課`, cat: `stance`, type: `cloze`,
+        tags: [`心情`, `硬め`, `困難`],
+        grammar: `〜がたい`,
+        front: `彼が<ruby>不正<rt>ふせい</rt></ruby>をしたなんて、どうしても<ruby>信<rt>しん</rt></ruby>じ<span class="blank">[ ＿＿ ]</span>。`,
+        back: `彼が<ruby>不正<rt>ふせい</rt></ruby>をしたなんて、どうしても<ruby>信<rt>しん</rt></ruby>じ<strong class="ans">がたい</strong>。`,
+        conn: `Vます形(×ます) ＋ がたい`,
+        note: `心理的に「そうするのが非常に難しい」。信じる・理解する・許す等の動詞に付く。`
+      },
+      {
+        id: 127, ch: `TRY 13課`, cat: `contrast`, type: `cloze`,
+        tags: [`物語`, `無頓着`],
+        grammar: `〜もかまわず`,
+        front: `彼女は<ruby>周囲<rt>しゅうい</rt></ruby>の<ruby>目<rt>め</rt></ruby><span class="blank">[ ＿＿ ]</span>、<ruby>大声<rt>おおごえ</rt></ruby>で<ruby>泣<rt>な</rt></ruby>き<ruby>出<rt>だ</rt></ruby>した。`,
+        back: `彼女は<ruby>周囲<rt>しゅうい</rt></ruby>の<ruby>目<rt>め</rt></ruby><strong class="ans">もかまわず</strong>、<ruby>大声<rt>おおごえ</rt></ruby>で<ruby>泣<rt>な</rt></ruby>き<ruby>出<rt>だ</rt></ruby>した。`,
+        conn: `N ＋ もかまわず（に）`,
+        note: `「普通の人が気にするはずのことを気にしないで」ある行動をする様子。`
+      },
+      {
+        id: 128, ch: `TRY 13課`, cat: `reason`, type: `cloze`,
+        tags: [`物語`, `程度極端`],
+        grammar: `〜あまり`,
+        front: `<ruby>合格<rt>ごうかく</rt></ruby>が<ruby>嬉<rt>うれ</rt></ruby>しい<span class="blank">[ ＿＿ ]</span>、<ruby>思<rt>おも</rt></ruby>わず飛び上がってしまった。`,
+        back: `<ruby>合格<rt>ごうかく</rt></ruby>が<ruby>嬉<rt>うれ</rt></ruby>しい<strong class="ans">あまり</strong>、<ruby>思<rt>おも</rt></ruby>わず飛び上がってしまった。`,
+        conn: `V辞書/た形・イA・ナAな・Nの ＋ あまり（に）`,
+        note: `感情や状態が「非常に〜しすぎて、その結果普通ではないことになった」の意。`
+      },
+      {
+        id: 129, ch: `TRY 13課`, cat: `stance`, type: `cloze`,
+        tags: [`気持ち`, `行動`],
+        grammar: `〜を込めて`,
+        front: `これまでのお<ruby>礼<rt>れい</rt></ruby>に、<ruby>感謝<rt>かんしゃ</rt></ruby><span class="blank">[ ＿＿ ]</span><ruby>手紙<rt>てがみ</rt></ruby>を書いた。`,
+        back: `これまでのお<ruby>礼<rt>れい</rt></ruby>に、<ruby>感謝<rt>かんしゃ</rt></ruby><strong class="ans">を<ruby>込<rt>こ</rt></ruby>めて</strong><ruby>手紙<rt>てがみ</rt></ruby>を書いた。`,
+        conn: `N（感謝・愛・願い・心等） ＋ を込めて`,
+        note: `言葉・手紙・贈り物などに「〜という気持ちや思いをいっぱいに入れて」の意。`
+      },
+      {
+        id: 130, ch: `TRY 13課`, cat: `scope`, type: `cloze`,
+        tags: [`並列`],
+        grammar: `Aも〜ばBも…`,
+        front: `<ruby>人生<rt>じんせい</rt></ruby>には楽しい日<span class="blank">[ ＿＿ ]</span>、つらい日<span class="blank">[ ＿＿ ]</span>。`,
+        back: `<ruby>人生<rt>じんせい</rt></ruby>には楽しい日<strong class="ans">もあれば</strong>、つらい日<strong class="ans">もある</strong>。`,
+        conn: `Aも ＋ Vば形 ＋ Bも ＋ V`,
+        note: `AだけでなくBも両方あるとバランスよく並べて述べる表現。`
+      },
+      {
+        id: 131, ch: `TRY 13課`, cat: `reason`, type: `cloze`,
+        tags: [`完遂`, `強い意志`],
+        grammar: `〜ぬく`,
+        front: `どんなにつらくても、<ruby>自分<rt>じぶん</rt></ruby>で<ruby>選<rt>えら</rt></ruby>んだ<ruby>道<rt>みち</rt></ruby>を<ruby>歩<rt>ある</rt></ruby>き<span class="blank">[ ＿＿ ]</span>つもりだ。`,
+        back: `どんなにつらくても、<ruby>自分<rt>じぶん</rt></ruby>で<ruby>選<rt>えら</rt></ruby>んだ<ruby>道<rt>みち</rt></ruby>を<ruby>歩<rt>ある</rt></ruby>き<strong class="ans">ぬく</strong>つもりだ。`,
+        conn: `Vます形(×ます) ＋ ぬく`,
+        note: `困難に負けず「最後まで完全にやり遂げる」。考えぬく・耐えぬく等。`
+      },
+      // Ch 14
+      {
+        id: 132, ch: `TRY 14課`, cat: `stance`, type: `cloze`,
+        tags: [`回想`, `しみじみ`],
+        grammar: `〜ものだ（懐かしむ）`,
+        front: `<ruby>子<rt>こ</rt></ruby>どもの<ruby>頃<rt>ころ</rt></ruby>は、よく<ruby>近所<rt>きんじょ</rt></ruby>の<ruby>公園<rt>こうえん</rt></ruby>で<ruby>暗<rt>くら</rt></ruby>くなるまで遊んだ<span class="blank">[ ＿＿ ]</span>。`,
+        back: `<ruby>子<rt>こ</rt></ruby>どもの<ruby>頃<rt>ころ</rt></ruby>は、よく<ruby>近所<rt>きんじょ</rt></ruby>の<ruby>公園<rt>こうえん</rt></ruby>で<ruby>暗<rt>くら</rt></ruby>くなるまで遊んだ<strong class="ans">ものだ</strong>。`,
+        conn: `Vた形 ＋ ものだ`,
+        note: `「昔はよく〜したなあ」と過去の習慣を懐かしく思い出す表現。`
+      },
+      {
+        id: 133, ch: `TRY 14課`, cat: `target`, type: `cloze`,
+        tags: [`社説`, `硬め`, `議論`],
+        grammar: `〜をめぐって`,
+        front: `<ruby>大会<rt>たいかい</rt></ruby>の<ruby>開催<rt>かいさい</rt></ruby><ruby>費用<rt>ひよう</rt></ruby><span class="blank">[ ＿＿ ]</span>、市民の間で<ruby>議論<rt>ぎろん</rt></ruby>が続いている。`,
+        back: `<ruby>大会<rt>たいかい</rt></ruby>の<ruby>開催<rt>かいさい</rt></ruby><ruby>費用<rt>ひよう</rt></ruby><strong class="ans">をめぐって</strong>、市民の間で<ruby>議論<rt>ぎろん</rt></ruby>が続いている。`,
+        conn: `N ＋ をめぐって / をめぐる ＋ N`,
+        note: `あるテーマを中心に「複数の人が議論・対立・うわさなどをする」硬い表現。`
+      },
+      {
+        id: 134, ch: `TRY 14課`, cat: `reason`, type: `cloze`,
+        tags: [`社説`, `当然の結果`],
+        grammar: `〜わけだ（当然）`,
+        front: `<ruby>物価<rt>ぶっか</rt></ruby>が上がったのだから、<ruby>建設<rt>けんせつ</rt></ruby><ruby>費<rt>ひ</rt></ruby>も<ruby>増<rt>ふ</rt></ruby>える<span class="blank">[ ＿＿ ]</span>。`,
+        back: `<ruby>物価<rt>ぶっか</rt></ruby>が上がったのだから、<ruby>建設<rt>けんせつ</rt></ruby><ruby>費<rt>ひ</rt></ruby>も<ruby>増<rt>ふ</rt></ruby>える<strong class="ans">わけだ</strong>。`,
+        conn: `普通体（ナAな／Nな・である） ＋ わけだ`,
+        note: `前の理由や事情から「論理的に当然そういう結果になる」と結論づける。`
+      },
+      {
+        id: 135, ch: `TRY 14課`, cat: `time`, type: `diff`,
+        tags: [`類義識別`, `硬め`],
+        grammar: `〜にあたって`,
+        front: `使い分け：〜にあたって vs 〜に際して<br><ruby>国際<rt>こくさい</rt></ruby><ruby>大会<rt>たいかい</rt></ruby>を<ruby>開<rt>ひら</rt></ruby>く<span class="blank">[ ＿＿ ]</span>、<ruby>ボランティア<rt>ぼらんてぃあ</rt></ruby>を<ruby>募集<rt>ぼしゅう</rt></ruby>する。`,
+        back: `<ruby>国際<rt>こくさい</rt></ruby><ruby>大会<rt>たいかい</rt></ruby>を<ruby>開<rt>ひら</rt></ruby>く<strong class="ans">にあたって</strong>、<ruby>ボランティア<rt>ぼらんてぃあ</rt></ruby>を<ruby>募集<rt>ぼしゅう</rt></ruby>する。`,
+        conn: `V辞書形・N ＋ にあたって / にあたり`,
+        note: `「新しい大きな事柄に向かうとき（前向き・準備）」。「お別れに際し」など後ろ向きには使いにくい。`
+      },
+      {
+        id: 136, ch: `TRY 14課`, cat: `scope`, type: `cloze`,
+        tags: [`社説`, `硬め`, `追加`],
+        grammar: `〜に加えて`,
+        front: `<ruby>交通<rt>こうつう</rt></ruby><ruby>網<rt>もう</rt></ruby>の<ruby>整備<rt>せいび</rt></ruby><span class="blank">[ ＿＿ ]</span>、<ruby>宿泊<rt>しゅくはく</rt></ruby><ruby>施設<rt>しせつ</rt></ruby>も充実させる必要がある。`,
+        back: `<ruby>交通<rt>こうつう</rt></ruby><ruby>網<rt>もう</rt></ruby>の<ruby>整備<rt>せいび</rt></ruby><strong class="ans">に加えて</strong>、<ruby>宿泊<rt>しゅくはく</rt></ruby><ruby>施設<rt>しせつ</rt></ruby>も充実させる必要がある。`,
+        conn: `N ＋ に加えて`,
+        note: `「AにさらにBをプラスして」という硬めの書き言葉。`
+      },
+      {
+        id: 137, ch: `TRY 14課`, cat: `contrast`, type: `cloze`,
+        tags: [`社説`, `譲歩`],
+        grammar: `〜としても`,
+        front: `たとえ<ruby>一時的<rt>いちじてき</rt></ruby>に<ruby>観光<rt>かんこう</rt></ruby>客が<ruby>増<rt>ふ</rt></ruby>えた<span class="blank">[ ＿＿ ]</span>、<ruby>長期<rt>ちょうき</rt></ruby>的な利益にはならない。`,
+        back: `たとえ<ruby>一時的<rt>いちじてき</rt></ruby>に<ruby>観光<rt>かんこう</rt></ruby>客が<ruby>増<rt>ふ</rt></ruby>えた<strong class="ans">としても</strong>、<ruby>長期<rt>ちょうき</rt></ruby>的な利益にはならない。`,
+        conn: `普通体 ＋ としても`,
+        note: `「仮に〜だと考えても（結局はそうならない）」という仮定の逆接。`
+      },
+      {
+        id: 138, ch: `TRY 14課`, cat: `target`, type: `cloze`,
+        tags: [`社説`, `硬め`, `根拠`],
+        grammar: `〜に基づいて`,
+        front: `過去の<ruby>調査<rt>ちょうさ</rt></ruby>データ<span class="blank">[ ＿＿ ]</span>、<ruby>新<rt>あたら</rt></ruby>しい<ruby>計画<rt>けいかく</rt></ruby>を立てた。`,
+        back: `過去の<ruby>調査<rt>ちょうさ</rt></ruby>データ<strong class="ans">に基づいて</strong>、<ruby>新<rt>あたら</rt></ruby>しい<ruby>計画<rt>けいかく</rt></ruby>を立てた。`,
+        conn: `N ＋ に基づいて / に基づく ＋ N`,
+        note: `「〜を土台・根拠・ルールにして作り上げる」を表す硬い表現。`
+      },
+      {
+        id: 139, ch: `TRY 14課`, cat: `contrast`, type: `cloze`,
+        tags: [`社説`, `条件強調`],
+        grammar: `〜てこそ`,
+        front: `地域住民の<ruby>理解<rt>りかい</rt></ruby>があっ<span class="blank">[ ＿＿ ]</span>、<ruby>大会<rt>たいかい</rt></ruby>は<ruby>成功<rt>せいこう</rt></ruby>するのだ。`,
+        back: `地域住民の<ruby>理解<rt>りかい</rt></ruby>があっ<strong class="ans">てこそ</strong>、<ruby>大会<rt>たいかい</rt></ruby>は<ruby>成功<rt>せいこう</rt></ruby>するのだ。`,
+        conn: `Vて形 ＋ こそ（Nであってこそ）`,
+        note: `「〜という条件を満たして初めて本当の価値や結果が生まれる」の強調。`
+      },
+      // Notebook Saved Notes (2課〜7課 補足)
+      {
+        id: 140, ch: `ノート 2課`, cat: `time`, type: `cloze`,
+        tags: [`進行中`, `予定外`],
+        grammar: `〜最中だ`,
+        front: `<ruby>会議<rt>かいぎ</rt></ruby>の<span class="blank">[ ＿＿ ]</span>に、突然<ruby>火災<rt>かさい</rt></ruby><ruby>報知器<rt>ほうちき</rt></ruby>が鳴り出した。`,
+        back: `<ruby>会議<rt>かいぎ</rt></ruby>の<strong class="ans"><ruby>最中<rt>さいちゅう</rt></ruby></strong>に、突然<ruby>火災<rt>かさい</rt></ruby><ruby>報知器<rt>ほうちき</rt></ruby>が鳴り出した。`,
+        conn: `Nの / Vている ＋ 最中だ（最中に）`,
+        note: `ちょうど動作の真っ最中。「〜最中に」の後には邪魔する予定外のできごとが多い。`
+      },
+      {
+        id: 141, ch: `ノート 2課`, cat: `time`, type: `cloze`,
+        tags: [`期限`, `意志動作`],
+        grammar: `〜うちに`,
+        front: `<ruby>料理<rt>りょうり</rt></ruby>が<ruby>冷<rt>さ</rt></ruby>めない<span class="blank">[ ＿＿ ]</span>、早く食べましょう。`,
+        back: `<ruby>料理<rt>りょうり</rt></ruby>が<ruby>冷<rt>さ</rt></ruby>めない<strong class="ans">うちに</strong>、早く食べましょう。`,
+        conn: `Nの / Vている・ない / イA / ナAな ＋ うちに`,
+        note: `状態が変わると難しくなるから「その前に〜してしまう」。後件に意志動詞が来る。`
+      },
+      {
+        id: 142, ch: `ノート 2課`, cat: `time`, type: `cloze`,
+        tags: [`硬め`, `直前`],
+        grammar: `〜(よ)うとしている`,
+        front: `ちょうど<ruby>桜<rt>さくら</rt></ruby>の<ruby>つぼみ<rt>つぼみ</rt></ruby>が<ruby>開<rt>ひら</rt></ruby><span class="blank">[ ＿＿ ]</span>いるところだ。`,
+        back: `ちょうど<ruby>桜<rt>さくら</rt></ruby>の<ruby>つぼみ<rt>つぼみ</rt></ruby>が<ruby>開<rt>ひら</rt></ruby><strong class="ans">こうとして</strong>いるところだ。`,
+        conn: `V意向形 ＋ としている`,
+        note: `始まる・落ちるなど瞬間的変化の少し前「もうすぐその変化が起きる」を表す。`
+      },
+      {
+        id: 143, ch: `ノート 3課`, cat: `time`, type: `cloze`,
+        tags: [`経験後`, `新発見`],
+        grammar: `〜てはじめて`,
+        front: `病気になっ<span class="blank">[ ＿＿ ]</span>、<ruby>健康<rt>けんこう</rt></ruby>のありがたさに気づいた。`,
+        back: `病気になっ<strong class="ans">てはじめて</strong>、<ruby>健康<rt>けんこう</rt></ruby>のありがたさに気づいた。`,
+        conn: `Vて形 ＋ はじめて`,
+        note: `「〜を経験した後で、今までになかったことが起こる・気づく」を表す。`
+      },
+      {
+        id: 144, ch: `ノート 3課`, cat: `time`, type: `cloze`,
+        tags: [`前提条件`, `否定`],
+        grammar: `〜てからでないと`,
+        front: `<ruby>責任者<rt>せきにんしゃ</rt></ruby>の<ruby>許可<rt>きょか</rt></ruby>をもらっ<span class="blank">[ ＿＿ ]</span>、資料を持ち出せません。`,
+        back: `<ruby>責任者<rt>せきにんしゃ</rt></ruby>の<ruby>許可<rt>きょか</rt></ruby>をもらっ<strong class="ans">てからでないと</strong>、資料を持ち出せません。`,
+        conn: `Vて形 ＋ からでないと / からでなければ`,
+        note: `「〜した後でなければ実現しない」。後件には必ず否定的な意味の文が来る。`
+      },
+      {
+        id: 145, ch: `ノート 4課`, cat: `scope`, type: `cloze`,
+        tags: [`例示`, `マイナス評価`],
+        grammar: `〜からして`,
+        front: `この店は、<ruby>店員<rt>てんいん</rt></ruby>の<ruby>態度<rt>たいど</rt></ruby><span class="blank">[ ＿＿ ]</span>よくないのだから、料理も期待できない。`,
+        back: `この店は、<ruby>店員<rt>てんいん</rt></ruby>の<ruby>態度<rt>たいど</rt></ruby><strong class="ans">からして</strong>よくないのだから、料理も期待できない。`,
+        conn: `N ＋ からして`,
+        note: `小さな1つの例を取り上げ「それだけでもう全体もそうだ」とマイナス評価しやすい。`
+      },
+      {
+        id: 146, ch: `ノート 4課`, cat: `target`, type: `cloze`,
+        tags: [`手段・期間`],
+        grammar: `〜を通じて・〜を通して`,
+        front: `<ruby>友人<rt>ゆうじん</rt></ruby><span class="blank">[ ＿＿ ]</span>、<ruby>日本<rt>にほん</rt></ruby>の<ruby>文化<rt>ぶんか</rt></ruby>を深く知ることができた。`,
+        back: `<ruby>友人<rt>ゆうじん</rt></ruby><strong class="ans">を通じて（通して）</strong>、<ruby>日本<rt>にほん</rt></ruby>の<ruby>文化<rt>ぶんか</rt></ruby>を深く知ることができた。`,
+        conn: `N ＋ を通じて / を通して`,
+        note: `①間に入る人・ものを手段にする、②「一年を通じて」のように全期間の意がある。`
+      },
+      {
+        id: 147, ch: `ノート 5課`, cat: `scope`, type: `cloze`,
+        tags: [`情報範囲`],
+        grammar: `〜限りでは`,
+        front: `私が調べた<span class="blank">[ ＿＿ ]</span>、そのような事実は見つかりませんでした。`,
+        back: `私が調べた<strong class="ans"><ruby>限<rt>かぎ</rt></ruby>りでは</strong>、そのような事実は見つかりませんでした。`,
+        conn: `Nの / V辞書・た・ている ＋ 限りでは`,
+        note: `見る・聞く・調査など情報源を限定し「その範囲内で言えることは〜」と述べる。`
+      },
+      {
+        id: 148, ch: `ノート 6課`, cat: `scope`, type: `cloze`,
+        tags: [`累加`, `意外`],
+        grammar: `〜ばかりか`,
+        front: `彼は<ruby>漢字<rt>かんじ</rt></ruby><span class="blank">[ ＿＿ ]</span>、日本の<ruby>歴史<rt>れきし</rt></ruby>までよく知っている。`,
+        back: `彼は<ruby>漢字<rt>かんじ</rt></ruby><strong class="ans">ばかりか</strong>、日本の<ruby>歴史<rt>れきし</rt></ruby>までよく知っている。`,
+        conn: `N・普通体 ＋ ばかりか`,
+        note: `「〜だけでも十分なのに、さらに意外なほかのことも加わる」。働きかけ文は来ない。`
+      },
+      {
+        id: 149, ch: `ノート 7課`, cat: `target`, type: `cloze`,
+        tags: [`対象・対比`],
+        grammar: `〜に対して`,
+        front: `兄が<ruby>外向的<rt>がいこうてき</rt></ruby>なの<span class="blank">[ ＿＿ ]</span>、弟はとても静かだ。`,
+        back: `兄が<ruby>外向的<rt>がいこうてき</rt></ruby>なの<strong class="ans">に対して</strong>、弟はとても静かだ。`,
+        conn: `N ＋ に対して / 普通体(ナAな・Nな)＋の ＋ に対して`,
+        note: `①対象への態度・行為、②2つのものの明確な対比（「〜のに対して」の形）。`
+      }
+    ];
+
+    // App State
+    const appState = {
+      activeCat: `all`,
+      deckOrder: [],
+      cursor: 0,
+      isBack: false,
+      masteredIds: [],
+      leechIds: [],
+      showRuby: true
+    };
+
+    const cardMap = {};
+    for (let i = 0; i < CARDS.length; i++) {
+      cardMap[CARDS[i].id] = CARDS[i];
+    }
+
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = copy[i];
+        copy[i] = copy[j];
+        copy[j] = tmp;
+      }
+      return copy;
+    }
+
+    function getIdsForCategory(catId) {
+      if (catId === `all`) {
+        return CARDS.map(function (c) { return c.id; });
+      }
+      if (catId === `leech`) {
+        return appState.leechIds.slice();
+      }
+      return CARDS.filter(function (c) { return c.cat === catId; }).map(function (c) { return c.id; });
+    }
+
+    function buildDeck(catId, doShuffle) {
+      const ids = getIdsForCategory(catId);
+      appState.deckOrder = doShuffle ? shuffleArray(ids) : ids;
+      appState.cursor = 0;
+      appState.isBack = false;
+    }
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState({
+            activeCat: appState.activeCat,
+            deckOrder: appState.deckOrder,
+            cursor: appState.cursor,
+            masteredIds: appState.masteredIds,
+            leechIds: appState.leechIds,
+            showRuby: appState.showRuby
+          });
+        } catch (err) {
+          // Ignore transient host errors
+        }
+      }
+    }
+
+    function renderTabs() {
+      const tabBar = document.getElementById(`tab-bar`);
+      if (!tabBar) return;
+      tabBar.innerHTML = ``;
+
+      for (let i = 0; i < CATEGORIES.length; i++) {
+        const cat = CATEGORIES[i];
+        const count = getIdsForCategory(cat.id).length;
+        const btn = document.createElement(`button`);
+        btn.type = `button`;
+        btn.className = `tab-btn`;
+        btn.setAttribute(`role`, `tab`);
+        btn.setAttribute(`aria-selected`, appState.activeCat === cat.id ? `true` : `false`);
+        btn.onclick = (function (cid) {
+          return function () { selectCategory(cid); };
+        })(cat.id);
+        btn.innerHTML = `<span>${cat.label}</span><span class="tab-count">${count}</span>`;
+        tabBar.appendChild(btn);
+      }
+    }
+
+    function renderStats() {
+      const total = CARDS.length;
+      const mastered = appState.masteredIds.length;
+      const leech = appState.leechIds.length;
+
+      const elMastered = document.getElementById(`stat-mastered`);
+      const elTotal = document.getElementById(`stat-total`);
+      const elLeech = document.getElementById(`stat-leech`);
+      const elFill = document.getElementById(`mastery-fill`);
+
+      if (elMastered) elMastered.textContent = String(mastered);
+      if (elTotal) elTotal.textContent = String(total);
+      if (elLeech) elLeech.textContent = String(leech);
+      if (elFill) {
+        const pct = total > 0 ? Math.round((mastered / total) * 100) : 0;
+        elFill.style.width = `${pct}%`;
+      }
+
+      const catGrid = document.getElementById(`cat-stats-grid`);
+      if (!catGrid) return;
+      catGrid.innerHTML = ``;
+      for (let i = 0; i < CATEGORIES.length; i++) {
+        const cat = CATEGORIES[i];
+        if (cat.id === `all` || cat.id === `leech`) continue;
+        const ids = getIdsForCategory(cat.id);
+        const done = ids.filter(function (id) { return appState.masteredIds.indexOf(id) !== -1; }).length;
+        const pct = ids.length > 0 ? Math.round((done / ids.length) * 100) : 0;
+        const item = document.createElement(`div`);
+        item.className = `cat-stat-item`;
+        item.innerHTML = `
+          <div class="cat-stat-head">
+            <span>${cat.label}</span>
+            <span class="cat-stat-num">${done} / ${ids.length}</span>
+          </div>
+          <div class="cat-stat-bar">
+            <div class="cat-stat-fill" style="width: ${pct}%;"></div>
+          </div>
+        `;
+        catGrid.appendChild(item);
+      }
+    }
+
+    function renderIndexList() {
+      const listEl = document.getElementById(`index-list`);
+      const inputEl = document.getElementById(`search-grammar`);
+      if (!listEl) return;
+
+      const query = inputEl ? inputEl.value.trim().toLowerCase() : ``;
+      listEl.innerHTML = ``;
+
+      const filtered = CARDS.filter(function (c) {
+        if (!query) return true;
+        return c.grammar.toLowerCase().indexOf(query) !== -1 ||
+          c.ch.toLowerCase().indexOf(query) !== -1 ||
+          c.note.toLowerCase().indexOf(query) !== -1;
+      });
+
+      for (let i = 0; i < filtered.length; i++) {
+        const card = filtered[i];
+        const isMastered = appState.masteredIds.indexOf(card.id) !== -1;
+        const isLeech = appState.leechIds.indexOf(card.id) !== -1;
+
+        const btn = document.createElement(`button`);
+        btn.type = `button`;
+        btn.className = `index-item${isMastered ? ` is-mastered` : ``}${isLeech ? ` is-leech` : ``}`;
+        btn.onclick = (function (cid) {
+          return function () { jumpToCard(cid); };
+        })(card.id);
+
+        let statusText = card.ch;
+        if (isLeech) statusText = `★要復習`;
+        else if (isMastered) statusText = `✓済`;
+
+        btn.innerHTML = `
+          <span class="index-item-title">#${String(card.id).padStart(3, `0`)} ${card.grammar}</span>
+          <span class="index-item-badge">${statusText}</span>
+        `;
+        listEl.appendChild(btn);
+      }
+    }
+
+    function renderCard() {
+      const container = document.getElementById(`card-container`);
+      const emptyEl = document.getElementById(`empty-state`);
+      const rowFront = document.getElementById(`action-row-front`);
+      const rowBack = document.getElementById(`action-row-back`);
+      const cardBody = document.getElementById(`card-body`);
+      const cardIndex = document.getElementById(`card-index`);
+      const sourceLabel = document.getElementById(`card-source-label`);
+      const tapCue = document.getElementById(`tap-cue-text`);
+      const leechBtn = document.getElementById(`btn-leech-flag`);
+      const speechBtn = document.getElementById(`btn-speech`);
+
+      if (!container || !emptyEl || !rowFront || !rowBack || !cardBody) return;
+
+      if (appState.deckOrder.length === 0) {
+        container.classList.add(`hidden`);
+        rowFront.classList.add(`hidden`);
+        rowBack.classList.add(`hidden`);
+        emptyEl.classList.remove(`hidden`);
+        return;
+      }
+
+      emptyEl.classList.add(`hidden`);
+      container.classList.remove(`hidden`);
+
+      if (appState.cursor >= appState.deckOrder.length) appState.cursor = 0;
+      if (appState.cursor < 0) appState.cursor = appState.deckOrder.length - 1;
+
+      const cardId = appState.deckOrder[appState.cursor];
+      const card = cardMap[cardId];
+      if (!card) return;
+
+      const isLeech = appState.leechIds.indexOf(card.id) !== -1;
+      const isMastered = appState.masteredIds.indexOf(card.id) !== -1;
+
+      if (cardIndex) {
+        const pos = String(appState.cursor + 1).padStart(2, `0`);
+        const total = String(appState.deckOrder.length).padStart(2, `0`);
+        cardIndex.textContent = `${pos} / ${total}  (#${String(card.id).padStart(3, `0`)})`;
+      }
+      if (sourceLabel) {
+        sourceLabel.textContent = isMastered ? `${card.ch} ・ 習得済み ✓` : card.ch;
+      }
+      if (leechBtn) {
+        leechBtn.setAttribute(`aria-pressed`, isLeech ? `true` : `false`);
+      }
+
+      const tagsHtml = [
+        `<span class="tag tag-type">${TYPE_LABELS[card.type] || `穴埋め`}</span>`
+      ].concat(card.tags.map(function (t) {
+        return `<span class="tag">${t}</span>`;
+      })).concat(isLeech ? [`<span class="tag tag-leech">要復習</span>`] : []).join(``);
+
+      if (!appState.isBack) {
+        container.classList.remove(`is-back`);
+        container.setAttribute(`aria-label`, `表面：タップして解答を見る`);
+        rowFront.classList.remove(`hidden`);
+        rowBack.classList.add(`hidden`);
+        if (tapCue) tapCue.textContent = `タップしてめくる ↻`;
+        if (speechBtn) speechBtn.classList.add(`hidden`);
+
+        cardBody.innerHTML = `
+          <div class="tag-row reveal-anim">${tagsHtml}</div>
+          <p class="prompt-sentence reveal-anim">${card.front}</p>
+        `;
+      } else {
+        container.classList.add(`is-back`);
+        container.setAttribute(`aria-label`, `裏面：解答と解説`);
+        rowFront.classList.add(`hidden`);
+        rowBack.classList.remove(`hidden`);
+        if (tapCue) tapCue.textContent = `文型：${card.grammar}`;
+        if (speechBtn) {
+          if (`speechSynthesis` in window) speechBtn.classList.remove(`hidden`);
+          else speechBtn.classList.add(`hidden`);
+        }
+
+        cardBody.innerHTML = `
+          <div class="back-block-answer reveal-anim">
+            <p class="prompt-sentence">${card.back}</p>
+          </div>
+          <div class="back-rules reveal-anim">
+            <p class="rule-line">
+              <span class="rule-badge">接続</span>
+              <span class="rule-text">${card.conn}</span>
+            </p>
+            <p class="rule-line">
+              <span class="rule-badge core">核心</span>
+              <span class="rule-text">${card.note}</span>
+            </p>
+          </div>
+        `;
+      }
+    }
+
+    function applyRubyMode() {
+      const btn = document.getElementById(`btn-ruby`);
+      if (appState.showRuby) {
+        document.body.classList.remove(`hide-ruby`);
+      } else {
+        document.body.classList.add(`hide-ruby`);
+      }
+      if (btn) {
+        btn.setAttribute(`aria-pressed`, appState.showRuby ? `true` : `false`);
+      }
+    }
+
+    function toggleRuby() {
+      appState.showRuby = !appState.showRuby;
+      applyRubyMode();
+      persistState();
+    }
+
+    function selectCategory(catId) {
+      appState.activeCat = catId;
+      buildDeck(catId, catId === `all`);
+      renderTabs();
+      renderCard();
+      persistState();
+    }
+
+    function reshuffleCurrentDeck() {
+      if (appState.deckOrder.length <= 1) return;
+      appState.deckOrder = shuffleArray(appState.deckOrder);
+      appState.cursor = 0;
+      appState.isBack = false;
+      renderCard();
+      persistState();
+    }
+
+    function handleCardTap(event) {
+      const target = event.target;
+      if (target && target.closest && target.closest(`button`)) {
+        return;
+      }
+      if (!appState.isBack) {
+        flipToBack();
+      }
+    }
+
+    function handleCardKey(event) {
+      if (event.key === ` ` || event.key === `Enter`) {
+        const target = event.target;
+        if (target && target.tagName === `BUTTON`) return;
+        event.preventDefault();
+        if (!appState.isBack) flipToBack();
+        else flipToFront();
+      } else if (event.key === `ArrowRight`) {
+        event.preventDefault();
+        nextCard();
+      } else if (event.key === `ArrowLeft`) {
+        event.preventDefault();
+        prevCard();
+      }
+    }
+
+    function flipToBack() {
+      if (appState.deckOrder.length === 0) return;
+      appState.isBack = true;
+      renderCard();
+    }
+
+    function flipToFront() {
+      if (appState.deckOrder.length === 0) return;
+      appState.isBack = false;
+      renderCard();
+    }
+
+    function nextCard() {
+      if (appState.deckOrder.length === 0) return;
+      appState.cursor = (appState.cursor + 1) % appState.deckOrder.length;
+      appState.isBack = false;
+      renderCard();
+      persistState();
+    }
+
+    function prevCard() {
+      if (appState.deckOrder.length === 0) return;
+      appState.cursor = (appState.cursor - 1 + appState.deckOrder.length) % appState.deckOrder.length;
+      appState.isBack = false;
+      renderCard();
+      persistState();
+    }
+
+    function toggleLeechFlag(event) {
+      if (event) event.stopPropagation();
+      if (appState.deckOrder.length === 0) return;
+      const cardId = appState.deckOrder[appState.cursor];
+      const idx = appState.leechIds.indexOf(cardId);
+      if (idx === -1) {
+        appState.leechIds.push(cardId);
+      } else {
+        appState.leechIds.splice(idx, 1);
+        if (appState.activeCat === `leech`) {
+          buildDeck(`leech`, false);
+        }
+      }
+      renderTabs();
+      renderStats();
+      renderIndexList();
+      renderCard();
+      persistState();
+    }
+
+    function markCard(status) {
+      if (appState.deckOrder.length === 0) return;
+      const cardId = appState.deckOrder[appState.cursor];
+
+      if (status === `mastered`) {
+        if (appState.masteredIds.indexOf(cardId) === -1) {
+          appState.masteredIds.push(cardId);
+        }
+        const lIdx = appState.leechIds.indexOf(cardId);
+        if (lIdx !== -1) {
+          appState.leechIds.splice(lIdx, 1);
+        }
+        if (appState.activeCat === `leech`) {
+          buildDeck(`leech`, false);
+        } else {
+          appState.cursor = (appState.cursor + 1) % appState.deckOrder.length;
+        }
+      } else if (status === `leech`) {
+        if (appState.leechIds.indexOf(cardId) === -1) {
+          appState.leechIds.push(cardId);
+        }
+        const mIdx = appState.masteredIds.indexOf(cardId);
+        if (mIdx !== -1) {
+          appState.masteredIds.splice(mIdx, 1);
+        }
+        appState.cursor = (appState.cursor + 1) % appState.deckOrder.length;
+      }
+
+      appState.isBack = false;
+      renderTabs();
+      renderStats();
+      renderIndexList();
+      renderCard();
+      persistState();
+    }
+
+    function jumpToCard(cardId) {
+      const card = cardMap[cardId];
+      if (!card) return;
+      appState.activeCat = card.cat;
+      buildDeck(card.cat, false);
+      const pos = appState.deckOrder.indexOf(cardId);
+      appState.cursor = pos !== -1 ? pos : 0;
+      appState.isBack = false;
+      renderTabs();
+      renderCard();
+      persistState();
+      const stage = document.getElementById(`card-container`);
+      if (stage && stage.scrollIntoView) {
+        stage.scrollIntoView({ behavior: `smooth`, block: `center` });
+      }
+    }
+
+    function speakCard(event) {
+      if (event) event.stopPropagation();
+      if (!(`speechSynthesis` in window)) return;
+      if (appState.deckOrder.length === 0) return;
+      const card = cardMap[appState.deckOrder[appState.cursor]];
+      if (!card) return;
+
+      const clean = card.back
+        .replace(/<rt>.*?<\/rt>/g, ``)
+        .replace(/<[^>]+>/g, ``)
+        .replace(/\s+/g, ``);
+
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(clean);
+        utter.lang = `ja-JP`;
+        utter.rate = 0.95;
+        window.speechSynthesis.speak(utter);
+      } catch (err) {
+        // Ignore speech errors in restricted environments
+      }
+    }
+
+    function resetProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `もう一度押すとリセット`;
+        setTimeout(function () {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `進捗をリセット`;
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `進捗をリセット`;
+      appState.masteredIds = [];
+      appState.leechIds = [];
+      appState.activeCat = `all`;
+      buildDeck(`all`, true);
+      renderTabs();
+      renderStats();
+      renderIndexList();
+      renderCard();
+      persistState();
+    }
+
+    async function initApp() {
+      let saved = null;
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          saved = await window.notebookAppApi.getAppState();
+        } catch (err) {
+          saved = null;
+        }
+      }
+
+      if (saved && typeof saved === `object`) {
+        if (typeof saved.activeCat === `string`) appState.activeCat = saved.activeCat;
+        if (Array.isArray(saved.masteredIds)) {
+          appState.masteredIds = saved.masteredIds.filter(function (id) { return Boolean(cardMap[id]); });
+        }
+        if (Array.isArray(saved.leechIds)) {
+          appState.leechIds = saved.leechIds.filter(function (id) { return Boolean(cardMap[id]); });
+        }
+        if (typeof saved.showRuby === `boolean`) appState.showRuby = saved.showRuby;
+
+        if (Array.isArray(saved.deckOrder) && saved.deckOrder.length > 0) {
+          const validOrder = saved.deckOrder.filter(function (id) { return Boolean(cardMap[id]); });
+          if (validOrder.length > 0) {
+            appState.deckOrder = validOrder;
+            appState.cursor = typeof saved.cursor === `number` ? saved.cursor : 0;
+          } else {
+            buildDeck(appState.activeCat, appState.activeCat === `all`);
+          }
+        } else {
+          buildDeck(appState.activeCat, appState.activeCat === `all`);
+        }
+      } else {
+        buildDeck(`all`, true);
+      }
+
+      applyRubyMode();
+      renderTabs();
+      renderStats();
+      renderIndexList();
+      renderCard();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
