@@ -4,79 +4,75 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="artifact-type" content="tool">
-  <meta name="design-style" content="handbook">
-  <title>JLPT N2 文法 模擬問題</title>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800&family=Public+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <meta name="design-style" content="vitals">
+  <title>JLPT N2 文法 模擬問題①</title>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=Figtree:wght@300..900&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
       color-scheme: light;
 
-      /* Page and surfaces (Handbook) */
+      /* Page and surfaces (Vitals) */
       --background: #ffffff;
-      --surface-container-low: #f3f2f1;
-      --surface-container: #e8e7e5;
-      --surface-container-high: #dbdad9;
+      --surface-container-low: #f1f7f8;
+      --surface-container: #e3f1f3;
+      --surface-container-high: #d5e9ec;
 
-      /* Ink */
-      --on-surface: #0b0c0c;
-      --on-surface-variant: #505a5f;
+      /* Text */
+      --on-surface: #1b2b33;
+      --on-surface-variant: #46585f;
 
       /* Rules */
-      --outline: #0b0c0c;
-      --outline-variant: #b1b4b6;
+      --outline: #7b9198;
+      --outline-variant: #d5e3e5;
 
       /* Accents */
-      --primary: #162e51;
+      --primary: #0f7c8a;
       --on-primary: #ffffff;
-      --primary-container: #d2e2f1;
-      --on-primary-container: #0c2d4a;
-      --secondary: #4c2c92;
-      --tertiary: #1a569e;
-      --error: #d4351c;
+      --primary-container: #e3f1f3;
+      --on-primary-container: #0a5560;
+      --secondary: #1d5e3a;
+      --tertiary: #2e7d4f;
+      --error: #b3261e;
       --on-error: #ffffff;
 
       /* Data series */
-      --data-1: #1a569e;
-      --data-2: #c75a0a;
-      --data-3: #28a197;
-      --data-4: #4c2c92;
-      --data-context: #b1b4b6;
-
-      /* Semantic */
-      --positive: #00703c;
-      --positive-container: #e6f4ec;
-      --error-container: #fdeae7;
-      --warning: #944b00;
-      --focus: #162e51;
+      --data-1: #0f7c8a;
+      --data-2: #2e7d4f;
+      --data-3: #b86e00;
+      --data-4: #5c5fb0;
+      --data-context: #b8c7ca;
 
       /* Fonts */
-      --font-headline: 'Noto Sans JP', 'Public Sans', sans-serif;
-      --font-body: 'Noto Sans JP', 'Public Sans', sans-serif;
-      --font-label: 'Noto Sans JP', 'Public Sans', sans-serif;
+      --font-headline: 'Noto Sans JP', 'Figtree', sans-serif;
+      --font-body: 'Noto Sans JP', 'Atkinson Hyperlegible', sans-serif;
+      --font-label: 'Noto Sans JP', 'Figtree', sans-serif;
 
       /* Shape */
-      --rounded: 0;
-      --rounded-lg: 0;
-      --rounded-full: 0;
+      --rounded: 0.625rem;
+      --rounded-lg: 0.875rem;
+      --rounded-full: 9999px;
 
       /* Style effects */
-      --top-index-rule: 6px solid var(--primary);
-      --inset-rule: 5px solid var(--tertiary);
-      --inset-rule-positive: 5px solid var(--positive);
-      --inset-rule-error: 5px solid var(--error);
-      --button-ground: 0 2px 0 var(--on-surface);
-      --button-ground-secondary: 0 2px 0 var(--outline-variant);
-      --focus-yellow: #ffdd00;
-      --focus-ring: 3px solid var(--focus-yellow);
-      --focus-bar: inset 0 0 0 2px var(--on-surface);
+      --top-bar: 6px solid var(--primary);
+      --status-bar-width: 4px;
+      --card-border: 1px solid var(--outline-variant);
+      --card-lift: 0 1px 2px rgb(27 43 51 / 0.05), 0 6px 16px rgb(27 43 51 / 0.05);
+
+      /* Shared semantic & state tokens */
+      --positive: #2e7d4f;
+      --positive-container: #e6f3eb;
+      --warning: #b86e00;
+      --warning-container: #fdf3e1;
+      --error-container: #fbeae9;
+      --star-bg: #eef6f7;
+      --focus: #0f7c8a;
 
       /* Type scale (Focused Tool) */
-      --display-size: clamp(1.5rem, 1.25rem + 1vw, 2rem);
-      --headline-size: clamp(1.2rem, 1.08rem + 0.45vw, 1.45rem);
-      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
-      --body-size: clamp(1rem, 0.95rem + 0.2vw, 1.0625rem);
-      --label-size: 0.75rem;
-      --timer-size: clamp(2rem, 1.65rem + 1.4vw, 2.625rem);
+      --display-size: clamp(1.5rem, 1.3rem + 0.8vw, 1.875rem);
+      --headline-size: clamp(1.125rem, 1.05rem + 0.35vw, 1.35rem);
+      --subhead-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+      --body-size: clamp(0.95rem, 0.92rem + 0.15vw, 1.025rem);
+      --label-size: 0.78rem;
 
       /* Spacing scale (4pt base) */
       --space-xs: 0.25rem;
@@ -85,12 +81,14 @@
       --space-lg: 1.5rem;
       --space-xl: 2.5rem;
       --space-2xl: 4rem;
+      --space-3xl: 6rem;
 
       /* Motion */
       --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
       --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
       --dur-micro: 120ms;
       --dur-short: 220ms;
+      --dur-long: 420ms;
     }
 
     /* Base reset */
@@ -99,708 +97,753 @@
       overflow-x: clip;
       margin: 0;
       padding: 0;
-      background: var(--background);
+      background-color: var(--surface-container-low);
       color: var(--on-surface);
       font-family: var(--font-body);
       font-size: var(--body-size);
-      line-height: 1.65;
+      line-height: 1.7;
       -webkit-tap-highlight-color: transparent;
     }
     header { position: static !important; }
     button, input, select, textarea { font-family: inherit; }
 
-    .page-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      gap: var(--space-lg);
-      padding: var(--space-md) var(--space-md) var(--space-2xl);
-      max-width: 720px;
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Fixed top dock: timer + section tabs always visible */
+    .exam-dock {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      background-color: var(--background);
+      border-top: var(--top-bar);
+      border-bottom: 1px solid var(--outline-variant);
+      box-shadow: var(--card-lift);
+    }
+
+    .exam-dock-inner {
+      max-width: 760px;
       margin: 0 auto;
-      overflow: hidden;
-    }
-    .page-grid * { min-width: 0; }
-
-    /* Focus rings (Handbook yellow focus) */
-    button:focus-visible, a:focus-visible {
-      outline: var(--focus-ring);
-      outline-offset: 0;
-      box-shadow: var(--focus-bar);
+      padding: var(--space-sm) var(--space-md) 0;
     }
 
-    /* Ruby styling */
-    ruby {
-      ruby-align: center;
-    }
-    rt {
-      font-size: 0.62em;
-      font-weight: 400;
-      color: var(--on-surface-variant);
-      letter-spacing: 0;
-    }
-
-    /* Header & Timer */
-    .exam-header {
-      border-top: var(--top-index-rule);
-      padding-top: var(--space-md);
-      border-bottom: 1px solid var(--on-surface);
-      padding-bottom: var(--space-md);
-    }
-    .header-top-row {
+    .dock-top-row {
       display: flex;
-      flex-wrap: wrap;
+      align-items: center;
       justify-content: space-between;
-      align-items: flex-end;
-      gap: var(--space-md);
-    }
-    .title-block {
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-xs);
-    }
-    .exam-title {
-      margin: 0;
-      font-family: var(--font-headline);
-      font-size: var(--display-size);
-      font-weight: 800;
-      line-height: 1.15;
-      letter-spacing: 0;
-      color: var(--on-surface);
-    }
-    .exam-meta-line {
-      font-size: 0.875rem;
-      color: var(--on-surface-variant);
-      font-weight: 400;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-xs);
     }
 
-    /* Timer Panel */
-    .timer-block {
+    .dock-brand {
       display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: var(--space-xs);
-    }
-    .timer-row {
-      display: inline-flex;
       align-items: center;
       gap: var(--space-sm);
-      background: var(--surface-container-low);
-      border-left: var(--inset-rule);
-      padding: var(--space-xs) var(--space-md);
+      min-width: 0;
     }
-    .timer-digits {
-      font-family: 'Public Sans', var(--font-label);
-      font-size: var(--timer-size);
+
+    .dock-title {
+      font-family: var(--font-headline);
       font-weight: 800;
-      line-height: 1.05;
-      font-variant-numeric: tabular-nums;
-      color: var(--primary);
-      letter-spacing: -0.02em;
+      font-size: var(--subhead-size);
+      color: var(--on-surface);
+      white-space: nowrap;
+      margin: 0;
     }
-    .timer-toggle-btn {
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      font-variant-numeric: tabular-nums;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      white-space: nowrap;
+    }
+    .chip[data-status="ok"] {
+      background-color: var(--positive-container);
+      color: var(--secondary);
+    }
+    .chip[data-status="alert"] {
+      background-color: var(--error-container);
+      color: var(--error);
+    }
+
+    .timer-cluster {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+      flex-shrink: 0;
+    }
+
+    .timer-readout {
+      display: inline-flex;
+      align-items: baseline;
+      gap: var(--space-xs);
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+    }
+    .timer-readout.is-overtime {
+      background-color: var(--error-container);
+      border-color: var(--error);
+    }
+
+    .timer-digits {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: clamp(1.375rem, 1.2rem + 1vw, 1.75rem);
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+    .timer-readout.is-overtime .timer-digits {
+      color: var(--error);
+    }
+
+    .timer-sub {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+    .timer-readout.is-overtime .timer-sub {
+      color: var(--error);
+    }
+
+    .icon-btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      min-width: 2.75rem;
-      min-height: 2.75rem;
+      min-width: 44px;
+      min-height: 44px;
       padding: var(--space-xs);
-      background: var(--background);
-      color: var(--on-surface);
+      background-color: var(--background);
+      color: var(--primary);
       border: 1px solid var(--outline-variant);
       border-radius: var(--rounded);
       cursor: pointer;
       transition: background-color var(--dur-micro) var(--ease-out);
     }
-    .timer-toggle-btn:hover {
-      background: var(--surface-container);
+    .icon-btn:hover {
+      background-color: var(--surface-container-low);
     }
-    .time-guide {
-      font-size: var(--label-size);
-      color: var(--on-surface-variant);
-      line-height: 1.4;
-      text-align: right;
+    .icon-btn:active {
+      background-color: var(--surface-container);
     }
 
-    /* Compact Section Jump & Progress Strip */
-    .section-nav {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: var(--space-sm);
-      margin-top: var(--space-md);
-    }
-    .section-pill {
+    /* Section switch tabs inside fixed dock */
+    .dock-tabs {
       display: flex;
-      flex-direction: column;
-      align-items: flex-start;
+      align-items: stretch;
       gap: var(--space-xs);
-      min-height: 2.75rem;
-      padding: var(--space-sm) var(--space-sm);
-      background: var(--surface-container-low);
-      border: 1px solid var(--outline-variant);
-      color: var(--on-surface);
-      text-decoration: none;
-      cursor: pointer;
-      text-align: left;
-      transition: background-color var(--dur-micro) var(--ease-out);
-    }
-    .section-pill:hover {
-      background: var(--surface-container);
-    }
-    .section-pill-title {
-      font-size: 0.875rem;
-      font-weight: 700;
-      color: var(--on-surface);
-      line-height: 1.2;
-    }
-    .section-pill-count {
-      font-size: var(--label-size);
-      font-weight: 600;
-      font-variant-numeric: tabular-nums;
-      color: var(--on-surface-variant);
-    }
-    .section-pill.is-complete {
-      background: var(--primary-container);
-      border-color: var(--tertiary);
-    }
-    .section-pill.is-complete .section-pill-count {
-      color: var(--on-primary-container);
+      border-top: 1px solid var(--outline-variant);
+      margin-top: var(--space-xs);
     }
 
-    /* Section Headings */
-    .exam-section {
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-lg);
-      padding-top: var(--space-sm);
-    }
-    .exam-section + .exam-section {
-      border-top: 2px solid var(--on-surface);
-      padding-top: var(--space-xl);
-      margin-top: var(--space-md);
-    }
-    .section-header {
-      display: flex;
-      align-items: center;
-      gap: var(--space-sm);
-    }
-    .step-badge {
+    .dock-tab {
+      flex: 1 1 0;
+      min-width: 0;
+      min-height: 44px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      gap: var(--space-xs);
       padding: var(--space-xs) var(--space-sm);
-      min-height: 2rem;
-      background: var(--primary);
-      color: var(--on-primary);
-      font-weight: 800;
-      font-size: 0.875rem;
-      letter-spacing: 0;
-      flex-shrink: 0;
+      background: transparent;
+      border: none;
+      border-bottom: 3px solid transparent;
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
     }
-    .section-title {
-      margin: 0;
-      font-family: var(--font-headline);
-      font-size: var(--headline-size);
+    .dock-tab:hover {
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+    }
+    .dock-tab.is-active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
       font-weight: 800;
-      line-height: 1.25;
+    }
+
+    .tab-count {
+      font-size: 0.72rem;
+      font-variant-numeric: tabular-nums;
+      padding: 0.1rem 0.4rem;
+      border-radius: var(--rounded-full);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface-variant);
+    }
+    .dock-tab.is-active .tab-count {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .dock-tab.is-done .tab-count {
+      background-color: var(--positive-container);
+      color: var(--secondary);
+    }
+
+    /* Main scrolling area */
+    .exam-main {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 8.5rem var(--space-md) var(--space-2xl);
+    }
+
+    .section-rubric {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      margin-bottom: var(--space-md);
+      background-color: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded);
+      font-weight: 700;
+      font-size: 0.92rem;
       color: var(--on-surface);
     }
 
-    /* Question Block */
-    .question-block {
+    .question-list {
       display: flex;
       flex-direction: column;
       gap: var(--space-md);
-      padding-bottom: var(--space-lg);
-      border-bottom: 1px solid var(--outline-variant);
     }
-    .question-block:last-child {
-      border-bottom: none;
-      padding-bottom: 0;
+
+    /* Question card (Vitals status-card pattern) */
+    .q-card {
+      background-color: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      box-shadow: var(--card-lift);
+      transition: border-color var(--dur-short) var(--ease-out);
     }
-    .question-stem {
+    .q-card.is-answered {
+      border-left-color: var(--primary);
+    }
+    .q-card.is-correct {
+      border-left-color: var(--tertiary);
+    }
+    .q-card.is-wrong {
+      border-left-color: var(--error);
+    }
+
+    .q-header {
       display: flex;
-      align-items: flex-start;
+      align-items: center;
+      justify-content: space-between;
       gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
     }
+
     .q-num {
       display: inline-flex;
       align-items: center;
-      justify-content: center;
-      min-width: 1.875rem;
-      height: 1.875rem;
-      background: var(--surface-container-low);
-      border: 1px solid var(--outline);
-      color: var(--on-surface);
+      gap: var(--space-xs);
+      font-family: var(--font-label);
       font-weight: 800;
-      font-size: 0.875rem;
+      font-size: 0.88rem;
       font-variant-numeric: tabular-nums;
-      flex-shrink: 0;
-      margin-top: 0.25rem;
-    }
-    .q-num.is-answered {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: var(--on-primary);
-    }
-    .q-text {
-      margin: 0;
-      font-size: 1.0625rem;
-      line-height: 2.15;
-      color: var(--on-surface);
-      word-break: break-word;
-    }
-    .dialogue-line {
-      display: block;
-    }
-    .dialogue-line + .dialogue-line {
-      margin-top: var(--space-xs);
-    }
-    .blank-paren {
-      display: inline-block;
-      min-width: 4.5rem;
-      padding: 0 var(--space-xs);
-      margin: 0 var(--space-xs);
-      border-bottom: 2px solid var(--outline);
-      text-align: center;
-      font-weight: 700;
-      color: var(--tertiary);
-      line-height: 1.4;
-      vertical-align: baseline;
-    }
-    .blank-paren.is-filled {
-      background: var(--primary-container);
-      color: var(--on-primary-container);
-      border-bottom-color: var(--primary);
-      padding: 0 var(--space-sm);
+      color: var(--primary);
     }
 
-    /* Options List (問題7 & 問題9) */
+    .q-stem {
+      font-size: 1.05rem;
+      line-height: 2.2;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-md);
+      word-break: normal;
+      overflow-wrap: anywhere;
+    }
+
+    /* Ruby spacing */
+    ruby {
+      ruby-align: center;
+    }
+    rt {
+      font-size: 0.6em;
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      line-height: 1;
+      user-select: none;
+    }
+
+    .blank-inline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 4.5rem;
+      padding: 0 var(--space-sm);
+      margin: 0 var(--space-xs);
+      border-bottom: 2px solid var(--primary);
+      background-color: var(--surface-container-low);
+      border-radius: var(--space-xs);
+      font-weight: 700;
+      color: var(--on-primary-container);
+      line-height: 1.6;
+      vertical-align: baseline;
+    }
+    .blank-inline.is-empty {
+      color: var(--on-surface-variant);
+      font-weight: 500;
+    }
+
+    /* 4-choice option grid (Problem 7 & 9) */
     .options-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: var(--space-sm);
     }
+
     .option-btn {
       display: flex;
       align-items: center;
       gap: var(--space-sm);
       width: 100%;
-      min-height: 3rem;
+      min-height: 48px;
       padding: var(--space-sm) var(--space-md);
-      background: var(--background);
-      color: var(--on-surface);
-      border: 2px solid var(--outline-variant);
-      border-radius: var(--rounded);
       text-align: left;
-      font-size: 1rem;
-      line-height: 1.5;
+      background-color: var(--background);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      font-size: 0.98rem;
+      line-height: 1.85;
       cursor: pointer;
-      transition: background-color var(--dur-micro) var(--ease-out);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
     }
-    .option-btn:hover {
-      background: var(--surface-container-low);
+    .option-btn:hover:not(:disabled) {
+      background-color: var(--surface-container-low);
+      border-color: var(--outline);
     }
     .option-btn.is-selected {
-      background: var(--primary-container);
+      background-color: var(--primary-container);
       border-color: var(--primary);
+      box-shadow: inset 0 0 0 1px var(--primary);
       color: var(--on-primary-container);
       font-weight: 700;
     }
-    .opt-idx {
+    .option-btn.is-correct-choice {
+      background-color: var(--positive-container);
+      border-color: var(--tertiary);
+      box-shadow: inset 0 0 0 1px var(--tertiary);
+      color: var(--secondary);
+      font-weight: 700;
+    }
+    .option-btn.is-wrong-choice {
+      background-color: var(--error-container);
+      border-color: var(--error);
+      box-shadow: inset 0 0 0 1px var(--error);
+      color: var(--error);
+      font-weight: 700;
+    }
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .opt-num {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 1.5rem;
-      height: 1.5rem;
-      border: 1px solid var(--outline-variant);
-      background: var(--surface-container-low);
-      color: var(--on-surface);
-      font-size: 0.8125rem;
-      font-weight: 700;
-      font-variant-numeric: tabular-nums;
       flex-shrink: 0;
+      width: 1.65rem;
+      height: 1.65rem;
+      border-radius: var(--rounded-full);
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.82rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface-variant);
     }
-    .option-btn.is-selected .opt-idx {
-      background: var(--primary);
+    .option-btn.is-selected .opt-num {
+      background-color: var(--primary);
       border-color: var(--primary);
       color: var(--on-primary);
     }
+    .option-btn.is-correct-choice .opt-num {
+      background-color: var(--tertiary);
+      border-color: var(--tertiary);
+      color: var(--on-primary);
+    }
+    .option-btn.is-wrong-choice .opt-num {
+      background-color: var(--error);
+      border-color: var(--error);
+      color: var(--on-error);
+    }
 
-    /* 問題8 (★問題) Interactive Slots */
-    .star-sentence {
-      line-height: 2.4;
-      font-size: 1.0625rem;
+    /* Problem 8: Interactive Star Slots */
+    .star-slots-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+      padding: var(--space-sm);
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
     }
-    .star-slots-inline {
-      display: inline-flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: var(--space-xs);
-      margin: 0 var(--space-xs);
-      vertical-align: middle;
-    }
+
     .star-slot-btn {
-      display: inline-flex;
+      display: flex;
       align-items: center;
-      justify-content: center;
       gap: var(--space-xs);
-      min-width: 4.25rem;
-      min-height: 2.75rem;
+      min-height: 48px;
       padding: var(--space-xs) var(--space-sm);
-      background: var(--surface-container-low);
-      border: 2px dashed var(--outline-variant);
+      background-color: var(--background);
+      border: 1px dashed var(--outline);
       border-radius: var(--rounded);
       color: var(--on-surface-variant);
-      font-size: 0.9375rem;
-      line-height: 1.3;
-      cursor: default;
-      transition: background-color var(--dur-micro) var(--ease-out);
+      font-size: 0.94rem;
+      line-height: 1.9;
+      text-align: left;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
     }
-    .star-slot-btn.is-star {
-      border-style: solid;
-      border-color: var(--tertiary);
-      background: var(--background);
+    .star-slot-btn.is-star-slot {
+      background-color: var(--star-bg);
+      border-color: var(--primary);
+      border-width: 2px;
     }
     .star-slot-btn.is-filled {
       border-style: solid;
-      border-color: var(--outline);
-      background: var(--primary-container);
+      border-color: var(--primary);
+      background-color: var(--primary-container);
       color: var(--on-primary-container);
       font-weight: 700;
-      cursor: pointer;
     }
-    .star-slot-btn.is-star.is-filled {
-      border-color: var(--primary);
-      background: var(--primary);
+    .star-slot-btn.is-star-slot.is-filled {
+      background-color: var(--primary);
       color: var(--on-primary);
     }
-    .star-slot-btn.is-filled:hover {
-      background: var(--surface-container-high);
-      color: var(--on-surface);
-    }
-    .star-slot-btn.is-star.is-filled:hover {
-      background: var(--tertiary);
+    .star-slot-btn.is-star-slot.is-filled rt,
+    .passage-blank-btn.is-filled rt {
       color: var(--on-primary);
     }
-    .star-mark {
-      font-weight: 800;
-      color: var(--tertiary);
-      font-size: 1rem;
-    }
-    .star-slot-btn.is-star.is-filled .star-mark {
-      color: var(--focus-yellow);
-    }
-    .slot-clear-x {
-      font-size: 0.875rem;
-      opacity: 0.75;
-      margin-left: var(--space-xs);
-    }
-    .star-choice-btn.is-placed {
-      background: var(--surface-container-low);
-      border-color: var(--outline-variant);
-      color: var(--on-surface-variant);
-      opacity: 0.42;
+    .star-slot-btn:disabled {
       cursor: default;
     }
 
-    /* 問題9 Passage Box */
-    .passage-panel {
-      background: var(--surface-container-low);
-      border-left: var(--inset-rule);
-      padding: var(--space-md) var(--space-lg);
-      font-size: 1.0625rem;
+    .slot-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      min-width: 1.5rem;
+      height: 1.5rem;
+      padding: 0 var(--space-xs);
+      border-radius: var(--rounded-full);
+      background-color: var(--surface-container);
+      color: var(--on-primary-container);
+      font-size: 0.78rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    .star-slot-btn.is-star-slot .slot-badge {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .star-slot-btn.is-star-slot.is-filled .slot-badge {
+      background-color: var(--background);
+      color: var(--primary);
+    }
+
+    .star-choice-btn.is-placed {
+      background-color: var(--surface-container-low);
+      border-style: dashed;
+      color: var(--on-surface-variant);
+      opacity: 0.72;
+    }
+
+    /* Problem 9 Passage */
+    .passage-card {
+      background-color: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      margin-bottom: var(--space-md);
+      box-shadow: var(--card-lift);
+    }
+    .passage-text {
+      margin: 0;
+      font-size: 1.02rem;
       line-height: 2.25;
       color: var(--on-surface);
     }
-    .passage-panel p {
-      margin: 0;
+    .passage-text p {
+      margin: 0 0 var(--space-sm);
     }
-    .passage-panel p + p {
-      margin-top: var(--space-md);
-      text-indent: 1em;
+    .passage-text p:last-child {
+      margin-bottom: 0;
     }
     .passage-blank-btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      min-width: 2.5rem;
-      min-height: 2rem;
-      padding: 0 var(--space-sm);
+      min-height: 32px;
+      padding: var(--space-xs) var(--space-sm);
       margin: 0 var(--space-xs);
-      background: var(--background);
-      border: 2px solid var(--outline);
-      color: var(--on-surface);
-      font-size: 0.9375rem;
+      border-radius: var(--space-xs);
+      border: 1px solid var(--primary);
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
       font-weight: 700;
-      line-height: 1.3;
+      font-size: 0.92rem;
+      line-height: 1.65;
       cursor: pointer;
       vertical-align: baseline;
     }
     .passage-blank-btn.is-filled {
-      background: var(--primary-container);
-      border-color: var(--primary);
-      color: var(--on-primary-container);
+      background-color: var(--primary);
+      color: var(--on-primary);
     }
 
-    /* Primary & Secondary Action Buttons (Handbook grounded) */
-    .action-bar {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: var(--space-sm);
-      padding-top: var(--space-md);
-      border-top: 2px solid var(--on-surface);
+    /* Inline Explanation Box (after grading) */
+    .q-feedback {
+      margin-top: var(--space-md);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      background-color: var(--surface-container-low);
+      border-left: var(--status-bar-width) solid var(--primary);
+      font-size: 0.92rem;
+      line-height: 1.75;
     }
-    .button {
+    .q-feedback.is-ok {
+      background-color: var(--positive-container);
+      border-left-color: var(--tertiary);
+    }
+    .q-feedback.is-ng {
+      background-color: var(--error-container);
+      border-left-color: var(--error);
+    }
+    .q-feedback-head {
+      font-weight: 800;
+      margin-bottom: var(--space-xs);
+      color: var(--on-surface);
+    }
+
+    /* Action Footer Bar */
+    .exam-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-top: var(--space-lg);
+      padding: var(--space-md);
+      background-color: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+    }
+
+    .btn-primary, .btn-secondary, .btn-danger-ghost {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: var(--space-sm);
-      min-height: 3rem;
+      gap: var(--space-xs);
+      min-height: 46px;
       padding: var(--space-sm) var(--space-lg);
-      font-size: 1.0625rem;
-      font-weight: 700;
-      line-height: 1.2;
-      background: var(--primary);
-      color: var(--on-primary);
-      border: 0;
       border-radius: var(--rounded);
-      box-shadow: var(--button-ground);
-      cursor: pointer;
-      transition: background-color var(--dur-micro) var(--ease-out);
-    }
-    .button:hover {
-      background: var(--tertiary);
-    }
-    .button:active {
-      transform: translateY(2px);
-      box-shadow: none;
-    }
-    .button--secondary {
-      background: var(--surface-container-low);
-      color: var(--on-surface);
-      border: 1px solid var(--outline);
-      box-shadow: var(--button-ground-secondary);
-    }
-    .button--secondary:hover {
-      background: var(--surface-container);
-    }
-    .inline-status-msg {
-      margin: 0;
-      font-size: 0.9375rem;
+      font-family: var(--font-label);
+      font-size: 0.95rem;
       font-weight: 700;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border: 1px solid var(--primary);
+      flex: 1 1 auto;
+    }
+    .btn-primary:hover {
+      background-color: var(--on-primary-container);
+    }
+    .btn-secondary {
+      background-color: var(--background);
+      color: var(--primary);
+      border: 1px solid var(--primary);
+    }
+    .btn-secondary:hover {
+      background-color: var(--surface-container-low);
+    }
+    .btn-danger-ghost {
+      background-color: var(--background);
       color: var(--error);
+      border: 1px solid var(--outline-variant);
+    }
+    .btn-danger-ghost:hover {
+      background-color: var(--error-container);
+      border-color: var(--error);
     }
 
-    /* Results & Review View */
-    .results-summary {
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-md);
-      background: var(--surface-container-low);
-      border-left: var(--inset-rule);
-      padding: var(--space-lg);
+    /* Summary & Review View */
+    .summary-card {
+      background-color: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      margin-bottom: var(--space-md);
+      box-shadow: var(--card-lift);
     }
-    .score-headline-row {
+
+    .summary-top {
       display: flex;
       flex-wrap: wrap;
-      justify-content: space-between;
       align-items: baseline;
-      gap: var(--space-md);
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
     }
-    .score-big {
-      font-family: 'Public Sans', var(--font-headline);
-      font-size: clamp(2rem, 1.5rem + 1.8vw, 2.75rem);
+
+    .summary-score {
+      font-family: var(--font-headline);
       font-weight: 800;
-      line-height: 1.1;
+      font-size: var(--display-size);
       font-variant-numeric: tabular-nums;
-      color: var(--primary);
-    }
-    .score-sub {
-      font-size: 1rem;
-      font-weight: 700;
       color: var(--on-surface);
+      line-height: 1.1;
     }
-    .breakdown-grid {
+
+    .summary-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: var(--space-sm);
     }
-    .breakdown-tile {
-      background: var(--background);
-      border: 1px solid var(--outline-variant);
-      padding: var(--space-sm) var(--space-md);
+
+    .stat-tile {
+      padding: var(--space-sm);
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
     }
-    .breakdown-label {
+    .stat-label {
+      font-family: var(--font-label);
       font-size: var(--label-size);
       font-weight: 700;
       color: var(--on-surface-variant);
     }
-    .breakdown-val {
-      font-family: 'Public Sans', var(--font-headline);
-      font-size: 1.25rem;
+    .stat-val {
+      font-family: var(--font-headline);
+      font-size: 1.15rem;
       font-weight: 800;
       font-variant-numeric: tabular-nums;
       color: var(--on-surface);
       margin-top: var(--space-xs);
     }
 
-    .results-controls {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: var(--space-md);
-    }
-    .filter-group {
+    .filter-row {
       display: flex;
       flex-wrap: wrap;
       gap: var(--space-sm);
+      margin-bottom: var(--space-md);
     }
-    .filter-btn {
-      min-height: 2.75rem;
+
+    .filter-pill {
+      min-height: 44px;
       padding: var(--space-xs) var(--space-md);
-      background: var(--background);
-      color: var(--on-surface);
-      border: 2px solid var(--outline-variant);
-      font-size: 0.9375rem;
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--outline-variant);
+      background-color: var(--background);
+      color: var(--on-surface-variant);
       font-weight: 700;
+      font-size: 0.85rem;
       cursor: pointer;
     }
-    .filter-btn.is-active {
-      background: var(--primary);
+    .filter-pill.is-active {
+      background-color: var(--primary);
       border-color: var(--primary);
       color: var(--on-primary);
     }
 
-    .review-list {
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-lg);
-    }
     .review-card {
-      border-left: var(--inset-rule-positive);
-      background: var(--background);
-      border-top: 1px solid var(--outline-variant);
-      border-right: 1px solid var(--outline-variant);
-      border-bottom: 1px solid var(--outline-variant);
-      padding: var(--space-md) var(--space-lg);
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-sm);
+      background-color: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--tertiary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
     }
-    .review-card.is-wrong {
-      border-left: var(--inset-rule-error);
+    .review-card.is-ng {
+      border-left-color: var(--error);
     }
-    .review-top {
+
+    .review-answer-row {
       display: flex;
       flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
       gap: var(--space-sm);
+      margin: var(--space-sm) 0;
+      font-size: 0.88rem;
     }
-    .review-q-label {
-      font-size: 0.875rem;
-      font-weight: 800;
-      color: var(--on-surface-variant);
-    }
-    .status-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: var(--space-xs);
-      padding: var(--space-xs) var(--space-sm);
-      font-size: var(--label-size);
-      font-weight: 800;
-    }
-    .status-tag.is-correct {
-      background: var(--positive-container);
-      color: var(--positive);
-    }
-    .status-tag.is-wrong {
-      background: var(--error-container);
-      color: var(--error);
-    }
-    .review-sentence {
-      margin: 0;
-      font-size: 1.0625rem;
-      line-height: 2.1;
+
+    .review-explain {
+      padding-top: var(--space-sm);
+      border-top: 1px solid var(--outline-variant);
+      font-size: 0.92rem;
+      line-height: 1.75;
       color: var(--on-surface);
     }
-    .ans-highlight {
-      background: var(--primary-container);
-      color: var(--on-primary-container);
-      padding: 0 var(--space-xs);
-      font-weight: 700;
-      border-bottom: 2px solid var(--primary);
-    }
-    .review-answers-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: var(--space-md);
-      font-size: 0.9375rem;
-      padding: var(--space-sm) 0;
-      border-top: 1px solid var(--outline-variant);
-      border-bottom: 1px solid var(--outline-variant);
-    }
-    .review-exp-box {
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-xs);
-      font-size: 0.9375rem;
-      line-height: 1.75;
-    }
-    .grammar-tag-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: var(--space-sm);
-      align-items: baseline;
-    }
-    .grammar-pill {
-      background: var(--primary-container);
-      color: var(--on-primary-container);
+
+    .star-order-line {
+      display: inline-block;
+      margin-top: var(--space-xs);
       padding: var(--space-xs) var(--space-sm);
-      font-size: 0.8125rem;
+      background-color: var(--surface-container-low);
+      border-radius: var(--space-xs);
+      font-size: 0.88rem;
       font-weight: 700;
-    }
-    .conn-rule {
-      font-size: 0.8125rem;
-      font-weight: 700;
-      color: var(--on-surface-variant);
-    }
-    .empty-review {
-      background: var(--surface-container-low);
-      border-left: var(--inset-rule-positive);
-      padding: var(--space-lg);
-      font-weight: 700;
+      color: var(--on-primary-container);
     }
 
-    .is-hidden { display: none !important; }
+    .is-hidden {
+      display: none !important;
+    }
 
     @media (max-width: 640px) {
-      .page-grid {
-        padding: var(--space-sm) var(--space-md) var(--space-xl);
+      .exam-dock-inner {
+        padding: var(--space-xs) var(--space-sm) 0;
       }
-      .header-top-row {
-        flex-direction: column;
-        align-items: flex-start;
+      .dock-title {
+        font-size: 0.95rem;
       }
-      .timer-block {
-        align-items: flex-start;
-        width: 100%;
+      .dock-tab {
+        font-size: 0.78rem;
+        padding: var(--space-xs) var(--space-xs);
       }
-      .time-guide {
-        text-align: left;
+      .exam-main {
+        padding-left: var(--space-sm);
+        padding-right: var(--space-sm);
       }
       .options-grid {
-        grid-template-columns: minmax(0, 1fr);
+        grid-template-columns: 1fr;
       }
-      .breakdown-grid {
-        grid-template-columns: minmax(0, 1fr);
+      .summary-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
       }
-      .passage-panel {
-        padding: var(--space-md);
-      }
-      .review-card {
-        padding: var(--space-md);
+      .exam-actions {
+        flex-direction: column;
+        align-items: stretch;
       }
     }
 
@@ -814,384 +857,347 @@
   </style>
 </head>
 <body>
-  <div class="page-grid">
-    <header class="exam-header">
-      <div class="header-top-row">
-        <div class="title-block">
-          <h1 class="exam-title">JLPT N2 文法 模擬問題</h1>
-          <div class="exam-meta-line" id="progress-summary">全22問（問題7〜問題9）｜回答済み 0 / 22</div>
+  <nav id="exam-dock" class="exam-dock" aria-label="試験タイマーと大問切り替え">
+    <div class="exam-dock-inner">
+      <div class="dock-top-row">
+        <div class="dock-brand">
+          <h1 class="dock-title">N2 文法 模擬①</h1>
+          <span id="progress-chip" class="chip" data-status="info">0 / 22</span>
         </div>
-        <div class="timer-block">
-          <div class="timer-row">
-            <span class="timer-digits" id="timer-display" aria-live="off">00:00</span>
-            <button type="button" class="timer-toggle-btn" id="timer-toggle-btn" onclick="toggleTimer()" aria-label="タイマー一時停止">
-              <svg id="icon-pause" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <rect x="6" y="4" width="4" height="16"></rect>
-                <rect x="14" y="4" width="4" height="16"></rect>
-              </svg>
-              <svg id="icon-play" class="is-hidden" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <polygon points="6 4 20 12 6 20 6 4"></polygon>
-              </svg>
-            </button>
+        <div class="timer-cluster">
+          <div id="timer-readout" class="timer-readout" aria-label="経過・残り時間">
+            <span id="timer-sub" class="timer-sub">残り</span>
+            <span id="timer-digits" class="timer-digits">20:00</span>
           </div>
-          <div class="time-guide">時間配分の目安：計15〜20分（問題7 約6分／問題8 約5分／問題9 約6分）</div>
+          <button type="button" id="timer-toggle-btn" class="icon-btn" onclick="toggleTimer()" aria-label="タイマーを一時停止">
+            <svg id="icon-pause" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="6" y="4" width="4" height="16"></rect>
+              <rect x="14" y="4" width="4" height="16"></rect>
+            </svg>
+            <svg id="icon-play" class="is-hidden" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="6 3 20 12 6 21 6 3"></polygon>
+            </svg>
+          </button>
         </div>
       </div>
-
-      <nav class="section-nav" id="section-nav" aria-label="大問移動">
-        <button type="button" class="section-pill" id="nav-s7" onclick="jumpToSection('sec-7')">
-          <span class="section-pill-title">問題7</span>
-          <span class="section-pill-count" id="count-s7">0 / 12</span>
+      <div class="dock-tabs" role="tablist" aria-label="大問切り替え">
+        <button type="button" id="tab-7" class="dock-tab is-active" role="tab" aria-selected="true" onclick="switchTab('7')">
+          <span>問題7</span>
+          <span id="tab-count-7" class="tab-count">0/12</span>
         </button>
-        <button type="button" class="section-pill" id="nav-s8" onclick="jumpToSection('sec-8')">
-          <span class="section-pill-title">問題8（★）</span>
-          <span class="section-pill-count" id="count-s8">0 / 5</span>
+        <button type="button" id="tab-8" class="dock-tab" role="tab" aria-selected="false" onclick="switchTab('8')">
+          <span>問題8 ★</span>
+          <span id="tab-count-8" class="tab-count">0/5</span>
         </button>
-        <button type="button" class="section-pill" id="nav-s9" onclick="jumpToSection('sec-9')">
-          <span class="section-pill-title">問題9</span>
-          <span class="section-pill-count" id="count-s9">0 / 5</span>
+        <button type="button" id="tab-9" class="dock-tab" role="tab" aria-selected="false" onclick="switchTab('9')">
+          <span>問題9</span>
+          <span id="tab-count-9" class="tab-count">0/5</span>
         </button>
-      </nav>
-    </header>
-
-    <main id="exam-view">
-      <!-- 問題7：文の文法1（12問） -->
-      <section class="exam-section" id="sec-7" aria-labelledby="heading-s7">
-        <div class="section-header">
-          <span class="step-badge">問題7</span>
-          <h2 class="section-title" id="heading-s7">文の文法1（問1〜12）</h2>
-        </div>
-        <div id="list-s7"></div>
-      </section>
-
-      <!-- 問題8：文の文法2／★問題（5問） -->
-      <section class="exam-section" id="sec-8" aria-labelledby="heading-s8">
-        <div class="section-header">
-          <span class="step-badge">問題8</span>
-          <h2 class="section-title" id="heading-s8">文の文法2 ★（問13〜17）</h2>
-        </div>
-        <div id="list-s8"></div>
-      </section>
-
-      <!-- 問題9：文章の文法（5問） -->
-      <section class="exam-section" id="sec-9" aria-labelledby="heading-s9">
-        <div class="section-header">
-          <span class="step-badge">問題9</span>
-          <h2 class="section-title" id="heading-s9">文章の文法（問18〜22）</h2>
-        </div>
-        <article class="passage-panel" id="passage-container"></article>
-        <div id="list-s9"></div>
-      </section>
-
-      <div class="action-bar">
-        <button type="button" class="button" id="submit-btn" onclick="handleSubmit(this)">採点する</button>
-        <p class="inline-status-msg is-hidden" id="submit-warning"></p>
+        <button type="button" id="tab-review" class="dock-tab is-hidden" role="tab" aria-selected="false" onclick="switchTab('review')">
+          <span>解説</span>
+          <span id="tab-count-review" class="tab-count">0/22</span>
+        </button>
       </div>
-    </main>
+    </div>
+  </nav>
 
-    <section id="results-view" class="is-hidden" aria-live="polite">
-      <div class="results-summary">
-        <div class="score-headline-row">
-          <div class="score-big" id="score-big">0 / 22</div>
-          <div class="score-sub" id="score-sub">正答率 0% ｜ 所要時間 00:00</div>
-        </div>
-        <div class="breakdown-grid">
-          <div class="breakdown-tile">
-            <div class="breakdown-label">問題7（文の文法1）</div>
-            <div class="breakdown-val" id="res-s7">0 / 12</div>
-          </div>
-          <div class="breakdown-tile">
-            <div class="breakdown-label">問題8（文の文法2・★）</div>
-            <div class="breakdown-val" id="res-s8">0 / 5</div>
-          </div>
-          <div class="breakdown-tile">
-            <div class="breakdown-label">問題9（文章の文法）</div>
-            <div class="breakdown-val" id="res-s9">0 / 5</div>
-          </div>
-        </div>
+  <main id="exam-main" class="exam-main">
+    <section id="panel-7" aria-labelledby="tab-7">
+      <div class="section-rubric">
+        <span>問題7　（　）に最もよいものを一つ選びなさい。</span>
+        <span class="chip" data-status="info">12問</span>
       </div>
-
-      <div class="results-controls" style="margin-top: var(--space-lg); margin-bottom: var(--space-lg);">
-        <div class="filter-group">
-          <button type="button" class="filter-btn is-active" id="filter-all" onclick="setReviewFilter('all')">すべて表示（22）</button>
-          <button type="button" class="filter-btn" id="filter-wrong" onclick="setReviewFilter('wrong')">誤答のみ（0）</button>
-        </div>
-        <button type="button" class="button button--secondary" onclick="resetExam()">もう一度解く</button>
+      <div id="list-7" class="question-list"></div>
+      <div class="exam-actions">
+        <button type="button" class="btn-secondary" onclick="switchTab('8')">問題8 ★ へ →</button>
+        <button type="button" id="grade-btn-7" class="btn-primary" onclick="handleGradeClick(this)">採点する</button>
       </div>
-
-      <div class="review-list" id="review-list"></div>
     </section>
-  </div>
+
+    <section id="panel-8" class="is-hidden" aria-labelledby="tab-8">
+      <div class="section-rubric">
+        <span>問題8　★に入る最もよいものを一つ選びなさい。</span>
+        <span class="chip" data-status="info">5問</span>
+      </div>
+      <div id="list-8" class="question-list"></div>
+      <div class="exam-actions">
+        <button type="button" class="btn-secondary" onclick="switchTab('9')">問題9 へ →</button>
+        <button type="button" id="grade-btn-8" class="btn-primary" onclick="handleGradeClick(this)">採点する</button>
+      </div>
+    </section>
+
+    <section id="panel-9" class="is-hidden" aria-labelledby="tab-9">
+      <div class="section-rubric">
+        <span>問題9　〔　〕に最もよいものを一つ選びなさい。</span>
+        <span class="chip" data-status="info">5問</span>
+      </div>
+      <div id="passage-box" class="passage-card"></div>
+      <div id="list-9" class="question-list"></div>
+      <div class="exam-actions">
+        <button type="button" class="btn-secondary" onclick="switchTab('7')">問題7 へ</button>
+        <button type="button" id="grade-btn-9" class="btn-primary" onclick="handleGradeClick(this)">採点する</button>
+      </div>
+    </section>
+
+    <section id="panel-review" class="is-hidden" aria-labelledby="tab-review">
+      <div id="summary-box" class="summary-card"></div>
+      <div class="filter-row" role="group" aria-label="復習フィルター">
+        <button type="button" id="filter-all" class="filter-pill is-active" onclick="setReviewFilter('all')">すべて (22)</button>
+        <button type="button" id="filter-wrong" class="filter-pill" onclick="setReviewFilter('wrong')">まちがえた問題</button>
+        <button type="button" id="filter-correct" class="filter-pill" onclick="setReviewFilter('correct')">正解した問題</button>
+      </div>
+      <div id="review-list" class="question-list"></div>
+      <div class="exam-actions">
+        <button type="button" id="reset-btn" class="btn-danger-ghost" onclick="handleResetClick(this)">最初からやり直す</button>
+      </div>
+    </section>
+  </main>
 
   <api-shim></api-shim>
+
   <script>
-    const QUESTIONS_S7 = [
+    const TARGET_SECONDS = 20 * 60;
+
+    const QUESTIONS_7 = [
       {
         id: 1,
         section: 7,
-        before: `ただいま店内<ruby>改装<rt>かいそう</rt></ruby>中`,
-        after: `、来月５日まで休業いたします。`,
-        options: [`にわたり`, `につき`, `にかけて`, `に応じて`],
-        answer: 2,
-        grammar: `〜につき`,
-        connection: `名詞 ＋ につき`,
-        explanation: `お知らせや掲示などで理由（〜のため・〜なので）を改まって述べる表現です。「店内改装中につき」で「店内改装中のため」の意味になります。`
+        stemBefore: `ただいま<ruby>店内<rt>てんない</rt></ruby>の<ruby>清掃<rt>せいそう</rt></ruby>`,
+        stemAfter: `、しばらくの間ご<ruby>利用<rt>りよう</rt></ruby>いただけません。`,
+        options: [`を問わず`, `に応じて`, `につき`, `にかけて`],
+        answer: 3,
+        grammar: `～につき`,
+        explanation: `「名詞＋につき」は、案内や掲示などで「〜のため」という理由を表す硬い表現です。`
       },
       {
         id: 2,
         section: 7,
-        before: `台風が<ruby>接近<rt>せっきん</rt></ruby>しているため、明日の運動会は中止`,
-        after: `。`,
-        options: [`すざるを得ない`, `しないわけだ`, `するべきではない`, `せざるを得ない`],
-        answer: 4,
-        grammar: `〜ざるを得ない`,
-        connection: `動詞ない形（する→せ）＋ ざるを得ない`,
-        explanation: `「本当はしたくないが、状況から考えてそうするしかない」というやむを得ない判断を表します。「する」は「せざるを得ない」になる点も重要です。`
+        stemBefore: `<ruby>台風<rt>たいふう</rt></ruby>が<ruby>接近<rt>せっきん</rt></ruby>しているため、明日のイベントは<ruby>中止<rt>ちゅうし</rt></ruby>`,
+        stemAfter: `。`,
+        options: [`せざるを得ない`, `するざるを得ない`, `しかねない`, `するわけがない`],
+        answer: 1,
+        grammar: `～ざるを得ない`,
+        explanation: `「〜ざるを得ない」は「したくないが、やむを得ず〜しなければならない」を表します。「する」につく時は「せざるを得ない」になる点に注意します。`
       },
       {
         id: 3,
         section: 7,
-        before: `こんな夜遅くに一人で歩いていたら、事故に`,
-        after: `から、駅まで送っていくよ。`,
-        options: [`あいかねない`, `あいかねる`, `あうどころではない`, `あうはずがない`],
+        stemBefore: `（<ruby>受付<rt>うけつけ</rt></ruby>で）<br>「すみません、お<ruby>約束<rt>やくそく</rt></ruby>の鈴木様が`,
+        stemAfter: `。」`,
+        options: [`お見えになりました`, `ご<ruby>覧<rt>らん</rt></ruby>になりました`, `お<ruby>伺<rt>うかが</rt></ruby>いになりました`, `おっしゃいました`],
         answer: 1,
-        grammar: `〜かねない`,
-        connection: `動詞ます形 ＋ かねない`,
-        explanation: `「〜という悪いことが起こる可能性がある・おそれがある」を表します。「あいかねる」は「することが難しい・できない」という逆のニュアンスになるため不適です。`
+        grammar: `お見えになりました`,
+        explanation: `「お見えになる」は「来る」の尊敬語です。「ご覧になる（見る）」「お伺いする（行く・聞くの謙譲語）」「おっしゃる（言う）」と区別します。`
       },
       {
         id: 4,
         section: 7,
-        before: `雨が降るという<ruby>予報<rt>よほう</rt></ruby>`,
-        after: `、当日は朝から気持ちよく<ruby>晴<rt>は</rt></ruby>れわたった。`,
-        options: [`にしたがって`, `をもとに`, `に反して`, `につれて`],
-        answer: 3,
-        grammar: `〜に反して`,
-        connection: `名詞 ＋ に反して`,
-        explanation: `予想・期待・規則などの基準とは逆の結果になったことを表します。「予報とは逆に晴れた」という対比に最も合います。`
+        stemBefore: `<ruby>電車<rt>でんしゃ</rt></ruby>に<ruby>乗<rt>の</rt></ruby>り<ruby>遅<rt>おく</rt></ruby>れまいと<ruby>走<rt>はし</rt></ruby>った`,
+        stemAfter: `、<ruby>階段<rt>かいだん</rt></ruby>で<ruby>転<rt>ころ</rt></ruby>んで足を<ruby>痛<rt>いた</rt></ruby>めてしまった。`,
+        options: [`おかげで`, `ばかりに`, `ことだし`, `あまりに`],
+        answer: 2,
+        grammar: `～ばかりに`,
+        explanation: `「〜ばかりに」は「ただ〜が原因で、残念な結果になった」という後悔を表します。「おかげで」は良い結果に使います。`
       },
       {
         id: 5,
         section: 7,
-        before: `朝の電車でつい<ruby>居眠<rt>いねむ</rt></ruby>りをしてしまった`,
-        after: `、大切な会議に<ruby>遅刻<rt>ちこく</rt></ruby>してしまった。`,
-        options: [`くせに`, `ばかりに`, `つつも`, `どころか`],
+        stemBefore: `この<ruby>老舗<rt>しにせ</rt></ruby>のレストランは、<ruby>値段<rt>ねだん</rt></ruby>が高い`,
+        stemAfter: `<ruby>料理<rt>りょうり</rt></ruby>の味も<ruby>接客<rt>せっきゃく</rt></ruby>も<ruby>素晴<rt>すば</rt></ruby>らしい。`,
+        options: [`にしては`, `だけあって`, `ものの`, `わりに`],
         answer: 2,
-        grammar: `〜ばかりに`,
-        connection: `普通形（ナ形-な／名詞-な・である）＋ ばかりに`,
-        explanation: `「ただ〜という原因のせいで、残念な結果になってしまった」という後悔や不満の気持ちを表します。`
+        grammar: `～だけあって`,
+        explanation: `「〜だけあって」は「〜にふさわしく、やはり素晴らしい」と評価する表現です。「にしては」「わりに」は予想に反する時に使います。`
       },
       {
         id: 6,
         section: 7,
-        before: `<ruby>普段<rt>ふだん</rt></ruby>はほとんど忘れ物をしないのに、急いでいる日`,
-        after: `、<ruby>定期券<rt>ていきけん</rt></ruby>を家に忘れてしまう。`,
-        options: [`に限って`, `に限らず`, `に限り`, `限りでは`],
+        stemBefore: `<ruby>少子高齢化<rt>しょうしこうれいか</rt></ruby>が<ruby>進<rt>すす</rt></ruby>む`,
+        stemAfter: `、<ruby>労働力<rt>ろうどうりょく</rt></ruby><ruby>不足<rt>ぶそく</rt></ruby>が<ruby>深刻<rt>しんこく</rt></ruby>な問題になっている。`,
+        options: [`にともない`, `にわたって`, `につけ`, `において`],
         answer: 1,
-        grammar: `〜に限って`,
-        connection: `名詞 ＋ に限って`,
-        explanation: `「運悪くよりによって〜の日に限って」と、悪いタイミングが重なることへの不満を表します。「〜に限り」は特別・例外の案内、「〜に限らず」は範囲を広げるときに使います。`
+        grammar: `～にともない`,
+        explanation: `「V辞書形／N＋にともない」は、ある変化の進行に合わせて別の変化も起きることを表す硬い書き言葉です。`
       },
       {
         id: 7,
         section: 7,
-        before: `どんなに説明を聞いても、実際に自分で試して`,
-        after: `、使いやすさはわからない。`,
-        options: [`みたあげく`, `みるものなら`, `みたばかりに`, `みないことには`],
-        answer: 4,
-        grammar: `〜ないことには`,
-        connection: `動詞ない形 ＋ ことには（〜ない）`,
-        explanation: `「もし〜しなければ、後ろのことは成立しない・わからない」という条件を表し、後ろには否定的な文が続くのが特徴です。`
+        stemBefore: `お客さまからの<ruby>特別<rt>とくべつ</rt></ruby>なご<ruby>要望<rt>ようぼう</rt></ruby>ですが、<ruby>規則上<rt>きそくじょう</rt></ruby>、<ruby>今回<rt>こんかい</rt></ruby>ばかりはお<ruby>受<rt>う</rt></ruby>け`,
+        stemAfter: `。`,
+        options: [`しかねます`, `しかねません`, `しがちです`, `しっこありません`],
+        answer: 1,
+        grammar: `～かねる`,
+        explanation: `「〜かねる」は「（立場・規則上）〜することができない」という丁寧な断りです。「〜かねない」は「悪いことが起きる可能性がある」を表します。`
       },
       {
         id: 8,
         section: 7,
-        before: `このチームが<ruby>優勝<rt>ゆうしょう</rt></ruby>できたのは、選手一人ひとりの<ruby>地道<rt>じみち</rt></ruby>な努力の成果`,
-        after: `。`,
-        options: [`にすぎない`, `わけではない`, `にほかならない`, `どころではない`],
+        stemBefore: `<ruby>実際<rt>じっさい</rt></ruby>にチームで<ruby>話<rt>はな</rt></ruby>し<ruby>合<rt>あ</rt></ruby>って`,
+        stemAfter: `、新しい<ruby>企画<rt>きかく</rt></ruby>を<ruby>進<rt>すす</rt></ruby>めるかどうかは<ruby>決<rt>き</rt></ruby>められない。`,
+        options: [`みたところで`, `みたばかりか`, `みないことには`, `みるものなら`],
         answer: 3,
-        grammar: `〜にほかならない`,
-        connection: `名詞 ＋ にほかならない`,
-        explanation: `「まさに〜だ／〜以外の何ものでもない」と、理由や本質を強く断定する硬い表現です。`
+        grammar: `～ないことには`,
+        explanation: `「〜ないことには（〜ない）」は「まず〜しなければ、あとのことは実現できない・判断できない」という必須条件を表します。`
       },
       {
         id: 9,
         section: 7,
-        before: `近年、電子書籍の<ruby>普及<rt>ふきゅう</rt></ruby>により、人々の読書スタイルは大きく`,
-        after: `。`,
-        options: [`変わるきりだ`, `変わりつつある`, `変わるところだった`, `変わってばかりいる`],
-        answer: 2,
-        grammar: `〜つつある`,
-        connection: `動詞ます形 ＋ つつある`,
-        explanation: `「現在、少しずつ〜の変化が進行している」という意味を表し、「変わる」「増える」など変化を表す動詞につきます。`
+        stemBefore: `さっきまで<ruby>激<rt>はげ</rt></ruby>しく雨が<ruby>降<rt>ふ</rt></ruby>っていた`,
+        stemAfter: `、<ruby>急<rt>きゅう</rt></ruby>に<ruby>明<rt>あか</rt></ruby>るい日が<ruby>差<rt>さ</rt></ruby>してきた。`,
+        options: [`かと思うと`, `まいと`, `ばかりに`, `ことなく`],
+        answer: 1,
+        grammar: `～かと思うと`,
+        explanation: `「〜かと思うと（〜かと思ったら）」は「〜したと思ったらすぐに別の・対照的な変化が起きた」を表します。`
       },
       {
         id: 10,
         section: 7,
-        before: `長年<ruby>親<rt>した</rt></ruby>しんだ図書館が来月で<ruby>閉館<rt>へいかん</rt></ruby>すると聞き、本当に`,
-        after: `。`,
-        options: [`残念でならない`, `残念なわけがない`, `残念にすぎない`, `残念というほどではない`],
+        stemBefore: `<ruby>先月<rt>せんげつ</rt></ruby>、<ruby>駅前<rt>えきまえ</rt></ruby>の<ruby>喫茶店<rt>きっさてん</rt></ruby>で田中さんに会った`,
+        stemAfter: `、<ruby>一度<rt>いちど</rt></ruby>も<ruby>連絡<rt>れんらく</rt></ruby>を<ruby>取<rt>と</rt></ruby>っていない。`,
+        options: [`きり`, `ついでに`, `たびに`, `うちに`],
         answer: 1,
-        grammar: `〜てならない`,
-        connection: `イ形-くて／ナ形-で／動詞て形 ＋ ならない`,
-        explanation: `自然と感じられる感情が抑えられないほど強いことを表します。「残念でならない」で「とても残念だ」の硬い表現になります。`
+        grammar: `～きり`,
+        explanation: `「Vた形＋きり」は「〜したのを最後に、その後ずっと変化がない」という意味を表します。`
       },
       {
         id: 11,
         section: 7,
-        dialogue: [
-          `客「<ruby>領収書<rt>りょうしゅうしょ</rt></ruby>の<ruby>宛名<rt>あてな</rt></ruby>は会社名でお願いできますか。」`,
-          `店員「かしこまりました。恐れ入りますが、こちらの<ruby>用紙<rt>ようし</rt></ruby>にお名前を`
-        ],
-        after: `。」`,
-        options: [`ご記入申し上げます`, `お記入になります`, `ご記入願えますでしょうか`, `ご記入いたしましょうか`],
-        answer: 3,
-        grammar: `ご〜願えますでしょうか`,
-        connection: `ご ＋ サ変名詞（漢語）＋ 願えますでしょうか`,
-        explanation: `相手に何かをしてほしいときの丁寧な依頼表現です。「申し上げます」「いたしましょうか」は話し手自身の謙譲語なので文脈に合いません。`
+        stemBefore: `新しい<ruby>図書館<rt>としょかん</rt></ruby>の<ruby>建設<rt>けんせつ</rt></ruby><ruby>場所<rt>ばしょ</rt></ruby>`,
+        stemAfter: `、<ruby>住民<rt>じゅうみん</rt></ruby>の<ruby>間<rt>あいだ</rt></ruby>で<ruby>活発<rt>かっぱつ</rt></ruby>な<ruby>議論<rt>ぎろん</rt></ruby>が<ruby>行<rt>おこな</rt></ruby>われている。`,
+        options: [`に<ruby>基<rt>もと</rt></ruby>づいて`, `をめぐって`, `に<ruby>先立<rt>さきだ</rt></ruby>って`, `を<ruby>込<rt>こ</rt></ruby>めて`],
+        answer: 2,
+        grammar: `～をめぐって`,
+        explanation: `「N＋をめぐって」は、一つの問題やテーマを中心に複数の人が議論・対立することを表します。`
       },
       {
         id: 12,
         section: 7,
-        dialogue: [
-          `A「今週末、みんなで山に登りに行くんだけど、佐藤さんもどう？」`,
-          `B「<ruby>誘<rt>さそ</rt></ruby>ってくれてありがとう。でも、月曜日に大事なプレゼンがあるから、遊びに`
-        ],
-        after: `。」`,
-        options: [`行くところだったんだ`, `行かざるを得ないんだ`, `行ったばかりなんだ`, `行くわけにはいかないんだ`],
-        answer: 4,
-        grammar: `〜わけにはいかない`,
-        connection: `動詞辞書形 ＋ わけにはいかない`,
-        explanation: `社会的な事情や自分の責任などを考えると「したくてもそうすることはできない」と断る場面で使います。`
+        stemBefore: `明日は朝早くから<ruby>大切<rt>たいせつ</rt></ruby>な<ruby>面接<rt>めんせつ</rt></ruby>があるので、<ruby>今夜<rt>こんや</rt></ruby>は<ruby>夜更<rt>よふ</rt></ruby>かしする`,
+        stemAfter: `。`,
+        options: [`わけではない`, `わけにはいかない`, `ことはない`, `ほかはない`],
+        answer: 2,
+        grammar: `～わけにはいかない`,
+        explanation: `「〜わけにはいかない」は「事情や理由があって、〜するわけには（でき）ない」を表します。「〜わけではない」は部分否定、「〜ことはない」は不必要です。`
       }
     ];
 
-    const QUESTIONS_S8 = [
+    const QUESTIONS_8 = [
       {
         id: 13,
         section: 8,
-        before: `クラスの中で、`,
-        after: `いないだろう。`,
-        options: [`スピード`, `彼にかなう人は`, `にかけては`, `計算の`],
-        order: [4, 1, 3, 2],
+        stemBefore: `この<ruby>音楽<rt>おんがく</rt></ruby>コンクールは、`,
+        stemAfter: `<ruby>参加<rt>さんか</rt></ruby>できます。`,
+        options: [`プロ・アマを`, `どなたでも`, `<ruby>問<rt>と</rt></ruby>わず`, `<ruby>年齢<rt>ねんれい</rt></ruby>や`],
+        correctOrder: [4, 1, 3, 2],
         answer: 3,
-        grammar: `〜にかけては`,
-        connection: `名詞 ＋ にかけては`,
-        explanation: `「〜の技術・能力の点ではだれにも負けない」と評価するときに使います。「計算の → スピード → ★にかけては → 彼にかなう人は」の順になります。`
+        grammar: `～を問わず`,
+        explanation: `「Nを問わず（＝Nに関係なく）」の形を作ります。正しい語順は「<ruby>年齢<rt>ねんれい</rt></ruby>や（4）→ プロ・アマを（1）→ <ruby>問<rt>と</rt></ruby>わず（3：★）→ どなたでも（2）」です。`
       },
       {
         id: 14,
         section: 8,
-        before: `家族で`,
-        after: `ことに決めた。`,
-        options: [`話し合った`, `来月は京都へ行く`, `何度も`, `末に`],
-        order: [3, 1, 4, 2],
+        stemBefore: `この<ruby>地域<rt>ちいき</rt></ruby>では、<ruby>若者<rt>わかもの</rt></ruby>`,
+        stemAfter: `<ruby>増<rt>ふ</rt></ruby>えている。`,
+        options: [`ボランティアに`, `<ruby>高齢者<rt>こうれいしゃ</rt></ruby>も`, `のみならず`, `<ruby>参加<rt>さんか</rt></ruby>する`],
+        correctOrder: [3, 1, 4, 2],
         answer: 4,
-        grammar: `〜た末（に）`,
-        connection: `動詞た形 ＋ 末に`,
-        explanation: `長い時間や多くの過程を経たあとの最終的な結果を表します。「何度も → 話し合った → ★末に → 来月は京都へ行く」の順になります。`
+        grammar: `～のみならず`,
+        explanation: `「〜のみならず〜も（＝〜だけでなく〜も）」の文型です。「のみならず（3）→ ボランティアに（1）→ <ruby>参加<rt>さんか</rt></ruby>する（4：★）→ <ruby>高齢者<rt>こうれいしゃ</rt></ruby>も（2）」とつながります。`
       },
       {
         id: 15,
         section: 8,
-        before: `高校時代の`,
-        after: `興味を持つようになった。`,
-        options: [`出会いを`, `きっかけに`, `友人との`, `<ruby>陶芸<rt>とうげい</rt></ruby>に`],
-        order: [3, 1, 2, 4],
-        answer: 2,
-        grammar: `〜をきっかけに`,
-        connection: `名詞 ＋ をきっかけに`,
-        explanation: `ある出来事を出発点として新しい変化や行動が始まることを表します。「友人との → 出会いを → ★きっかけに → 陶芸に」の順になります。`
+        stemBefore: `<ruby>彼<rt>かれ</rt></ruby>が<ruby>成功<rt>せいこう</rt></ruby>したのは、<ruby>何度<rt>なんど</rt></ruby><ruby>失敗<rt>しっぱい</rt></ruby>しても`,
+        stemAfter: `ほかならない。`,
+        options: [`<ruby>続<rt>つづ</rt></ruby>けた`, `<ruby>結果<rt>けっか</rt></ruby>に`, `<ruby>諦<rt>あきら</rt></ruby>めずに`, `<ruby>努力<rt>どりょく</rt></ruby>の`],
+        correctOrder: [3, 1, 4, 2],
+        answer: 4,
+        grammar: `～にほかならない`,
+        explanation: `「〜にほかならない（＝まさに〜が理由である）」を作ります。「<ruby>諦<rt>あきら</rt></ruby>めずに（3）→ <ruby>続<rt>つづ</rt></ruby>けた（1）→ <ruby>努力<rt>どりょく</rt></ruby>の（4：★）→ <ruby>結果<rt>けっか</rt></ruby>に（2）」の順に並びます。`
       },
       {
         id: 16,
         section: 8,
-        before: `思い<ruby>切<rt>き</rt></ruby>って`,
-        after: `わからない。`,
-        options: [`ものの`, `買った`, `使い方がまだよく`, `最新のパソコンを`],
-        order: [4, 2, 1, 3],
-        answer: 1,
-        grammar: `〜ものの`,
-        connection: `普通形（ナ形-な／名詞-である）＋ ものの`,
-        explanation: `「〜したけれども、実際は思いどおりではない」という逆接を表します。「最新のパソコンを → 買った → ★ものの → 使い方がまだよく」の順になります。`
+        stemBefore: `あんな<ruby>無責任<rt>むせきにん</rt></ruby>な人に`,
+        stemAfter: `自分でやったほうがましだ。`,
+        options: [`くらいなら`, `仕事を`, `<ruby>任<rt>まか</rt></ruby>せる`, `<ruby>大切<rt>たいせつ</rt></ruby>な`],
+        correctOrder: [4, 2, 3, 1],
+        answer: 3,
+        grammar: `～くらいなら`,
+        explanation: `「〜くらいなら…ほうがましだ（＝〜するよりはまだ…のほうがよい）」の形です。「<ruby>大切<rt>たいせつ</rt></ruby>な（4）→ 仕事を（2）→ <ruby>任<rt>まか</rt></ruby>せる（3：★）→ くらいなら（1）」と続きます。`
       },
       {
         id: 17,
         section: 8,
-        before: `朝から薬を飲んでいるのに、熱は`,
-        after: `しまった。`,
-        options: [`下がる`, `かえって`, `高くなって`, `どころか`],
-        order: [1, 4, 2, 3],
+        stemBefore: `<ruby>将来<rt>しょうらい</rt></ruby>の<ruby>進路<rt>しんろ</rt></ruby>について`,
+        stemAfter: `、今の仕事を<ruby>選<rt>えら</rt></ruby>んだ。`,
+        options: [`<ruby>悩<rt>なや</rt></ruby>み`, `<ruby>抜<rt>ぬ</rt></ruby>いた`, `<ruby>末<rt>すえ</rt></ruby>に`, `長い間`],
+        correctOrder: [4, 1, 2, 3],
         answer: 2,
-        grammar: `〜どころか`,
-        connection: `動詞辞書形／名詞・形容詞 ＋ どころか`,
-        explanation: `「Aではなく、それとは正反対・程度がひどいBだ」という対比を表します。「下がる → どころか → ★かえって → 高くなって」の順になります。`
+        grammar: `～ぬく / ～末に`,
+        explanation: `「〜抜く（最後まで〜し切る）」と「〜末に（いろいろ考えた結果）」の組み合わせです。「長い間（4）→ <ruby>悩<rt>なや</rt></ruby>み（1）→ <ruby>抜<rt>ぬ</rt></ruby>いた（2：★）→ <ruby>末<rt>すえ</rt></ruby>に（3）」の順に並びます。`
       }
     ];
 
     const PASSAGE_PARAGRAPHS = [
-      `仕事や勉強で新しいアイデアが<ruby>浮<rt>う</rt></ruby>かばず、机の前で何時間も悩んでしまうことがある。パソコンの画面を見つめ続けても、よい考えが出ないばかりか、かえって頭が疲れてしまうことも少なくない。`,
-      `{{18}}、外に出て少し歩くだけで、不思議と頭が整理されることがある。実際、歩いている最中に、急に<ruby>解決策<rt>かいけつさく</rt></ruby>を思いついた経験がある人も多いだろう。もちろん、散歩をすれば必ず素晴らしいアイデアが生まれる{{19}}。しかし、体を動かすことで気分が変わり、別の角度から物事を見られるようになるのは確かだ。`,
-      `かつての有名な作家や研究者の中にも、毎日決まった時間に散歩をする習慣を持っていた人がいたという。彼らもまた、歩くことが<ruby>思考<rt>しこう</rt></ruby>を深めるのに役立つと{{20}}。`,
-      `行き<ruby>詰<rt>づ</rt></ruby>まったときほど、机に座り続けて頑張ろうとしがちだ。けれども、そんなとき{{21}}、一度外へ出て風にあたってみるのがよいかもしれない。短い時間{{22}}、その一歩が新しい発想につながることもあるのだ。`
+      `スマートフォンやパソコンが<ruby>普及<rt>ふきゅう</rt></ruby>した<ruby>現在<rt>げんざい</rt></ruby>、仕事のメモや日記をすべてデジタルで<ruby>管理<rt>かんり</rt></ruby>する人が<ruby>増<rt>ふ</rt></ruby>えている。<ruby>検索<rt>けんさく</rt></ruby>がしやすく、<ruby>場所<rt>ばしょ</rt></ruby>を取らないという<ruby>利点<rt>りてん</rt></ruby>がある[[18]]、文字を「書く」<ruby>機会<rt>きかい</rt></ruby>が<ruby>減<rt>へ</rt></ruby>ったことで、<ruby>漢字<rt>かんじ</rt></ruby>を<ruby>忘<rt>わす</rt></ruby>れてしまったと感じる人も<ruby>少<rt>すく</rt></ruby>なくないだろう。`,
+      `私も<ruby>以前<rt>いぜん</rt></ruby>はデジタル派だった。[[19]]、<ruby>最近<rt>さいきん</rt></ruby>になって<ruby>思考<rt>しこう</rt></ruby>を<ruby>整理<rt>せいり</rt></ruby>するために紙のノートにペンで書くようになってから、ある<ruby>変化<rt>へんか</rt></ruby>に<ruby>気<rt>き</rt></ruby>がついた。自分の手で<ruby>一字<rt>いちじ</rt></ruby>ずつ書くことで、<ruby>頭<rt>あたま</rt></ruby>の中のぼんやりした<ruby>考<rt>かんが</rt></ruby>えが少しずつ<ruby>形<rt>かたち</rt></ruby>になっていくのである。`,
+      `もちろん、デジタル<ruby>機器<rt>きき</rt></ruby>の<ruby>便利<rt>べんり</rt></ruby>さを<ruby>否定<rt>ひてい</rt></ruby>する[[20]]。<ruby>効率<rt>こうりつ</rt></ruby>よく<ruby>情報<rt>じょうほう</rt></ruby>を<ruby>記録<rt>きろく</rt></ruby>するにはパソコンが<ruby>欠<rt>か</rt></ruby>かせない。だが、新しいアイデアを考えたり、自分の<ruby>気持<rt>きも</rt></ruby>ちを<ruby>整理<rt>せいり</rt></ruby>したりする[[21]]、手書きの時間は大きな<ruby>意味<rt>いみ</rt></ruby>を<ruby>持<rt>も</rt></ruby>つ。`,
+      `<ruby>目的<rt>もくてき</rt></ruby>に<ruby>合<rt>あ</rt></ruby>わせて両方をうまく<ruby>使<rt>つか</rt></ruby>い<ruby>分<rt>わ</rt></ruby>けることこそ、これからの<ruby>時代<rt>じだい</rt></ruby>を<ruby>快適<rt>かいてき</rt></ruby>に<ruby>過<rt>す</rt></ruby>ごすための<ruby>工夫<rt>くふう</rt></ruby>[[22]]。`
     ];
 
-    const QUESTIONS_S9 = [
+    const QUESTIONS_9 = [
       {
         id: 18,
         section: 9,
-        contextSnippet: `{{18}}、外に出て少し歩くだけで、不思議と頭が整理されることがある。`,
-        options: [`したがって`, `ちなみに`, `一方`, `すなわち`],
-        answer: 3,
-        grammar: `一方（で）`,
-        connection: `文の対比を導く接続詞`,
-        explanation: `前段の「机の前で画面を見つめ続けても頭が疲れる」状況と、後段の「外に出て歩くと頭が整理される」状況とを対比させるため、「一方」が最も適切です。`
+        contextSnippet: `…という<ruby>利点<rt>りてん</rt></ruby>がある 〔 18 〕、文字を「書く」<ruby>機会<rt>きかい</rt></ruby>が<ruby>減<rt>へ</rt></ruby>ったことで…`,
+        options: [`うえに`, `一方で`, `ばかりに`, `ことから`],
+        answer: 2,
+        grammar: `～一方で`,
+        explanation: `前半の「利点（プラス面）」と後半の「漢字を忘れてしまう（マイナス面）」を対比させるため、「〜一方で」が適切です。「うえに」は同じ方向の追加に使います。`
       },
       {
         id: 19,
         section: 9,
-        contextSnippet: `もちろん、散歩をすれば必ず素晴らしいアイデアが生まれる{{19}}。しかし、…`,
-        options: [`わけではない`, `にすぎない`, `べきではない`, `ほかはない`],
-        answer: 1,
-        grammar: `〜わけではない`,
-        connection: `普通形（ナ形-な／名詞-の・である）＋ わけではない`,
-        explanation: `「必ず〜というわけではない」で部分否定を表します。「もちろん〜わけではない。しかし〜」は論説文やエッセーでよく使われる譲歩と主張の型です。`
+        contextSnippet: `私も<ruby>以前<rt>いぜん</rt></ruby>はデジタル派だった。〔 19 〕、<ruby>最近<rt>さいきん</rt></ruby>になって…`,
+        options: [`したがって`, `つまり`, `ところが`, `ちなみに`],
+        answer: 3,
+        grammar: `ところが（接続詞）`,
+        explanation: `「以前はデジタル派だった」という状態から一転し、「最近は紙に書くようになって変化に気づいた」と展開が変わるため、逆接の「ところが」が入ります。`
       },
       {
         id: 20,
         section: 9,
-        contextSnippet: `彼らもまた、歩くことが<ruby>思考<rt>しこう</rt></ruby>を深めるのに役立つと{{20}}。`,
-        options: [`考えていたわけがない`, `考えるどころではなかった`, `考えざるを得なかった`, `考えていたに違いない`],
-        answer: 4,
-        grammar: `〜に違いない`,
-        connection: `普通形 ＋ に違いない`,
-        explanation: `「毎日散歩する習慣を持っていた」という事実から、「きっとそう考えていたはずだ」と強く推量する「〜に違いない」が文脈に合います。`
+        contextSnippet: `もちろん、デジタル<ruby>機器<rt>きき</rt></ruby>の<ruby>便利<rt>べんり</rt></ruby>さを<ruby>否定<rt>ひてい</rt></ruby>する 〔 20 〕。`,
+        options: [`わけにはいかない`, `わけではない`, `ほかはない`, `べきではない`],
+        answer: 2,
+        grammar: `～わけではない`,
+        explanation: `手書きの良さを述べつつも、「全面的にデジタルを否定しているのではない」と部分否定する「〜わけではない」が、次の「パソコンが欠かせない」と自然につながります。`
       },
       {
         id: 21,
         section: 9,
-        contextSnippet: `けれども、そんなとき{{21}}、一度外へ出て風にあたってみるのがよいかもしれない。`,
-        options: [`ばかり`, `こそ`, `にしては`, `につれて`],
-        answer: 2,
-        grammar: `〜こそ`,
-        connection: `名詞・指示語 ＋ こそ`,
-        explanation: `「行き詰まったそんなときだからこそ」と強調する「〜こそ」が入ります。「行き詰まったときほど〜しがちだ。けれども、そんなときこそ〜」と対比で強調しています。`
+        contextSnippet: `…自分の<ruby>気持<rt>きも</rt></ruby>ちを<ruby>整理<rt>せいり</rt></ruby>したりする 〔 21 〕、手書きの時間は大きな<ruby>意味<rt>いみ</rt></ruby>を<ruby>持<rt>も</rt></ruby>つ。`,
+        options: [`<ruby>上<rt>うえ</rt></ruby>で`, `きりで`, `あまり`, `ばかりに`],
+        answer: 1,
+        grammar: `～上で（〜するとき）`,
+        explanation: `「V辞書形＋上で」は「〜するとき／〜するにあたって」を表します。「きりで」「あまり」「ばかりに」は意味・接続ともに合いません。`
       },
       {
         id: 22,
         section: 9,
-        contextSnippet: `短い時間{{22}}、その一歩が新しい発想につながることもあるのだ。`,
-        options: [`だけあって`, `にわたって`, `とはいえ`, `に限らず`],
-        answer: 3,
-        grammar: `〜とはいえ`,
-        connection: `名詞／普通形 ＋ とはいえ`,
-        explanation: `「短い時間だとしても／短時間ではあるが」と前件を認めつつ、それでも大切な意味があることを後ろで述べる逆接表現です。`
+        contextSnippet: `…<ruby>快適<rt>かいてき</rt></ruby>に<ruby>過<rt>す</rt></ruby>ごすための<ruby>工夫<rt>くふう</rt></ruby> 〔 22 〕。`,
+        options: [`ではないだろうか`, `ざるを<ruby>得<rt>え</rt></ruby>ない`, `わけにはいかない`, `ものか`],
+        answer: 1,
+        grammar: `～ではないだろうか`,
+        explanation: `筆者の主張を柔らかくまとめる文末表現「（名詞＋）ではないだろうか」が入ります。「ざるを得ない」「わけにはいかない」は動詞に接続するため名詞「工夫」には続きません。`
       }
     ];
 
-    const ALL_QUESTIONS = [...QUESTIONS_S7, ...QUESTIONS_S8, ...QUESTIONS_S9];
+    const ALL_QUESTIONS = [...QUESTIONS_7, ...QUESTIONS_8, ...QUESTIONS_9];
 
-    let appState = {
+    let state = {
+      activeTab: '7',
       answers: {},
       starSlots: {
         13: [null, null, null, null],
@@ -1201,507 +1207,672 @@
         17: [null, null, null, null]
       },
       elapsedSeconds: 0,
-      submitted: false,
+      timerRunning: true,
+      isGraded: false,
       reviewFilter: 'all'
     };
 
-    let timerRunning = true;
     let timerIntervalId = null;
 
-    function formatTime(totalSec) {
-      const m = Math.floor(totalSec / 60);
-      const s = totalSec % 60;
-      const mm = String(m).padStart(2, '0');
-      const ss = String(s).padStart(2, '0');
+    function syncDockOffset() {
+      const dock = document.getElementById('exam-dock');
+      const main = document.getElementById('exam-main');
+      if (dock && main) {
+        main.style.paddingTop = (dock.offsetHeight + 16) + 'px';
+      }
+    }
+
+    function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        window.notebookAppApi.setAppState(state);
+      }
+    }
+
+    function formatTime(sec) {
+      const absSec = Math.abs(sec);
+      const mins = Math.floor(absSec / 60);
+      const rem = absSec % 60;
+      const mm = String(mins).padStart(2, '0');
+      const ss = String(rem).padStart(2, '0');
       return mm + ':' + ss;
     }
 
-    function updateTimerUI() {
-      const el = document.getElementById('timer-display');
-      if (el) el.textContent = formatTime(appState.elapsedSeconds);
+    function renderTimer() {
+      const readout = document.getElementById('timer-readout');
+      const sub = document.getElementById('timer-sub');
+      const digits = document.getElementById('timer-digits');
+      const toggleBtn = document.getElementById('timer-toggle-btn');
+      const iconPause = document.getElementById('icon-pause');
+      const iconPlay = document.getElementById('icon-play');
+
+      if (!readout || !sub || !digits) return;
+
+      const diff = TARGET_SECONDS - state.elapsedSeconds;
+      if (diff >= 0) {
+        readout.classList.remove('is-overtime');
+        sub.textContent = `残り`;
+        digits.textContent = formatTime(diff);
+      } else {
+        readout.classList.add('is-overtime');
+        sub.textContent = `超過`;
+        digits.textContent = `+` + formatTime(Math.abs(diff));
+      }
+
+      if (toggleBtn && iconPause && iconPlay) {
+        if (state.timerRunning && !state.isGraded) {
+          iconPause.classList.remove('is-hidden');
+          iconPlay.classList.add('is-hidden');
+          toggleBtn.setAttribute('aria-label', 'タイマーを一時停止');
+        } else {
+          iconPause.classList.add('is-hidden');
+          iconPlay.classList.remove('is-hidden');
+          toggleBtn.setAttribute('aria-label', 'タイマーを再開');
+        }
+        toggleBtn.disabled = state.isGraded;
+      }
     }
 
     function startTimerLoop() {
-      if (timerIntervalId) clearInterval(timerIntervalId);
+      if (timerIntervalId !== null) {
+        clearInterval(timerIntervalId);
+      }
       timerIntervalId = setInterval(function () {
-        if (!timerRunning || appState.submitted) return;
-        appState.elapsedSeconds += 1;
-        updateTimerUI();
-        if (appState.elapsedSeconds % 5 === 0) {
-          saveAppStateSafe();
+        if (state.timerRunning && !state.isGraded) {
+          state.elapsedSeconds += 1;
+          renderTimer();
+          if (state.elapsedSeconds % 5 === 0) {
+            persistState();
+          }
         }
       }, 1000);
     }
 
     function toggleTimer() {
-      if (appState.submitted) return;
-      timerRunning = !timerRunning;
-      const btn = document.getElementById('timer-toggle-btn');
-      const iconPause = document.getElementById('icon-pause');
-      const iconPlay = document.getElementById('icon-play');
-      if (btn) {
-        btn.setAttribute('aria-label', timerRunning ? 'タイマー一時停止' : 'タイマー再開');
-      }
-      if (iconPause) iconPause.classList.toggle('is-hidden', !timerRunning);
-      if (iconPlay) iconPlay.classList.toggle('is-hidden', timerRunning);
+      if (state.isGraded) return;
+      state.timerRunning = !state.timerRunning;
+      renderTimer();
+      persistState();
     }
 
-    async function saveAppStateSafe() {
-      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
-        try {
-          await window.notebookAppApi.setAppState({
-            answers: appState.answers,
-            starSlots: appState.starSlots,
-            elapsedSeconds: appState.elapsedSeconds,
-            submitted: appState.submitted,
-            reviewFilter: appState.reviewFilter
-          });
-        } catch (e) {
-          // Ignore transient persistence errors
-        }
-      }
-    }
-
-    function getAnsweredCount(sectionList) {
+    function countAnswered(sectionNum) {
+      const list = sectionNum === 7 ? QUESTIONS_7 : sectionNum === 8 ? QUESTIONS_8 : QUESTIONS_9;
       let count = 0;
-      for (let i = 0; i < sectionList.length; i += 1) {
-        const q = sectionList[i];
-        if (q.section === 8) {
-          const slots = appState.starSlots[q.id];
-          if (slots && slots.every(function (v) { return v !== null; })) {
-            count += 1;
-          }
-        } else if (appState.answers[q.id] !== undefined && appState.answers[q.id] !== null) {
-          count += 1;
-        }
+      for (let i = 0; i < list.length; i++) {
+        if (state.answers[list[i].id]) count += 1;
       }
       return count;
     }
 
     function updateProgressUI() {
-      const c7 = getAnsweredCount(QUESTIONS_S7);
-      const c8 = getAnsweredCount(QUESTIONS_S8);
-      const c9 = getAnsweredCount(QUESTIONS_S9);
+      const c7 = countAnswered(7);
+      const c8 = countAnswered(8);
+      const c9 = countAnswered(9);
       const total = c7 + c8 + c9;
 
-      const summary = document.getElementById('progress-summary');
-      if (summary) {
-        summary.textContent = '全22問（問題7〜問題9）｜回答済み ' + total + ' / 22';
+      const chip = document.getElementById('progress-chip');
+      if (chip) {
+        chip.textContent = `${total} / 22`;
+        chip.setAttribute('data-status', total === 22 ? 'ok' : 'info');
       }
 
-      const elC7 = document.getElementById('count-s7');
-      const elC8 = document.getElementById('count-s8');
-      const elC9 = document.getElementById('count-s9');
-      if (elC7) elC7.textContent = c7 + ' / 12';
-      if (elC8) elC8.textContent = c8 + ' / 5';
-      if (elC9) elC9.textContent = c9 + ' / 5';
+      const tc7 = document.getElementById('tab-count-7');
+      const tc8 = document.getElementById('tab-count-8');
+      const tc9 = document.getElementById('tab-count-9');
+      const t7 = document.getElementById('tab-7');
+      const t8 = document.getElementById('tab-8');
+      const t9 = document.getElementById('tab-9');
 
-      const nav7 = document.getElementById('nav-s7');
-      const nav8 = document.getElementById('nav-s8');
-      const nav9 = document.getElementById('nav-s9');
-      if (nav7) nav7.classList.toggle('is-complete', c7 === 12);
-      if (nav8) nav8.classList.toggle('is-complete', c8 === 5);
-      if (nav9) nav9.classList.toggle('is-complete', c9 === 5);
-    }
+      if (tc7) tc7.textContent = `${c7}/12`;
+      if (tc8) tc8.textContent = `${c8}/5`;
+      if (tc9) tc9.textContent = `${c9}/5`;
 
-    function jumpToSection(secId) {
-      const target = document.getElementById(secId);
-      if (target) {
-        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
-    }
+      if (t7) t7.classList.toggle('is-done', c7 === 12);
+      if (t8) t8.classList.toggle('is-done', c8 === 5);
+      if (t9) t9.classList.toggle('is-done', c9 === 5);
 
-    function jumpToQuestion(qId) {
-      const el = document.getElementById('q-block-' + qId);
-      if (el) {
-        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      }
-    }
-
-    function renderChoiceQuestion(q) {
-      const selected = appState.answers[q.id];
-      const isAnswered = selected !== undefined && selected !== null;
-      let stemHtml = '';
-
-      if (q.section === 7) {
-        let blankDisplay = '　　　';
-        let blankCls = 'blank-paren';
-        if (isAnswered) {
-          blankDisplay = q.options[selected - 1];
-          blankCls = 'blank-paren is-filled';
-        }
-        if (q.dialogue) {
-          stemHtml = '<p class="q-text">' +
-            '<span class="dialogue-line">' + q.dialogue[0] + '</span>' +
-            '<span class="dialogue-line">' + q.dialogue[1] + '<span class="' + blankCls + '">' + blankDisplay + '</span>' + q.after + '</span>' +
-            '</p>';
-        } else {
-          stemHtml = '<p class="q-text">' + q.before + '<span class="' + blankCls + '">' + blankDisplay + '</span>' + q.after + '</p>';
-        }
-      } else {
-        const preview = isAnswered ? q.options[selected - 1] : '　　　';
-        const previewCls = isAnswered ? 'blank-paren is-filled' : 'blank-paren';
-        stemHtml = '<p class="q-text">' + q.contextSnippet.replace('{{' + q.id + '}}', '<span class="' + previewCls + '">' + preview + '</span>') + '</p>';
-      }
-
-      let optsHtml = '';
-      for (let i = 0; i < q.options.length; i += 1) {
-        const optNum = i + 1;
-        const isSel = selected === optNum;
-        optsHtml += '<button type="button" class="option-btn' + (isSel ? ' is-selected' : '') + '" onclick="selectChoice(' + q.id + ', ' + optNum + ')" aria-pressed="' + (isSel ? 'true' : 'false') + '">' +
-          '<span class="opt-idx">' + optNum + '</span>' +
-          '<span>' + q.options[i] + '</span>' +
-          '</button>';
-      }
-
-      return '<div class="question-block" id="q-block-' + q.id + '">' +
-        '<div class="question-stem">' +
-          '<span class="q-num' + (isAnswered ? ' is-answered' : '') + '">' + q.id + '</span>' +
-          stemHtml +
-        '</div>' +
-        '<div class="options-grid">' + optsHtml + '</div>' +
-      '</div>';
-    }
-
-    function renderStarQuestion(q) {
-      const slots = appState.starSlots[q.id] || [null, null, null, null];
-      const isComplete = slots.every(function (v) { return v !== null; });
-
-      let slotsHtml = '<span class="star-slots-inline">';
-      for (let sIdx = 0; sIdx < 4; sIdx += 1) {
-        const placedOptNum = slots[sIdx];
-        const isStar = sIdx === 2;
-        const isFilled = placedOptNum !== null;
-        let cls = 'star-slot-btn';
-        if (isStar) cls += ' is-star';
-        if (isFilled) cls += ' is-filled';
-
-        let inner = '';
-        if (isFilled) {
-          inner = (isStar ? '<span class="star-mark">★</span>' : '') +
-            '<span>' + placedOptNum + ' ' + q.options[placedOptNum - 1] + '</span>' +
-            '<span class="slot-clear-x" aria-hidden="true">×</span>';
-        } else {
-          inner = isStar ? '<span class="star-mark">★</span>' : '<span>＿＿</span>';
-        }
-
-        const aria = isFilled
-          ? '空欄' + (sIdx + 1) + 'を戻す：' + q.options[placedOptNum - 1]
-          : (isStar ? '空欄3（★）' : '空欄' + (sIdx + 1));
-
-        slotsHtml += '<button type="button" class="' + cls + '" onclick="removeStarSlot(' + q.id + ', ' + sIdx + ')" aria-label="' + aria + '"' + (isFilled ? '' : ' disabled') + '>' + inner + '</button>';
-      }
-      slotsHtml += '</span>';
-
-      let optsHtml = '';
-      for (let i = 0; i < q.options.length; i += 1) {
-        const optNum = i + 1;
-        const isPlaced = slots.indexOf(optNum) !== -1;
-        optsHtml += '<button type="button" class="option-btn star-choice-btn' + (isPlaced ? ' is-placed' : '') + '" onclick="placeStarOption(' + q.id + ', ' + optNum + ')"' + (isPlaced ? ' disabled' : '') + '>' +
-          '<span class="opt-idx">' + optNum + '</span>' +
-          '<span>' + q.options[i] + '</span>' +
-          '</button>';
-      }
-
-      return '<div class="question-block" id="q-block-' + q.id + '">' +
-        '<div class="question-stem">' +
-          '<span class="q-num' + (isComplete ? ' is-answered' : '') + '">' + q.id + '</span>' +
-          '<p class="q-text star-sentence">' + q.before + slotsHtml + q.after + '</p>' +
-        '</div>' +
-        '<div class="options-grid">' + optsHtml + '</div>' +
-      '</div>';
-    }
-
-    function renderPassage() {
-      const container = document.getElementById('passage-container');
-      if (!container) return;
-      let html = '';
-      for (let i = 0; i < PASSAGE_PARAGRAPHS.length; i += 1) {
-        let p = PASSAGE_PARAGRAPHS[i];
-        for (let qIdx = 0; qIdx < QUESTIONS_S9.length; qIdx += 1) {
-          const q = QUESTIONS_S9[qIdx];
-          const token = '{{' + q.id + '}}';
-          if (p.indexOf(token) !== -1) {
-            const ans = appState.answers[q.id];
-            const isFilled = ans !== undefined && ans !== null;
-            const label = isFilled ? (q.id + ' ' + q.options[ans - 1]) : String(q.id);
-            const btnHtml = '<button type="button" class="passage-blank-btn' + (isFilled ? ' is-filled' : '') + '" onclick="jumpToQuestion(' + q.id + ')">' + label + '</button>';
-            p = p.replace(token, btnHtml);
-          }
-        }
-        html += '<p>' + p + '</p>';
-      }
-      container.innerHTML = html;
-    }
-
-    function renderExamQuestions() {
-      const l7 = document.getElementById('list-s7');
-      const l8 = document.getElementById('list-s8');
-      const l9 = document.getElementById('list-s9');
-
-      if (l7) {
-        let html7 = '';
-        for (let i = 0; i < QUESTIONS_S7.length; i += 1) {
-          html7 += renderChoiceQuestion(QUESTIONS_S7[i]);
-        }
-        l7.innerHTML = html7;
-      }
-
-      if (l8) {
-        let html8 = '';
-        for (let i = 0; i < QUESTIONS_S8.length; i += 1) {
-          html8 += renderStarQuestion(QUESTIONS_S8[i]);
-        }
-        l8.innerHTML = html8;
-      }
-
-      renderPassage();
-
-      if (l9) {
-        let html9 = '';
-        for (let i = 0; i < QUESTIONS_S9.length; i += 1) {
-          html9 += renderChoiceQuestion(QUESTIONS_S9[i]);
-        }
-        l9.innerHTML = html9;
-      }
-
-      updateProgressUI();
-    }
-
-    function resetSubmitArming() {
-      const btn = document.getElementById('submit-btn');
-      const warn = document.getElementById('submit-warning');
-      if (btn) {
+      const gradeBtns = ['grade-btn-7', 'grade-btn-8', 'grade-btn-9'];
+      for (let i = 0; i < gradeBtns.length; i++) {
+        const btn = document.getElementById(gradeBtns[i]);
+        if (!btn) continue;
         btn.dataset.armed = 'false';
-        btn.textContent = '採点する';
+        if (state.isGraded) {
+          btn.textContent = `結果・解説を見る`;
+        } else if (total === 22) {
+          btn.textContent = `採点する（22問すべて解答済み）`;
+        } else {
+          btn.textContent = `採点する（${total}/22）`;
+        }
       }
-      if (warn) {
-        warn.classList.add('is-hidden');
-        warn.textContent = '';
+    }
+
+    function switchTab(tabKey) {
+      state.activeTab = tabKey;
+
+      const keys = ['7', '8', '9', 'review'];
+      for (let i = 0; i < keys.length; i++) {
+        const k = keys[i];
+        const tab = document.getElementById('tab-' + k);
+        const panel = document.getElementById('panel-' + k);
+        const isTarget = k === tabKey;
+        if (tab) {
+          tab.classList.toggle('is-active', isTarget);
+          tab.setAttribute('aria-selected', isTarget ? 'true' : 'false');
+        }
+        if (panel) {
+          panel.classList.toggle('is-hidden', !isTarget);
+        }
       }
+
+      window.scrollTo({ top: 0, behavior: 'auto' });
+      syncDockOffset();
+      persistState();
     }
 
     function selectChoice(qId, optNum) {
-      if (appState.submitted) return;
-      appState.answers[qId] = optNum;
-      resetSubmitArming();
-      renderExamQuestions();
-      saveAppStateSafe();
+      if (state.isGraded) return;
+      state.answers[qId] = optNum;
+      renderSection7();
+      renderPassage();
+      renderSection9();
+      updateProgressUI();
+      persistState();
     }
 
-    function placeStarOption(qId, optNum) {
-      if (appState.submitted) return;
-      const slots = appState.starSlots[qId] || [null, null, null, null];
-      if (slots.indexOf(optNum) !== -1) return;
-      const emptyIdx = slots.indexOf(null);
-      if (emptyIdx === -1) return;
-      slots[emptyIdx] = optNum;
-      appState.starSlots[qId] = slots;
-      if (slots[2] !== null) {
-        appState.answers[qId] = slots[2];
+    function placeStarChoice(qId, optNum) {
+      if (state.isGraded) return;
+      const slots = state.starSlots[qId] || [null, null, null, null];
+      const existingIdx = slots.indexOf(optNum);
+      if (existingIdx !== -1) {
+        slots[existingIdx] = null;
       } else {
-        delete appState.answers[qId];
+        const emptyIdx = slots.indexOf(null);
+        if (emptyIdx !== -1) {
+          slots[emptyIdx] = optNum;
+        }
       }
-      resetSubmitArming();
-      renderExamQuestions();
-      saveAppStateSafe();
+      state.starSlots[qId] = slots;
+      if (slots[2] !== null) {
+        state.answers[qId] = slots[2];
+      } else {
+        delete state.answers[qId];
+      }
+      renderSection8();
+      updateProgressUI();
+      persistState();
     }
 
     function removeStarSlot(qId, slotIdx) {
-      if (appState.submitted) return;
-      const slots = appState.starSlots[qId] || [null, null, null, null];
+      if (state.isGraded) return;
+      const slots = state.starSlots[qId] || [null, null, null, null];
       if (slots[slotIdx] === null) return;
       slots[slotIdx] = null;
-      appState.starSlots[qId] = slots;
+      state.starSlots[qId] = slots;
       if (slots[2] !== null) {
-        appState.answers[qId] = slots[2];
+        state.answers[qId] = slots[2];
       } else {
-        delete appState.answers[qId];
+        delete state.answers[qId];
       }
-      resetSubmitArming();
-      renderExamQuestions();
-      saveAppStateSafe();
+      renderSection8();
+      updateProgressUI();
+      persistState();
     }
 
-    function handleSubmit(btn) {
-      const c7 = getAnsweredCount(QUESTIONS_S7);
-      const c8 = getAnsweredCount(QUESTIONS_S8);
-      const c9 = getAnsweredCount(QUESTIONS_S9);
-      const totalAnswered = c7 + c8 + c9;
-      const missing = 22 - totalAnswered;
+    function jumpToQuestion9(qId) {
+      const el = document.getElementById('q-card-' + qId);
+      const dock = document.getElementById('exam-dock');
+      if (!el) return;
+      const offset = dock ? dock.offsetHeight + 12 : 120;
+      const top = el.getBoundingClientRect().top + window.scrollY - offset;
+      window.scrollTo({ top: top, behavior: 'smooth' });
+    }
 
-      if (missing > 0 && btn.dataset.armed !== 'true') {
-        btn.dataset.armed = 'true';
-        btn.textContent = 'もう一度押して採点する';
-        const warn = document.getElementById('submit-warning');
-        if (warn) {
-          warn.textContent = '未回答が ' + missing + ' 問あります。';
-          warn.classList.remove('is-hidden');
+    function buildFeedbackHtml(q) {
+      if (!state.isGraded) return ``;
+      const userAns = state.answers[q.id];
+      const isOk = userAns === q.answer;
+      const statusCls = isOk ? `is-ok` : `is-ng`;
+      const mark = isOk ? `○ 正解` : `× 不正解`;
+      const userLabel = userAns ? `${userAns}. ${q.options[userAns - 1]}` : `未解答`;
+      const corrLabel = `${q.answer}. ${q.options[q.answer - 1]}`;
+
+      let starLine = ``;
+      if (q.section === 8 && q.correctOrder) {
+        const parts = q.correctOrder.map(function (num, idx) {
+          const text = q.options[num - 1];
+          return idx === 2 ? `★ ${num}.${text}` : `${num}.${text}`;
+        });
+        starLine = `<div class="star-order-line">正しい語順：${parts.join(' → ')}</div>`;
+      }
+
+      return `
+        <div class="q-feedback ${statusCls}">
+          <div class="q-feedback-head">${mark}（正解：${corrLabel} ／ あなたの解答：${userLabel}）</div>
+          <div>${q.explanation}</div>
+          ${starLine}
+        </div>
+      `;
+    }
+
+    function renderSection7() {
+      const container = document.getElementById('list-7');
+      if (!container) return;
+      let html = ``;
+
+      for (let i = 0; i < QUESTIONS_7.length; i++) {
+        const q = QUESTIONS_7[i];
+        const selected = state.answers[q.id];
+        const isOk = state.isGraded && selected === q.answer;
+        const isNg = state.isGraded && selected !== q.answer;
+
+        let cardCls = `q-card`;
+        if (state.isGraded) {
+          cardCls += isOk ? ` is-correct` : ` is-wrong`;
+        } else if (selected) {
+          cardCls += ` is-answered`;
         }
+
+        const blankText = selected ? q.options[selected - 1] : `　　　`;
+        const blankCls = selected ? `blank-inline` : `blank-inline is-empty`;
+
+        let statusChip = ``;
+        if (state.isGraded) {
+          statusChip = isOk
+            ? `<span class="chip" data-status="ok">正解</span>`
+            : `<span class="chip" data-status="alert">不正解</span>`;
+        } else if (selected) {
+          statusChip = `<span class="chip" data-status="info">解答 ${selected}</span>`;
+        }
+
+        let optsHtml = ``;
+        for (let j = 0; j < q.options.length; j++) {
+          const optNum = j + 1;
+          let btnCls = `option-btn`;
+          if (state.isGraded) {
+            if (optNum === q.answer) btnCls += ` is-correct-choice`;
+            else if (optNum === selected) btnCls += ` is-wrong-choice`;
+          } else if (optNum === selected) {
+            btnCls += ` is-selected`;
+          }
+          const disAttr = state.isGraded ? `disabled` : ``;
+          optsHtml += `
+            <button type="button" class="${btnCls}" ${disAttr} onclick="selectChoice(${q.id}, ${optNum})">
+              <span class="opt-num">${optNum}</span>
+              <span>${q.options[j]}</span>
+            </button>
+          `;
+        }
+
+        html += `
+          <article id="q-card-${q.id}" class="${cardCls}">
+            <div class="q-header">
+              <span class="q-num">問 ${q.id}</span>
+              ${statusChip}
+            </div>
+            <p class="q-stem">${q.stemBefore}<span class="${blankCls}">${blankText}</span>${q.stemAfter}</p>
+            <div class="options-grid">${optsHtml}</div>
+            ${buildFeedbackHtml(q)}
+          </article>
+        `;
+      }
+
+      container.innerHTML = html;
+    }
+
+    function renderSection8() {
+      const container = document.getElementById('list-8');
+      if (!container) return;
+      let html = ``;
+
+      for (let i = 0; i < QUESTIONS_8.length; i++) {
+        const q = QUESTIONS_8[i];
+        const slots = state.starSlots[q.id] || [null, null, null, null];
+        const selectedStar = state.answers[q.id];
+        const isOk = state.isGraded && selectedStar === q.answer;
+
+        let cardCls = `q-card`;
+        if (state.isGraded) {
+          cardCls += isOk ? ` is-correct` : ` is-wrong`;
+        } else if (selectedStar) {
+          cardCls += ` is-answered`;
+        }
+
+        let statusChip = ``;
+        if (state.isGraded) {
+          statusChip = isOk
+            ? `<span class="chip" data-status="ok">正解</span>`
+            : `<span class="chip" data-status="alert">不正解</span>`;
+        } else if (selectedStar) {
+          statusChip = `<span class="chip" data-status="info">★ = ${selectedStar}</span>`;
+        }
+
+        let slotsHtml = ``;
+        for (let s = 0; s < 4; s++) {
+          const placedNum = slots[s];
+          const isStar = s === 2;
+          let slotCls = `star-slot-btn`;
+          if (isStar) slotCls += ` is-star-slot`;
+          if (placedNum !== null) slotCls += ` is-filled`;
+
+          const badgeLabel = isStar ? `★` : String(s + 1);
+          const contentLabel = placedNum !== null
+            ? `${placedNum}. ${q.options[placedNum - 1]}`
+            : (isStar ? `★` : `＿＿`);
+          const disAttr = state.isGraded ? `disabled` : ``;
+
+          slotsHtml += `
+            <button type="button" class="${slotCls}" ${disAttr} onclick="removeStarSlot(${q.id}, ${s})">
+              <span class="slot-badge">${badgeLabel}</span>
+              <span>${contentLabel}</span>
+            </button>
+          `;
+        }
+
+        let optsHtml = ``;
+        for (let j = 0; j < q.options.length; j++) {
+          const optNum = j + 1;
+          const slotIdx = slots.indexOf(optNum);
+          const isPlaced = slotIdx !== -1;
+
+          let btnCls = `option-btn star-choice-btn`;
+          if (state.isGraded) {
+            if (optNum === q.answer) btnCls += ` is-correct-choice`;
+            else if (optNum === selectedStar) btnCls += ` is-wrong-choice`;
+          } else if (isPlaced) {
+            btnCls += ` is-placed`;
+          }
+          const disAttr = state.isGraded ? `disabled` : ``;
+
+          optsHtml += `
+            <button type="button" class="${btnCls}" ${disAttr} onclick="placeStarChoice(${q.id}, ${optNum})">
+              <span class="opt-num">${optNum}</span>
+              <span>${q.options[j]}</span>
+            </button>
+          `;
+        }
+
+        let liveStemMid = ``;
+        for (let s = 0; s < 4; s++) {
+          const pNum = slots[s];
+          const isStar = s === 2;
+          if (pNum !== null) {
+            liveStemMid += `<span class="blank-inline">${isStar ? '★ ' : ''}${q.options[pNum - 1]}</span>`;
+          } else {
+            liveStemMid += `<span class="blank-inline is-empty">${isStar ? '★' : '＿＿'}</span>`;
+          }
+        }
+
+        html += `
+          <article id="q-card-${q.id}" class="${cardCls}">
+            <div class="q-header">
+              <span class="q-num">問 ${q.id}（★問題）</span>
+              ${statusChip}
+            </div>
+            <p class="q-stem">${q.stemBefore}${liveStemMid}${q.stemAfter}</p>
+            <div class="star-slots-row" aria-label="並べ替え空欄">${slotsHtml}</div>
+            <div class="options-grid">${optsHtml}</div>
+            ${buildFeedbackHtml(q)}
+          </article>
+        `;
+      }
+
+      container.innerHTML = html;
+    }
+
+    function renderPassage() {
+      const box = document.getElementById('passage-box');
+      if (!box) return;
+
+      let paragraphsHtml = ``;
+      for (let i = 0; i < PASSAGE_PARAGRAPHS.length; i++) {
+        let text = PASSAGE_PARAGRAPHS[i];
+        text = text.replace(/\[\[(\d+)\]\]/g, function (match, numStr) {
+          const qId = Number(numStr);
+          const q = QUESTIONS_9.find(function (item) { return item.id === qId; });
+          const sel = state.answers[qId];
+          const label = sel && q ? `${qId}: ${q.options[sel - 1]}` : ` ${qId} `;
+          const cls = sel ? `passage-blank-btn is-filled` : `passage-blank-btn`;
+          return `<button type="button" class="${cls}" onclick="jumpToQuestion9(${qId})">${label}</button>`;
+        });
+        paragraphsHtml += `<p>${text}</p>`;
+      }
+
+      box.innerHTML = `<div class="passage-text">${paragraphsHtml}</div>`;
+    }
+
+    function renderSection9() {
+      const container = document.getElementById('list-9');
+      if (!container) return;
+      let html = ``;
+
+      for (let i = 0; i < QUESTIONS_9.length; i++) {
+        const q = QUESTIONS_9[i];
+        const selected = state.answers[q.id];
+        const isOk = state.isGraded && selected === q.answer;
+
+        let cardCls = `q-card`;
+        if (state.isGraded) {
+          cardCls += isOk ? ` is-correct` : ` is-wrong`;
+        } else if (selected) {
+          cardCls += ` is-answered`;
+        }
+
+        let statusChip = ``;
+        if (state.isGraded) {
+          statusChip = isOk
+            ? `<span class="chip" data-status="ok">正解</span>`
+            : `<span class="chip" data-status="alert">不正解</span>`;
+        } else if (selected) {
+          statusChip = `<span class="chip" data-status="info">解答 ${selected}</span>`;
+        }
+
+        let optsHtml = ``;
+        for (let j = 0; j < q.options.length; j++) {
+          const optNum = j + 1;
+          let btnCls = `option-btn`;
+          if (state.isGraded) {
+            if (optNum === q.answer) btnCls += ` is-correct-choice`;
+            else if (optNum === selected) btnCls += ` is-wrong-choice`;
+          } else if (optNum === selected) {
+            btnCls += ` is-selected`;
+          }
+          const disAttr = state.isGraded ? `disabled` : ``;
+          optsHtml += `
+            <button type="button" class="${btnCls}" ${disAttr} onclick="selectChoice(${q.id}, ${optNum})">
+              <span class="opt-num">${optNum}</span>
+              <span>${q.options[j]}</span>
+            </button>
+          `;
+        }
+
+        html += `
+          <article id="q-card-${q.id}" class="${cardCls}">
+            <div class="q-header">
+              <span class="q-num">問 ${q.id}</span>
+              ${statusChip}
+            </div>
+            <p class="q-stem">${q.contextSnippet}</p>
+            <div class="options-grid">${optsHtml}</div>
+            ${buildFeedbackHtml(q)}
+          </article>
+        `;
+      }
+
+      container.innerHTML = html;
+    }
+
+    function calcScores() {
+      let s7 = 0;
+      let s8 = 0;
+      let s9 = 0;
+      for (let i = 0; i < QUESTIONS_7.length; i++) {
+        if (state.answers[QUESTIONS_7[i].id] === QUESTIONS_7[i].answer) s7 += 1;
+      }
+      for (let i = 0; i < QUESTIONS_8.length; i++) {
+        if (state.answers[QUESTIONS_8[i].id] === QUESTIONS_8[i].answer) s8 += 1;
+      }
+      for (let i = 0; i < QUESTIONS_9.length; i++) {
+        if (state.answers[QUESTIONS_9[i].id] === QUESTIONS_9[i].answer) s9 += 1;
+      }
+      return { s7: s7, s8: s8, s9: s9, total: s7 + s8 + s9 };
+    }
+
+    function renderReview() {
+      const tabRev = document.getElementById('tab-review');
+      const tabRevCount = document.getElementById('tab-count-review');
+      const summaryBox = document.getElementById('summary-box');
+      const reviewList = document.getElementById('review-list');
+      if (!tabRev || !summaryBox || !reviewList) return;
+
+      if (!state.isGraded) {
+        tabRev.classList.add('is-hidden');
         return;
       }
 
-      appState.submitted = true;
-      timerRunning = false;
-      saveAppStateSafe();
-      showResultsView();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
+      const scores = calcScores();
+      const pct = Math.round((scores.total / 22) * 100);
+      const wrongCount = 22 - scores.total;
 
-    function isQuestionCorrect(q) {
-      if (q.section === 8) {
-        const slots = appState.starSlots[q.id];
-        return Boolean(slots && slots[2] === q.answer);
+      tabRev.classList.remove('is-hidden');
+      if (tabRevCount) tabRevCount.textContent = `${scores.total}/22`;
+
+      summaryBox.innerHTML = `
+        <div class="summary-top">
+          <div>
+            <div class="stat-label">総合スコア</div>
+            <div class="summary-score">${scores.total} / 22 <span style="font-size: 1rem; color: var(--on-surface-variant);">(${pct}%)</span></div>
+          </div>
+          <span class="chip" data-status="${pct >= 60 ? 'ok' : 'alert'}">解答時間 ${formatTime(state.elapsedSeconds)}</span>
+        </div>
+        <div class="summary-grid">
+          <div class="stat-tile">
+            <div class="stat-label">問題7</div>
+            <div class="stat-val">${scores.s7} / 12</div>
+          </div>
+          <div class="stat-tile">
+            <div class="stat-label">問題8 ★</div>
+            <div class="stat-val">${scores.s8} / 5</div>
+          </div>
+          <div class="stat-tile">
+            <div class="stat-label">問題9</div>
+            <div class="stat-val">${scores.s9} / 5</div>
+          </div>
+        </div>
+      `;
+
+      const fAll = document.getElementById('filter-all');
+      const fWrong = document.getElementById('filter-wrong');
+      const fCorrect = document.getElementById('filter-correct');
+      if (fAll) {
+        fAll.textContent = `すべて (22)`;
+        fAll.classList.toggle('is-active', state.reviewFilter === 'all');
       }
-      return appState.answers[q.id] === q.answer;
-    }
-
-    function getUserAnswerText(q) {
-      if (q.section === 8) {
-        const slots = appState.starSlots[q.id];
-        if (!slots || slots[2] === null) return '未回答';
-        return slots[2] + ' ' + q.options[slots[2] - 1];
+      if (fWrong) {
+        fWrong.textContent = `まちがえた問題 (${wrongCount})`;
+        fWrong.classList.toggle('is-active', state.reviewFilter === 'wrong');
       }
-      const ans = appState.answers[q.id];
-      if (ans === undefined || ans === null) return '未回答';
-      return ans + ' ' + q.options[ans - 1];
-    }
-
-    function renderCompletedSentence(q) {
-      if (q.section === 7) {
-        const ansHtml = '<span class="ans-highlight">' + q.options[q.answer - 1] + '</span>';
-        if (q.dialogue) {
-          return '<span class="dialogue-line">' + q.dialogue[0] + '</span>' +
-            '<span class="dialogue-line">' + q.dialogue[1] + ansHtml + q.after + '</span>';
-        }
-        return q.before + ansHtml + q.after;
+      if (fCorrect) {
+        fCorrect.textContent = `正解した問題 (${scores.total})`;
+        fCorrect.classList.toggle('is-active', state.reviewFilter === 'correct');
       }
-      if (q.section === 8) {
-        let mid = '';
-        for (let i = 0; i < 4; i += 1) {
-          const optNum = q.order[i];
-          const text = q.options[optNum - 1];
-          if (i === 2) {
-            mid += ' <span class="ans-highlight">★ ' + text + '</span> ';
-          } else {
-            mid += ' ' + text + ' ';
-          }
-        }
-        return q.before + mid + q.after;
-      }
-      const token = '{{' + q.id + '}}';
-      const ansHtml = '<span class="ans-highlight">' + q.options[q.answer - 1] + '</span>';
-      return q.contextSnippet.replace(token, ansHtml);
-    }
 
-    function renderReviewList() {
-      const listEl = document.getElementById('review-list');
-      if (!listEl) return;
-
-      let html = '';
-      let shownCount = 0;
-
-      for (let i = 0; i < ALL_QUESTIONS.length; i += 1) {
+      let html = ``;
+      for (let i = 0; i < ALL_QUESTIONS.length; i++) {
         const q = ALL_QUESTIONS[i];
-        const correct = isQuestionCorrect(q);
-        if (appState.reviewFilter === 'wrong' && correct) continue;
-        shownCount += 1;
+        const userAns = state.answers[q.id];
+        const isOk = userAns === q.answer;
 
-        const secName = q.section === 7 ? '問題7' : (q.section === 8 ? '問題8（★）' : '問題9');
-        const statusHtml = correct
-          ? '<span class="status-tag is-correct">正解</span>'
-          : '<span class="status-tag is-wrong">不正解</span>';
+        if (state.reviewFilter === 'wrong' && isOk) continue;
+        if (state.reviewFilter === 'correct' && !isOk) continue;
 
-        const userAnsText = getUserAnswerText(q);
-        const correctAnsText = q.answer + ' ' + q.options[q.answer - 1];
+        const cardCls = isOk ? `review-card` : `review-card is-ng`;
+        const chipHtml = isOk
+          ? `<span class="chip" data-status="ok">○ 正解</span>`
+          : `<span class="chip" data-status="alert">× 不正解</span>`;
 
-        html += '<article class="review-card' + (correct ? '' : ' is-wrong') + '">' +
-          '<div class="review-top">' +
-            '<span class="review-q-label">' + secName + '・問' + q.id + '</span>' +
-            statusHtml +
-          '</div>' +
-          '<p class="review-sentence">' + renderCompletedSentence(q) + '</p>' +
-          '<div class="review-answers-row">' +
-            '<span><strong>あなたの解答：</strong>' + userAnsText + '</span>' +
-            '<span><strong>正答：</strong>' + correctAnsText + '</span>' +
-          '</div>' +
-          '<div class="review-exp-box">' +
-            '<div class="grammar-tag-row">' +
-              '<span class="grammar-pill">' + q.grammar + '</span>' +
-              '<span class="conn-rule">' + q.connection + '</span>' +
-            '</div>' +
-            '<div>' + q.explanation + '</div>' +
-          '</div>' +
-        '</article>';
+        const userText = userAns ? `${userAns}. ${q.options[userAns - 1]}` : `未解答`;
+        const corrText = `${q.answer}. ${q.options[q.answer - 1]}`;
+
+        let sentenceHtml = ``;
+        if (q.section === 7) {
+          sentenceHtml = `${q.stemBefore}<span class="blank-inline">${q.options[q.answer - 1]}</span>${q.stemAfter}`;
+        } else if (q.section === 8) {
+          const ordered = q.correctOrder.map(function (num, idx) {
+            return idx === 2 ? `<span class="blank-inline">★ ${q.options[num - 1]}</span>` : ` ${q.options[num - 1]} `;
+          });
+          sentenceHtml = `${q.stemBefore}${ordered.join('')}${q.stemAfter}`;
+        } else {
+          sentenceHtml = q.contextSnippet.replace(/〔\s*\d+\s*〕/, `<span class="blank-inline">${q.options[q.answer - 1]}</span>`);
+        }
+
+        html += `
+          <article class="${cardCls}">
+            <div class="q-header">
+              <span class="q-num">問 ${q.id}（問題${q.section}） ・ ${q.grammar}</span>
+              ${chipHtml}
+            </div>
+            <p class="q-stem">${sentenceHtml}</p>
+            <div class="review-answer-row">
+              <span class="chip" data-status="ok">正解：${corrText}</span>
+              <span class="chip" data-status="${isOk ? 'ok' : 'alert'}">あなた：${userText}</span>
+            </div>
+            <div class="review-explain">${q.explanation}</div>
+          </article>
+        `;
       }
 
-      if (shownCount === 0 && appState.reviewFilter === 'wrong') {
-        html = '<div class="empty-review">全問正解です。誤答はありません。</div>';
+      if (!html) {
+        html = `<div class="summary-card">該当する問題はありません。</div>`;
       }
 
-      listEl.innerHTML = html;
+      reviewList.innerHTML = html;
     }
 
-    function setReviewFilter(mode) {
-      appState.reviewFilter = mode;
-      const btnAll = document.getElementById('filter-all');
-      const btnWrong = document.getElementById('filter-wrong');
-      if (btnAll) btnAll.classList.toggle('is-active', mode === 'all');
-      if (btnWrong) btnWrong.classList.toggle('is-active', mode === 'wrong');
-      renderReviewList();
-      saveAppStateSafe();
+    function setReviewFilter(filterKey) {
+      state.reviewFilter = filterKey;
+      renderReview();
+      persistState();
     }
 
-    function showResultsView() {
-      const examView = document.getElementById('exam-view');
-      const resultsView = document.getElementById('results-view');
-      const sectionNav = document.getElementById('section-nav');
-      const timerBtn = document.getElementById('timer-toggle-btn');
-
-      if (examView) examView.classList.add('is-hidden');
-      if (sectionNav) sectionNav.classList.add('is-hidden');
-      if (timerBtn) timerBtn.classList.add('is-hidden');
-      if (resultsView) resultsView.classList.remove('is-hidden');
-
-      let s7Ok = 0;
-      let s8Ok = 0;
-      let s9Ok = 0;
-
-      for (let i = 0; i < QUESTIONS_S7.length; i += 1) {
-        if (isQuestionCorrect(QUESTIONS_S7[i])) s7Ok += 1;
-      }
-      for (let i = 0; i < QUESTIONS_S8.length; i += 1) {
-        if (isQuestionCorrect(QUESTIONS_S8[i])) s8Ok += 1;
-      }
-      for (let i = 0; i < QUESTIONS_S9.length; i += 1) {
-        if (isQuestionCorrect(QUESTIONS_S9[i])) s9Ok += 1;
+    function handleGradeClick(btn) {
+      if (state.isGraded) {
+        switchTab('review');
+        return;
       }
 
-      const totalOk = s7Ok + s8Ok + s9Ok;
-      const wrongCount = 22 - totalOk;
-      const pct = Math.round((totalOk / 22) * 100);
+      const answeredTotal = countAnswered(7) + countAnswered(8) + countAnswered(9);
+      const unanswered = 22 - answeredTotal;
+      if (unanswered > 0 && btn && btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `未解答が${unanswered}問あります（もう一度タップで採点）`;
+        return;
+      }
 
-      const elBig = document.getElementById('score-big');
-      const elSub = document.getElementById('score-sub');
-      const elR7 = document.getElementById('res-s7');
-      const elR8 = document.getElementById('res-s8');
-      const elR9 = document.getElementById('res-s9');
-      const elFilterWrong = document.getElementById('filter-wrong');
-      const elSummary = document.getElementById('progress-summary');
-
-      if (elBig) elBig.textContent = totalOk + ' / 22 問正解';
-      if (elSub) elSub.textContent = '正答率 ' + pct + '% ｜ 所要時間 ' + formatTime(appState.elapsedSeconds);
-      if (elR7) elR7.textContent = s7Ok + ' / 12';
-      if (elR8) elR8.textContent = s8Ok + ' / 5';
-      if (elR9) elR9.textContent = s9Ok + ' / 5';
-      if (elFilterWrong) elFilterWrong.textContent = '誤答のみ（' + wrongCount + '）';
-      if (elSummary) elSummary.textContent = '採点完了｜正解 ' + totalOk + ' / 22 問';
-
-      setReviewFilter(appState.reviewFilter || 'all');
+      state.isGraded = true;
+      state.timerRunning = false;
+      renderTimer();
+      renderSection7();
+      renderSection8();
+      renderPassage();
+      renderSection9();
+      renderReview();
+      updateProgressUI();
+      switchTab('review');
+      persistState();
     }
 
-    function resetExam() {
-      appState = {
+    function handleResetClick(btn) {
+      if (btn && btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `もう一度タップでリセット`;
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = 'false';
+        btn.textContent = `最初からやり直す`;
+      }
+
+      state = {
+        activeTab: '7',
         answers: {},
         starSlots: {
           13: [null, null, null, null],
@@ -1711,33 +1882,32 @@
           17: [null, null, null, null]
         },
         elapsedSeconds: 0,
-        submitted: false,
+        timerRunning: true,
+        isGraded: false,
         reviewFilter: 'all'
       };
-      timerRunning = true;
 
-      const examView = document.getElementById('exam-view');
-      const resultsView = document.getElementById('results-view');
-      const sectionNav = document.getElementById('section-nav');
-      const timerBtn = document.getElementById('timer-toggle-btn');
-      const iconPause = document.getElementById('icon-pause');
-      const iconPlay = document.getElementById('icon-play');
+      renderTimer();
+      renderSection7();
+      renderSection8();
+      renderPassage();
+      renderSection9();
+      renderReview();
+      updateProgressUI();
+      switchTab('7');
+      persistState();
+    }
 
-      if (examView) examView.classList.remove('is-hidden');
-      if (sectionNav) sectionNav.classList.remove('is-hidden');
-      if (timerBtn) {
-        timerBtn.classList.remove('is-hidden');
-        timerBtn.setAttribute('aria-label', 'タイマー一時停止');
-      }
-      if (iconPause) iconPause.classList.remove('is-hidden');
-      if (iconPlay) iconPlay.classList.add('is-hidden');
-      if (resultsView) resultsView.classList.add('is-hidden');
-
-      resetSubmitArming();
-      updateTimerUI();
-      renderExamQuestions();
-      saveAppStateSafe();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+    function renderAll() {
+      renderTimer();
+      renderSection7();
+      renderSection8();
+      renderPassage();
+      renderSection9();
+      renderReview();
+      updateProgressUI();
+      switchTab(state.activeTab || '7');
+      syncDockOffset();
     }
 
     async function initApp() {
@@ -1745,25 +1915,27 @@
         try {
           const saved = await window.notebookAppApi.getAppState();
           if (saved && typeof saved === 'object') {
-            if (saved.answers) appState.answers = saved.answers;
-            if (saved.starSlots) appState.starSlots = saved.starSlots;
-            if (typeof saved.elapsedSeconds === 'number') appState.elapsedSeconds = saved.elapsedSeconds;
-            if (typeof saved.submitted === 'boolean') appState.submitted = saved.submitted;
-            if (saved.reviewFilter) appState.reviewFilter = saved.reviewFilter;
+            if (saved.answers) state.answers = saved.answers;
+            if (saved.starSlots) state.starSlots = saved.starSlots;
+            if (typeof saved.elapsedSeconds === 'number') state.elapsedSeconds = saved.elapsedSeconds;
+            if (typeof saved.timerRunning === 'boolean') state.timerRunning = saved.timerRunning;
+            if (typeof saved.isGraded === 'boolean') state.isGraded = saved.isGraded;
+            if (saved.reviewFilter) state.reviewFilter = saved.reviewFilter;
+            if (saved.activeTab) state.activeTab = saved.activeTab;
           }
-        } catch (e) {
-          // Proceed with fresh state
+        } catch (err) {
+          // Proceed with default state if load fails
         }
       }
 
-      updateTimerUI();
-      renderExamQuestions();
+      renderAll();
+      startTimerLoop();
 
-      if (appState.submitted) {
-        timerRunning = false;
-        showResultsView();
-      } else {
-        startTimerLoop();
+      window.addEventListener('resize', syncDockOffset);
+      const dockEl = document.getElementById('exam-dock');
+      if (dockEl && typeof ResizeObserver !== 'undefined') {
+        const ro = new ResizeObserver(syncDockOffset);
+        ro.observe(dockEl);
       }
 
       if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {

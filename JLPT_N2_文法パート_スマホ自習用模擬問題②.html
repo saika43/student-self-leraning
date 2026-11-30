@@ -5,27 +5,26 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="artifact-type" content="tool">
   <meta name="design-style" content="haven">
-  <title>JLPT N2 文法パート 模擬問題②（第2回）</title>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Hanken+Grotesk:wght@400;500&family=Noto+Sans+JP:wght@400;500;600&display=swap" rel="stylesheet">
+  <title>JLPT N2 文法 模擬問題②</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400..700;1,400..700&family=Noto+Sans+JP:wght@400;500;600;700&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
     :root {
       color-scheme: light;
 
-      /* Page and surfaces (Haven) */
+      /* 1. Haven style tokens */
       --background: #f5f6f5;
       --surface-container-low: #ffffff;
       --surface-container: #e3ebe2;
       --surface-container-high: #dbe2dd;
 
-      /* Ink */
       --on-surface: #23272a;
       --on-surface-variant: #5c6468;
 
-      /* Rules */
       --outline: #c9d0cc;
       --outline-variant: #dde2df;
 
-      /* Accents */
       --primary: #3c5a6e;
       --on-primary: #ffffff;
       --primary-container: #e2e9ee;
@@ -35,41 +34,39 @@
       --error: #a63d32;
       --on-error: #ffffff;
 
-      /* Data series */
       --data-1: #3c5a6e;
       --data-2: #5f7c63;
       --data-3: #a8694a;
       --data-4: #8a7a68;
       --data-context: #c3cac6;
 
-      /* Fonts */
+      /* Non-Latin script first as required */
       --font-headline: 'Noto Sans JP', 'Outfit', sans-serif;
       --font-body: 'Noto Sans JP', 'Hanken Grotesk', sans-serif;
-      --font-label: 'Outfit', 'Noto Sans JP', sans-serif;
+      --font-label: 'Noto Sans JP', 'Outfit', monospace;
 
-      /* Shape */
       --rounded: 0.375rem;
       --rounded-lg: 0.5rem;
       --rounded-full: 9999px;
 
-      /* Style effects */
       --hairline: 1px solid var(--outline-variant);
       --hairline-control: 1px solid var(--outline);
       --elevation: none;
 
-      /* Shared semantic & state tokens */
-      --positive: #3b6e52;
-      --positive-container: #e3ebe2;
-      --warning: #a8694a;
-      --warning-container: #f5ebe4;
-      --error-container: #f7e6e4;
+      /* 2. Artifact semantic tokens (all colors named in :root) */
+      --positive: #2e6b40;
+      --positive-container: #e6f2e9;
+      --error-container: #f8ebe9;
+      --warning: #9a5b13;
+      --warning-container: #fbf3e6;
       --focus: #3c5a6e;
+      --slot-active-bg: #eef3f6;
 
-      /* Type scale (Focused Tool) */
-      --display-size: clamp(1.5rem, 1.25rem + 1vw, 1.875rem);
-      --headline-size: clamp(1.1875rem, 1.05rem + 0.45vw, 1.375rem);
-      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
-      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1.0625rem);
+      /* 3. Type scale (Focused Tool) */
+      --display-size: clamp(1.375rem, 1.2rem + 0.8vw, 1.75rem);
+      --headline-size: clamp(1.125rem, 1.05rem + 0.35vw, 1.3125rem);
+      --subhead-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+      --body-size: clamp(0.9375rem, 0.92rem + 0.15vw, 1rem);
       --label-size: 0.75rem;
 
       /* Spacing scale (4pt base) */
@@ -88,6 +85,7 @@
       --dur-long: 420ms;
     }
 
+    /* Base reset */
     *, *::before, *::after { box-sizing: border-box; }
     html, body {
       overflow-x: clip;
@@ -97,8 +95,8 @@
       color: var(--on-surface);
       font-family: var(--font-body);
       font-size: var(--body-size);
-      line-height: 1.65;
-      -webkit-font-smoothing: antialiased;
+      line-height: 1.6;
+      -webkit-text-size-adjust: 100%;
     }
     header { position: static !important; }
 
@@ -108,627 +106,746 @@
       color: inherit;
     }
 
-    button {
-      cursor: pointer;
-      border: none;
-      background: transparent;
-      padding: 0;
-    }
-
-    button:focus-visible,
-    [tabindex]:focus-visible {
+    /* Focus visibility */
+    :focus-visible {
       outline: 2px solid var(--focus);
       outline-offset: 2px;
+    }
+
+    /* Sticky Top HUD: Large Timer + Section Tabs */
+    .sticky-hud {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background-color: var(--surface-container-low);
+      border-bottom: var(--hairline);
+    }
+
+    .hud-inner {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: var(--space-sm) var(--space-md) 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .hud-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      min-height: 46px;
+    }
+
+    .hud-title-group {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .hud-title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      line-height: 1.2;
+      color: var(--on-surface);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .hud-progress-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--secondary);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0;
+    }
+
+    .hud-timer-box {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-shrink: 0;
+    }
+
+    .timer-readout {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: var(--rounded);
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: 'Outfit', 'Noto Sans JP', monospace;
+      font-size: 1.5rem;
+      font-weight: 600;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.02em;
+    }
+
+    .timer-readout.is-overtime {
+      background-color: var(--error-container);
+      color: var(--error);
+    }
+
+    .timer-readout.is-paused {
+      background-color: var(--surface-container-high);
+      color: var(--on-surface-variant);
+    }
+
+    .timer-icon {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 44px;
+      min-height: 44px;
+      padding: 0;
+      border: var(--hairline-control);
+      border-radius: var(--rounded);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .icon-btn:hover {
+      background-color: var(--surface-container-high);
+    }
+
+    .icon-btn:active {
+      background-color: var(--primary-container);
+    }
+
+    .icon-btn svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    /* Section Switcher Tabs */
+    .hud-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-xs);
+    }
+
+    .hud-tabs.has-review {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .tab-btn {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      min-height: 44px;
+      padding: 6px 4px;
+      border: 0;
+      border-bottom: 2px solid transparent;
+      background-color: transparent;
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      letter-spacing: 0;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .tab-btn:hover {
+      color: var(--on-surface);
+      background-color: var(--background);
+    }
+
+    .tab-btn.is-active {
+      color: var(--primary);
+      font-weight: 600;
+      border-bottom-color: var(--primary);
+    }
+
+    .tab-count {
+      font-size: 0.6875rem;
+      font-variant-numeric: tabular-nums;
+      padding: 1px 5px;
+      border-radius: var(--rounded-full);
+      background-color: var(--surface-container);
+      color: var(--secondary);
+    }
+
+    .tab-btn.is-active .tab-count {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    /* Main Content Container */
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-md);
+      max-width: 680px;
+      margin: 0 auto;
+      padding: var(--space-md);
+    }
+    .page-grid * { min-width: 0; }
+
+    main section {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    /* Section Header */
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--hairline);
+    }
+
+    .section-title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 400;
+      line-height: 1.2;
+      color: var(--on-surface);
+    }
+    .section-title strong {
+      font-weight: 600;
+    }
+
+    .section-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Question Cards */
+    .question-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .q-card {
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .q-card.is-correct {
+      border-color: var(--positive);
+    }
+
+    .q-card.is-wrong {
+      border-color: var(--error);
+    }
+
+    .q-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .q-num-wrap {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .q-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 28px;
+      height: 24px;
+      padding: 0 8px;
+      border-radius: var(--rounded);
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .q-status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+    }
+
+    .q-status-badge.correct {
+      background-color: var(--positive-container);
+      color: var(--positive);
+    }
+
+    .q-status-badge.wrong {
+      background-color: var(--error-container);
+      color: var(--error);
+    }
+
+    .clear-slots-btn {
+      min-height: 36px;
+      padding: 4px 10px;
+      border: var(--hairline-control);
+      border-radius: var(--rounded);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .clear-slots-btn:hover {
+      background-color: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+
+    /* Question Sentence & Ruby */
+    .q-sentence {
+      margin: 0;
+      font-size: 1.0625rem;
+      line-height: 2.05;
+      color: var(--on-surface);
+      word-break: normal;
+      overflow-wrap: anywhere;
     }
 
     ruby {
       ruby-align: center;
     }
+
     rt {
       font-size: 0.6em;
       font-weight: 400;
       color: var(--on-surface-variant);
-      letter-spacing: 0;
-      user-select: none;
+      line-height: 1;
     }
 
-    .page-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      gap: var(--space-md);
-      padding: var(--space-md);
-      max-width: 720px;
-      margin: 0 auto;
-      overflow: hidden;
-    }
-    .page-grid * { min-width: 0; }
-
-    /* Header & Large Timer */
-    .top-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: var(--space-md);
-      padding-bottom: var(--space-md);
-      border-bottom: var(--hairline);
-      flex-wrap: wrap;
-    }
-
-    .title-group {
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-xs);
-    }
-
-    .kicker {
-      font-family: var(--font-label);
-      font-size: var(--label-size);
-      font-weight: 500;
-      letter-spacing: 0.015em;
-      color: var(--secondary);
-    }
-
-    .headline {
-      margin: 0;
-      font-family: var(--font-headline);
-      font-size: var(--display-size);
-      font-weight: 400;
-      line-height: 1.2;
-      letter-spacing: -0.01em;
-      color: var(--on-surface);
-    }
-    .headline strong {
-      font-weight: 600;
-    }
-
-    .timer-box {
-      display: flex;
-      align-items: center;
-      gap: var(--space-sm);
-      background-color: var(--surface-container-low);
-      border: var(--hairline);
-      border-radius: var(--rounded-lg);
-      padding: var(--space-xs) var(--space-sm) var(--space-xs) var(--space-md);
-    }
-
-    .timer-display {
-      font-family: 'Outfit', sans-serif;
-      font-size: clamp(1.75rem, 5.5vw, 2.25rem);
-      font-weight: 600;
-      font-variant-numeric: tabular-nums;
-      letter-spacing: -0.02em;
-      line-height: 1.1;
-      color: var(--on-surface);
-      min-width: 4.8ch;
-      text-align: center;
-      transition: color var(--dur-short) var(--ease-out);
-    }
-    .timer-display.is-warning { color: var(--warning); }
-    .timer-display.is-expired { color: var(--error); }
-
-    .timer-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 44px;
-      height: 44px;
-      border-radius: var(--rounded);
-      border: var(--hairline-control);
-      background-color: var(--surface-container-low);
-      color: var(--on-surface);
-      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
-    }
-    .timer-btn:hover {
-      background-color: var(--surface-container-high);
-    }
-    .timer-btn:active {
-      background-color: var(--primary-container);
-    }
-
-    /* Section & Progress Navigation */
-    .nav-strip {
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-sm);
-    }
-
-    .section-tabs {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: var(--space-sm);
-    }
-
-    .section-tab {
-      min-height: 44px;
-      padding: var(--space-xs) var(--space-sm);
-      border-radius: var(--rounded);
-      border: var(--hairline);
-      background-color: var(--surface-container-low);
-      color: var(--on-surface-variant);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: var(--space-xs);
-      font-family: var(--font-label);
-      font-size: 0.875rem;
-      font-weight: 500;
-      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
-    }
-    .section-tab:hover {
-      background-color: var(--surface-container-high);
-    }
-    .section-tab.is-active {
-      background-color: var(--primary-container);
-      border-color: var(--primary);
-      color: var(--on-primary-container);
-      font-weight: 600;
-    }
-
-    .tab-count {
-      font-size: 0.75rem;
-      font-variant-numeric: tabular-nums;
-      opacity: 0.85;
-    }
-
-    .q-dots {
-      display: flex;
-      flex-wrap: wrap;
-      gap: var(--space-xs);
-      align-items: center;
-    }
-
-    .q-dot {
-      min-width: 40px;
-      height: 36px;
-      padding: 0 var(--space-xs);
-      border-radius: var(--rounded);
-      border: var(--hairline);
-      background-color: var(--surface-container-low);
-      color: var(--on-surface-variant);
-      font-family: var(--font-label);
-      font-size: 0.8125rem;
-      font-weight: 500;
-      font-variant-numeric: tabular-nums;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
-    }
-    .q-dot:hover {
-      background-color: var(--surface-container-high);
-    }
-    .q-dot.is-answered {
-      background-color: var(--surface-container);
-      color: var(--secondary);
-      border-color: var(--outline);
-    }
-    .q-dot.is-current {
-      background-color: var(--primary);
-      color: var(--on-primary);
-      border-color: var(--primary);
-    }
-
-    /* Main Panel (Haven Hairline Panel) */
-    .panel {
-      background-color: var(--surface-container-low);
-      border: var(--hairline);
-      border-radius: var(--rounded-lg);
-      box-shadow: var(--elevation);
-      padding: var(--space-md) var(--space-lg);
-    }
-
-    .q-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: var(--space-sm);
-      margin-bottom: var(--space-md);
-      padding-bottom: var(--space-sm);
-      border-bottom: var(--hairline);
-    }
-
-    .q-meta {
-      display: flex;
-      align-items: center;
-      gap: var(--space-sm);
-      flex-wrap: wrap;
-    }
-
-    .q-label {
-      font-family: var(--font-label);
-      font-size: 0.875rem;
-      font-weight: 500;
-      color: var(--on-surface-variant);
-      font-variant-numeric: tabular-nums;
-    }
-
-    .tag-sage {
-      display: inline-flex;
-      align-items: center;
-      padding: 0.15rem 0.65rem;
-      border-radius: var(--rounded-full);
-      background-color: var(--surface-container);
-      color: var(--secondary);
-      font-family: var(--font-label);
-      font-size: var(--label-size);
-      font-weight: 500;
-    }
-
-    .tag-slate {
-      display: inline-flex;
-      align-items: center;
-      padding: 0.15rem 0.65rem;
-      border-radius: var(--rounded-full);
-      background-color: var(--primary-container);
-      color: var(--on-primary-container);
-      font-family: var(--font-label);
-      font-size: var(--label-size);
-      font-weight: 500;
-    }
-
-    .tag-error {
-      display: inline-flex;
-      align-items: center;
-      padding: 0.15rem 0.65rem;
-      border-radius: var(--rounded-full);
-      background-color: var(--error-container);
-      color: var(--error);
-      font-family: var(--font-label);
-      font-size: var(--label-size);
-      font-weight: 500;
-    }
-
-    .btn-ghost-sm {
-      min-height: 36px;
-      padding: 0 var(--space-sm);
-      border-radius: var(--rounded);
-      border: var(--hairline-control);
-      color: var(--on-surface-variant);
-      font-size: 0.8125rem;
-      font-weight: 500;
-      display: inline-flex;
-      align-items: center;
-      gap: var(--space-xs);
-      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
-    }
-    .btn-ghost-sm:hover {
-      background-color: var(--surface-container-high);
-      color: var(--on-surface);
-    }
-
-    /* Question Stem */
-    .q-stem {
-      font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.1875rem);
-      line-height: 2.2;
-      color: var(--on-surface);
-      margin: 0 0 var(--space-lg) 0;
-      word-break: normal;
-      overflow-wrap: break-word;
-    }
-
-    .inline-blank {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-width: 5.5rem;
-      padding: 0.05rem 0.55rem;
-      margin: 0 0.2rem;
+    .blank-inline {
+      display: inline-block;
+      min-width: 4.5rem;
+      padding: 0 8px;
+      margin: 0 3px;
       border-bottom: 2px solid var(--primary);
-      background-color: var(--primary-container);
-      color: var(--on-primary-container);
-      border-radius: var(--rounded) var(--rounded) 0 0;
-      font-weight: 600;
-      line-height: 1.5;
-      vertical-align: baseline;
-    }
-    .inline-blank.is-empty {
-      background-color: var(--background);
-      border-bottom-color: var(--outline);
-      color: var(--on-surface-variant);
-      font-weight: 400;
-    }
-
-    /* Problem 8 Slots */
-    .p8-slots-wrap {
-      display: inline-flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.35rem;
-      margin: 0.25rem 0.15rem;
-      vertical-align: middle;
-    }
-
-    .p8-slot {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-width: 4.25rem;
-      min-height: 44px;
-      padding: 0.25rem 0.65rem;
-      border-radius: var(--rounded);
-      border: 1.5px dashed var(--outline);
-      background-color: var(--background);
-      color: var(--on-surface-variant);
-      font-size: 0.9375rem;
-      line-height: 1.5;
-      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
-    }
-
-    .p8-slot.is-star {
-      border-style: solid;
-      border-color: var(--primary);
-      background-color: var(--primary-container);
-      color: var(--on-primary-container);
-      font-weight: 600;
-    }
-
-    .p8-slot.is-filled {
-      border-style: solid;
-      border-color: var(--outline);
-      background-color: var(--surface-container);
-      color: var(--on-surface);
-      font-weight: 500;
-    }
-
-    .p8-slot.is-star.is-filled {
-      border-color: var(--primary);
-      background-color: var(--primary);
-      color: var(--on-primary);
-    }
-
-    .p8-slot:hover.is-filled {
-      background-color: var(--surface-container-high);
-    }
-    .p8-slot.is-star.is-filled:hover {
-      background-color: var(--on-primary-container);
-    }
-
-    .slot-star-mark {
-      font-size: 0.875rem;
-      margin-right: 0.2rem;
-    }
-
-    /* Problem 9 Passage */
-    .passage-box {
-      padding: var(--space-md) var(--space-lg);
-      background-color: var(--surface-container-low);
-      border: var(--hairline);
-      border-radius: var(--rounded-lg);
-      margin-bottom: var(--space-md);
-    }
-
-    .passage-title {
-      margin: 0 0 var(--space-sm) 0;
-      font-family: var(--font-headline);
-      font-size: 1rem;
+      text-align: center;
       font-weight: 600;
       color: var(--primary);
-    }
-
-    .passage-text {
-      margin: 0;
-      font-size: 1rem;
-      line-height: 2.25;
-      color: var(--on-surface);
-    }
-
-    .passage-blank {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 32px;
-      padding: 0 0.55rem;
-      margin: 0 0.15rem;
-      border-radius: var(--rounded);
-      border: var(--hairline-control);
-      background-color: var(--background);
-      color: var(--on-surface-variant);
-      font-size: 0.875rem;
-      font-weight: 500;
-      line-height: 1.4;
+      line-height: 1.5;
       vertical-align: baseline;
-      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
-    }
-    .passage-blank.is-filled {
-      background-color: var(--surface-container);
-      color: var(--secondary);
-      border-color: var(--secondary);
-      font-weight: 600;
-    }
-    .passage-blank.is-active {
-      background-color: var(--primary);
-      color: var(--on-primary);
-      border-color: var(--primary);
-      font-weight: 600;
     }
 
-    /* Choices List */
-    .choices-list {
+    .blank-inline.is-filled {
+      background-color: var(--primary-container);
+      border-radius: var(--rounded);
+      border-bottom-color: transparent;
+      color: var(--on-primary-container);
+    }
+
+    /* Choices (問題7 & 問題9) */
+    .choice-list {
       display: grid;
       grid-template-columns: minmax(0, 1fr);
       gap: var(--space-sm);
     }
 
     .choice-btn {
-      width: 100%;
-      min-height: 52px;
-      padding: var(--space-sm) var(--space-md);
-      border-radius: var(--rounded);
-      border: var(--hairline-control);
-      background-color: var(--surface-container-low);
-      color: var(--on-surface);
       display: flex;
       align-items: center;
-      gap: var(--space-md);
+      gap: var(--space-sm);
+      width: 100%;
+      min-height: 46px;
+      padding: 10px 12px;
+      border: var(--hairline-control);
+      border-radius: var(--rounded);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
       text-align: left;
-      line-height: 1.85;
+      line-height: 1.75;
+      cursor: pointer;
       transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), opacity var(--dur-micro) var(--ease-out);
     }
-    .choice-btn:hover {
-      background-color: var(--surface-container-high);
+
+    .choice-btn:hover:not(:disabled) {
+      background-color: var(--background);
+      border-color: var(--primary);
     }
+
     .choice-btn.is-selected {
       background-color: var(--primary-container);
       border-color: var(--primary);
       color: var(--on-primary-container);
-      font-weight: 500;
-    }
-    .choice-btn.is-placed {
-      background-color: var(--background);
-      border-color: var(--outline-variant);
-      color: var(--on-surface-variant);
-      opacity: 0.72;
+      font-weight: 600;
     }
 
-    .choice-num {
+    .choice-btn.is-correct-choice {
+      background-color: var(--positive-container);
+      border-color: var(--positive);
+      color: var(--positive);
+      font-weight: 600;
+    }
+
+    .choice-btn.is-wrong-choice {
+      background-color: var(--error-container);
+      border-color: var(--error);
+      color: var(--error);
+      font-weight: 600;
+    }
+
+    .choice-btn.is-placed {
+      background-color: var(--background);
+      border-style: dashed;
+      color: var(--on-surface-variant);
+      opacity: 0.55;
+      cursor: default;
+    }
+
+    .choice-btn:disabled {
+      cursor: default;
+    }
+
+    .choice-index {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
       flex-shrink: 0;
-      width: 28px;
-      height: 28px;
       border-radius: var(--rounded);
       border: var(--hairline-control);
       background-color: var(--background);
       color: var(--on-surface-variant);
       font-family: var(--font-label);
-      font-size: 0.8125rem;
+      font-size: var(--label-size);
       font-weight: 600;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
+      font-variant-numeric: tabular-nums;
     }
-    .choice-btn.is-selected .choice-num {
+
+    .choice-btn.is-selected .choice-index {
       background-color: var(--primary);
       border-color: var(--primary);
       color: var(--on-primary);
     }
-    .choice-btn.is-placed .choice-num {
-      background-color: var(--surface-container);
-      border-color: var(--secondary);
-      color: var(--secondary);
+
+    .choice-btn.is-correct-choice .choice-index {
+      background-color: var(--positive);
+      border-color: var(--positive);
+      color: var(--on-primary);
+    }
+
+    .choice-btn.is-wrong-choice .choice-index {
+      background-color: var(--error);
+      border-color: var(--error);
+      color: var(--on-error);
     }
 
     .choice-text {
       flex: 1;
-      font-size: 1rem;
+      min-width: 0;
     }
 
-    .choice-placed-badge {
-      flex-shrink: 0;
-      font-family: var(--font-label);
-      font-size: 0.75rem;
-      font-weight: 600;
-      color: var(--secondary);
-      background-color: var(--surface-container);
-      padding: 0.1rem 0.45rem;
-      border-radius: var(--rounded-full);
-    }
-
-    /* Footer Controls */
-    .action-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: var(--space-sm);
-      margin-top: var(--space-sm);
-      flex-wrap: wrap;
-    }
-
-    .nav-pair {
-      display: flex;
-      align-items: center;
-      gap: var(--space-sm);
-    }
-
-    .btn-primary {
-      min-height: 46px;
-      padding: 0 var(--space-lg);
-      border-radius: var(--rounded);
-      background-color: var(--primary);
-      color: var(--on-primary);
-      font-family: var(--font-label);
-      font-size: 0.9375rem;
-      font-weight: 500;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: var(--space-xs);
-      transition: background-color var(--dur-micro) var(--ease-out);
-    }
-    .btn-primary:hover {
-      background-color: var(--on-primary-container);
-    }
-
-    .btn-secondary {
-      min-height: 46px;
-      padding: 0 var(--space-md);
-      border-radius: var(--rounded);
-      border: var(--hairline-control);
-      background-color: var(--surface-container-low);
+    /* 問題8: ★ Slots inside Sentence */
+    .star-sentence {
+      margin: 0;
+      font-size: 1.0625rem;
+      line-height: 2.3;
       color: var(--on-surface);
-      font-family: var(--font-label);
-      font-size: 0.9375rem;
-      font-weight: 500;
+    }
+
+    .star-slot {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: var(--space-xs);
-      transition: background-color var(--dur-micro) var(--ease-out);
+      gap: 4px;
+      min-width: 5.25rem;
+      min-height: 36px;
+      padding: 2px 10px;
+      margin: 3px 3px;
+      border: 1.5px dashed var(--outline);
+      border-radius: var(--rounded);
+      background-color: var(--background);
+      color: var(--on-surface-variant);
+      font-size: 0.9375rem;
+      line-height: 1.4;
+      vertical-align: middle;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
     }
-    .btn-secondary:hover:not(:disabled) {
+
+    .star-slot.is-next-target {
+      border-color: var(--primary);
+      background-color: var(--slot-active-bg);
+    }
+
+    .star-slot.is-star-slot {
+      border-color: var(--primary);
+    }
+
+    .star-slot.is-filled {
+      border-style: solid;
+      border-color: var(--primary);
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      font-weight: 600;
+    }
+
+    .star-slot.is-filled:hover:not(:disabled) {
       background-color: var(--surface-container-high);
     }
-    .btn-secondary:disabled {
-      opacity: 0.4;
-      cursor: not-allowed;
+
+    .star-slot.is-star-slot.is-filled {
+      border-width: 2px;
     }
 
-    .inline-confirm {
-      width: 100%;
-      margin-top: var(--space-sm);
-      padding: var(--space-sm) var(--space-md);
-      border-radius: var(--rounded);
-      background-color: var(--warning-container);
-      border: 1px solid var(--warning);
-      color: var(--on-surface);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: var(--space-sm);
-      flex-wrap: wrap;
+    .star-slot.is-graded-correct {
+      border-style: solid;
+      border-color: var(--positive);
+      background-color: var(--positive-container);
+      color: var(--positive);
+    }
+
+    .star-slot.is-graded-wrong {
+      border-style: solid;
+      border-color: var(--error);
+      background-color: var(--error-container);
+      color: var(--error);
+    }
+
+    .star-mark {
       font-size: 0.875rem;
+      color: var(--primary);
+      font-weight: 700;
     }
 
-    /* Results & Review Mode */
-    .summary-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: var(--space-sm);
-      margin-top: var(--space-md);
-    }
+    .star-slot.is-graded-correct .star-mark { color: var(--positive); }
+    .star-slot.is-graded-wrong .star-mark { color: var(--error); }
 
-    .stat-tile {
-      padding: var(--space-sm) var(--space-md);
-      border-radius: var(--rounded);
+    /* 問題9: Passage Box */
+    .passage-card {
+      background-color: var(--surface-container-low);
       border: var(--hairline);
-      background-color: var(--background);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
     }
 
-    .stat-label {
-      font-family: var(--font-label);
+    .passage-title {
+      margin: 0 0 var(--space-sm);
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    .passage-body {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      font-size: 1rem;
+      line-height: 2.05;
+      color: var(--on-surface);
+    }
+
+    .passage-body p {
+      margin: 0;
+      text-indent: 1em;
+    }
+
+    .passage-blank-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 3.5rem;
+      padding: 1px 8px;
+      margin: 0 2px;
+      border: 1px solid var(--primary);
+      border-radius: var(--rounded);
+      background-color: var(--background);
+      color: var(--primary);
+      font-size: 0.875rem;
+      font-weight: 600;
+      line-height: 1.5;
+      cursor: pointer;
+      vertical-align: baseline;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .passage-blank-btn.is-answered {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .passage-blank-btn:hover {
+      background-color: var(--surface-container-high);
+    }
+
+    /* Inline Explanation Box (after grading) */
+    .exp-box {
+      border-top: var(--hairline);
+      padding-top: var(--space-sm);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      font-size: 0.875rem;
+      line-height: 1.65;
+    }
+
+    .exp-tags {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .exp-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: var(--rounded-full);
+      background-color: var(--surface-container);
+      color: var(--secondary);
+      font-size: var(--label-size);
+      font-weight: 600;
+    }
+
+    .exp-conn {
       font-size: var(--label-size);
       color: var(--on-surface-variant);
       font-weight: 500;
     }
 
-    .stat-value {
-      font-family: 'Outfit', sans-serif;
-      font-size: 1.375rem;
+    .exp-order {
       font-weight: 600;
-      font-variant-numeric: tabular-nums;
-      color: var(--on-surface);
-      margin-top: var(--space-xs);
+      color: var(--primary);
     }
 
-    .score-hero {
+    .exp-text {
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    /* Bottom Action Bar & Navigation */
+    .section-nav-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-top: var(--space-sm);
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 46px;
+      padding: 10px 18px;
+      border: 1px solid var(--primary);
+      border-radius: var(--rounded);
+      background-color: var(--primary);
+      color: var(--on-primary);
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .btn-primary:hover {
+      opacity: 0.92;
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 46px;
+      padding: 10px 16px;
+      border: var(--hairline-control);
+      border-radius: var(--rounded);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--surface-container-high);
+    }
+
+    .submit-panel {
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .submit-btn-full {
+      width: 100%;
+    }
+
+    .inline-confirm {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      background-color: var(--warning-container);
+      color: var(--warning);
+      font-size: 0.875rem;
+      font-weight: 500;
+    }
+
+    .inline-confirm-actions {
+      display: flex;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    /* Score Summary & Review View */
+    .summary-panel {
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .summary-top {
       display: flex;
       align-items: baseline;
       justify-content: space-between;
@@ -737,111 +854,166 @@
     }
 
     .score-big {
-      font-family: 'Outfit', sans-serif;
-      font-size: clamp(2rem, 6vw, 2.75rem);
-      font-weight: 600;
-      font-variant-numeric: tabular-nums;
-      line-height: 1.1;
-      color: var(--primary);
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-xs);
+      font-family: 'Outfit', 'Noto Sans JP', sans-serif;
     }
 
-    .filter-row {
+    .score-num {
+      font-size: 2.25rem;
+      font-weight: 600;
+      line-height: 1;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .score-denom {
+      font-size: 1rem;
+      color: var(--on-surface-variant);
+      font-weight: 500;
+    }
+
+    .score-rate {
+      font-size: 1.125rem;
+      font-weight: 600;
+      color: var(--secondary);
+      margin-left: var(--space-xs);
+    }
+
+    .score-time {
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .breakdown-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+
+    .breakdown-tile {
+      padding: var(--space-sm);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      background-color: var(--background);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .breakdown-label {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 500;
+    }
+
+    .breakdown-val {
+      font-family: 'Outfit', 'Noto Sans JP', sans-serif;
+      font-size: 1.125rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .review-controls {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: var(--space-sm);
       flex-wrap: wrap;
-      padding-top: var(--space-md);
-      border-top: var(--hairline);
     }
 
-    .filter-pills {
+    .filter-group {
       display: flex;
       gap: var(--space-xs);
-      flex-wrap: wrap;
     }
 
     .filter-pill {
       min-height: 40px;
-      padding: 0 var(--space-md);
-      border-radius: var(--rounded-full);
+      padding: 6px 12px;
       border: var(--hairline-control);
+      border-radius: var(--rounded-full);
       background-color: var(--surface-container-low);
       color: var(--on-surface-variant);
-      font-size: 0.875rem;
+      font-size: 0.8125rem;
       font-weight: 500;
-      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+      cursor: pointer;
     }
+
     .filter-pill.is-active {
       background-color: var(--primary);
       border-color: var(--primary);
       color: var(--on-primary);
     }
 
-    .review-list {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      gap: var(--space-md);
+    .review-answer-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      font-size: 0.875rem;
     }
 
-    .review-card {
+    .ans-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: var(--rounded);
+      background-color: var(--background);
+      border: var(--hairline);
+    }
+
+    .ans-chip.is-user-wrong {
+      background-color: var(--error-container);
+      border-color: var(--error);
+      color: var(--error);
+    }
+
+    .ans-chip.is-right {
+      background-color: var(--positive-container);
+      border-color: var(--positive);
+      color: var(--positive);
+      font-weight: 600;
+    }
+
+    .empty-state {
       background-color: var(--surface-container-low);
       border: var(--hairline);
       border-radius: var(--rounded-lg);
-      padding: var(--space-md) var(--space-lg);
-    }
-    .review-card.is-wrong {
-      border-left: 3px solid var(--error);
-    }
-    .review-card.is-correct {
-      border-left: 3px solid var(--positive);
+      padding: var(--space-lg);
+      text-align: center;
+      color: var(--secondary);
+      font-weight: 500;
     }
 
-    .review-answers {
-      display: flex;
-      flex-wrap: wrap;
-      gap: var(--space-sm) var(--space-lg);
-      margin: var(--space-sm) 0;
-      padding: var(--space-sm) var(--space-md);
-      border-radius: var(--rounded);
-      background-color: var(--background);
-      font-size: 0.9375rem;
+    .hidden {
+      display: none !important;
     }
 
-    .ans-mine.is-ok { color: var(--positive); font-weight: 600; }
-    .ans-mine.is-ng { color: var(--error); font-weight: 600; }
-    .ans-correct { color: var(--primary); font-weight: 600; }
-
-    .review-exp {
-      margin: var(--space-sm) 0 0 0;
-      font-size: 0.9375rem;
-      line-height: 1.85;
-      color: var(--on-surface-variant);
-    }
-
-    .hidden { display: none !important; }
-
+    /* Mobile breakpoint */
     @media (max-width: 640px) {
+      .hud-inner {
+        padding: var(--space-sm) var(--space-sm) 0;
+      }
+      .timer-readout {
+        font-size: 1.375rem;
+        padding: 4px 8px;
+      }
       .page-grid {
         padding: var(--space-sm);
         gap: var(--space-sm);
       }
-      .panel, .passage-box, .review-card {
-        padding: var(--space-md);
+      .q-card {
+        padding: var(--space-md) 12px;
       }
-      .summary-grid {
-        grid-template-columns: minmax(0, 1fr);
+      .breakdown-grid {
+        gap: var(--space-xs);
       }
-      .action-bar {
-        flex-direction: column;
-        align-items: stretch;
-      }
-      .nav-pair {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-      .btn-primary {
-        width: 100%;
+      .tab-btn {
+        font-size: 0.75rem;
       }
     }
 
@@ -855,1043 +1027,1217 @@
   </style>
 </head>
 <body>
-  <main class="page-grid">
-    <!-- Top Header & Large Timer -->
-    <header class="top-bar">
-      <div class="title-group">
-        <span class="kicker">JLPT N2 文法パート ・ 第2回</span>
-        <h1 class="headline">模擬問題 <strong>②</strong></h1>
-      </div>
-
-      <div class="timer-box" aria-label="タイマー">
-        <div id="timer-display" class="timer-display">20:00</div>
-        <button id="timer-toggle-btn" class="timer-btn" type="button" onclick="toggleTimer()" aria-label="タイマーを一時停止または再開">
-          <svg id="timer-icon-pause" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <rect x="6" y="4" width="4" height="16"></rect>
-            <rect x="14" y="4" width="4" height="16"></rect>
-          </svg>
-          <svg id="timer-icon-play" class="hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <polygon points="5 3 19 12 5 21 5 3"></polygon>
-          </svg>
-        </button>
-        <button class="timer-btn" type="button" onclick="resetTimer()" aria-label="タイマーを20分にリセット">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
-            <path d="M3 3v5h5"></path>
-          </svg>
-        </button>
-      </div>
-    </header>
-
-    <!-- Quiz View -->
-    <section id="quiz-view" aria-label="問題解答エリア">
-      <div class="nav-strip">
-        <div class="section-tabs" role="tablist" aria-label="大問選択">
-          <button id="tab-p7" class="section-tab is-active" type="button" role="tab" onclick="jumpToSection('p7')">
-            <span>問題7</span>
-            <span id="count-p7" class="tab-count">0/12</span>
-          </button>
-          <button id="tab-p8" class="section-tab" type="button" role="tab" onclick="jumpToSection('p8')">
-            <span>問題8 ★</span>
-            <span id="count-p8" class="tab-count">0/5</span>
-          </button>
-          <button id="tab-p9" class="section-tab" type="button" role="tab" onclick="jumpToSection('p9')">
-            <span>問題9</span>
-            <span id="count-p9" class="tab-count">0/5</span>
-          </button>
+  <nav class="sticky-hud" aria-label="タイマーと大問切り替え">
+    <div class="hud-inner">
+      <div class="hud-top-row">
+        <div class="hud-title-group">
+          <h1 class="hud-title">JLPT N2 文法 模擬②</h1>
+          <span class="hud-progress-label" id="hud-progress">解答 0 / 22</span>
         </div>
-
-        <div id="q-dots" class="q-dots" aria-label="問題番号ナビゲーション"></div>
-      </div>
-
-      <!-- Problem 9 Passage (shown only during Problem 9) -->
-      <article id="p9-passage-box" class="passage-box hidden" aria-label="問題9の文章">
-        <h2 class="passage-title">街の小さな<ruby>本屋<rt>ほんや</rt></ruby>と「<ruby>偶然<rt>ぐうぜん</rt></ruby>の<ruby>出会<rt>であ</rt></ruby>い」</h2>
-        <p id="p9-passage-text" class="passage-text"></p>
-      </article>
-
-      <!-- Active Question Card -->
-      <article id="question-panel" class="panel" style="margin-top: var(--space-sm);">
-        <div class="q-header">
-          <div class="q-meta">
-            <span id="q-label" class="q-label">問題7 ・ 問1 / 22</span>
-            <span id="q-status-tag" class="tag-sage hidden">回答済</span>
-          </div>
-          <button id="p8-clear-btn" class="btn-ghost-sm hidden" type="button" onclick="clearP8Slots()">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
-              <path d="M3 3v5h5"></path>
+        <div class="hud-timer-box">
+          <div class="timer-readout" id="timer-display" aria-live="off">
+            <svg class="timer-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="13" r="8"></circle>
+              <path d="M12 9v4l2 2"></path>
+              <path d="M9 2h6"></path>
             </svg>
-            <span>戻す</span>
+            <span id="timer-text">20:00</span>
+          </div>
+          <button type="button" class="icon-btn" id="timer-toggle-btn" onclick="toggleTimer()" aria-label="タイマーを一時停止">
+            <svg id="timer-icon-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="6" y="4" width="4" height="16"></rect>
+              <rect x="14" y="4" width="4" height="16"></rect>
+            </svg>
+            <svg id="timer-icon-play" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="6 4 20 12 6 20 6 4"></polygon>
+            </svg>
           </button>
         </div>
-
-        <div id="q-stem" class="q-stem"></div>
-        <div id="choices-list" class="choices-list" role="radiogroup" aria-label="選択肢"></div>
-      </article>
-
-      <!-- Action Footer -->
-      <div class="action-bar">
-        <div class="nav-pair">
-          <button id="prev-btn" class="btn-secondary" type="button" onclick="prevQuestion()">前へ</button>
-          <button id="next-btn" class="btn-secondary" type="button" onclick="nextQuestion()">次へ</button>
-        </div>
-        <button id="submit-btn" class="btn-primary" type="button" onclick="requestSubmit()">採点する（0 / 22）</button>
       </div>
 
-      <div id="submit-confirm" class="inline-confirm hidden" role="alert">
-        <span id="submit-confirm-text"></span>
-        <div class="nav-pair">
-          <button class="btn-ghost-sm" type="button" onclick="cancelSubmit()">戻る</button>
-          <button class="btn-primary" style="min-height: 36px; padding: 0 var(--space-md);" type="button" onclick="confirmSubmit()">このまま採点する</button>
-        </div>
+      <div class="hud-tabs" id="hud-tabs" role="tablist" aria-label="大問メニュー">
+        <button type="button" class="tab-btn is-active" id="tab-p7" role="tab" aria-selected="true" onclick="switchTab('p7')">
+          <span>問題7</span>
+          <span class="tab-count" id="count-p7">0/12</span>
+        </button>
+        <button type="button" class="tab-btn" id="tab-p8" role="tab" aria-selected="false" onclick="switchTab('p8')">
+          <span>問題8 ★</span>
+          <span class="tab-count" id="count-p8">0/5</span>
+        </button>
+        <button type="button" class="tab-btn" id="tab-p9" role="tab" aria-selected="false" onclick="switchTab('p9')">
+          <span>問題9</span>
+          <span class="tab-count" id="count-p9">0/5</span>
+        </button>
+        <button type="button" class="tab-btn hidden" id="tab-review" role="tab" aria-selected="false" onclick="switchTab('review')">
+          <span>結果・解説</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="page-grid" id="main-content">
+    <div id="score-banner-mount"></div>
+
+    <section id="panel-p7" aria-labelledby="heading-p7">
+      <div class="section-head">
+        <h2 class="section-title" id="heading-p7"><strong>問題7</strong> 文の文法1</h2>
+        <span class="section-meta">問1〜問12（12問）</span>
+      </div>
+      <div class="question-list" id="list-p7"></div>
+      <div class="section-nav-row">
+        <span></span>
+        <button type="button" class="btn-secondary" onclick="switchTab('p8')">問題8 ★ へ進む</button>
       </div>
     </section>
 
-    <!-- Results & Review View -->
-    <section id="result-view" class="hidden" aria-label="採点結果と解説">
-      <div class="panel">
-        <div class="score-hero">
-          <div>
-            <span class="kicker">採点結果</span>
-            <div id="score-big" class="score-big">0 / 22問</div>
-          </div>
-          <div style="text-align: right;">
-            <span class="kicker">解答時間</span>
-            <div id="elapsed-time" class="stat-value" style="margin-top: 0;">00:00</div>
-          </div>
-        </div>
-
-        <div class="summary-grid">
-          <div class="stat-tile">
-            <div class="stat-label">問題7（文の文法1）</div>
-            <div id="res-p7" class="stat-value">0 / 12</div>
-          </div>
-          <div class="stat-tile">
-            <div class="stat-label">問題8（★並べ替え）</div>
-            <div id="res-p8" class="stat-value">0 / 5</div>
-          </div>
-          <div class="stat-tile">
-            <div class="stat-label">問題9（文章の文法）</div>
-            <div id="res-p9" class="stat-value">0 / 5</div>
-          </div>
-        </div>
-
-        <div class="filter-row" style="margin-top: var(--space-md);">
-          <div class="filter-pills">
-            <button id="filter-all" class="filter-pill is-active" type="button" onclick="setReviewFilter('all')">すべて (22)</button>
-            <button id="filter-wrong" class="filter-pill" type="button" onclick="setReviewFilter('wrong')">まちがいのみ (0)</button>
-          </div>
-          <button id="retry-btn" class="btn-secondary" style="min-height: 40px;" type="button" onclick="resetMock(this)">もう一度解く</button>
-        </div>
+    <section id="panel-p8" class="hidden" aria-labelledby="heading-p8">
+      <div class="section-head">
+        <h2 class="section-title" id="heading-p8"><strong>問題8</strong> 文の文法2（★）</h2>
+        <span class="section-meta">問13〜問17（5問）</span>
       </div>
-
-      <!-- Problem 9 Completed Passage Reference -->
-      <div class="passage-box" style="margin-top: var(--space-md);">
-        <h2 class="passage-title">問題9 完成文：街の小さな<ruby>本屋<rt>ほんや</rt></ruby>と「<ruby>偶然<rt>ぐうぜん</rt></ruby>の<ruby>出会<rt>であ</rt></ruby>い」</h2>
-        <p id="review-p9-passage" class="passage-text"></p>
+      <div class="question-list" id="list-p8"></div>
+      <div class="section-nav-row">
+        <button type="button" class="btn-secondary" onclick="switchTab('p7')">問題7 へ戻る</button>
+        <button type="button" class="btn-secondary" onclick="switchTab('p9')">問題9 へ進む</button>
       </div>
-
-      <div id="review-list" class="review-list"></div>
     </section>
+
+    <section id="panel-p9" class="hidden" aria-labelledby="heading-p9">
+      <div class="section-head">
+        <h2 class="section-title" id="heading-p9"><strong>問題9</strong> 文章の文法</h2>
+        <span class="section-meta">問18〜問22（5問）</span>
+      </div>
+      <div class="passage-card" id="passage-card"></div>
+      <div class="question-list" id="list-p9"></div>
+      <div class="section-nav-row">
+        <button type="button" class="btn-secondary" onclick="switchTab('p8')">問題8 ★ へ戻る</button>
+        <span></span>
+      </div>
+    </section>
+
+    <section id="panel-review" class="hidden" aria-labelledby="heading-review">
+      <div class="section-head">
+        <h2 class="section-title" id="heading-review"><strong>復習・解説一覧</strong></h2>
+        <span class="section-meta">全22問</span>
+      </div>
+      <div id="review-summary-mount"></div>
+      <div class="review-controls">
+        <div class="filter-group" role="group" aria-label="表示切り替え">
+          <button type="button" class="filter-pill is-active" id="filter-all" onclick="setReviewFilter('all')">すべて (22)</button>
+          <button type="button" class="filter-pill" id="filter-wrong" onclick="setReviewFilter('wrong')">誤答・未解答のみ</button>
+        </div>
+        <button type="button" class="btn-secondary" id="reset-btn-review" onclick="handleResetClick(this)">もう一度解く</button>
+      </div>
+      <div class="question-list" id="list-review"></div>
+    </section>
+
+    <div class="submit-panel" id="submit-panel">
+      <button type="button" class="btn-primary submit-btn-full" id="grade-btn" onclick="requestGrade()">採点する（0 / 22問 解答済み）</button>
+      <div class="inline-confirm hidden" id="grade-confirm-box">
+        <span id="grade-confirm-msg"></span>
+        <div class="inline-confirm-actions">
+          <button type="button" class="btn-primary" onclick="executeGrade()">このまま採点する</button>
+          <button type="button" class="btn-secondary" onclick="cancelGradeConfirm()">解答に戻る</button>
+        </div>
+      </div>
+    </div>
   </main>
 
   <api-shim></api-shim>
   <script>
-    const TOTAL_SECONDS = 20 * 60;
+    const TARGET_SECONDS = 20 * 60;
 
-    const QUESTIONS = [
-      // === 問題7：文の文法1（12問：問1〜問12） ===
+    const QUESTIONS_P7 = [
       {
         id: 1,
-        section: `p7`,
-        sectionLabel: `問題7`,
-        before: `オンライン<ruby>会議<rt>かいぎ</rt></ruby>の<ruby>普及<rt>ふきゅう</rt></ruby>`,
-        after: `、<ruby>出張<rt>しゅっちょう</rt></ruby>の<ruby>回数<rt>かいすう</rt></ruby>が<ruby>大幅<rt>おおはば</rt></ruby>に<ruby>減<rt>へ</rt></ruby>った。`,
+        num: 1,
+        before: `システムの<ruby>不具合<rt>ふぐあい</rt></ruby>が<ruby>解決<rt>かいけつ</rt></ruby>しない以上、サービスの公開日を<ruby>延期<rt>えんき</rt></ruby>`,
+        after: `。`,
         choices: [
-          `に<ruby>反<rt>はん</rt></ruby>して`,
-          `に<ruby>比<rt>くら</rt></ruby>べて`,
-          `に<ruby>伴<rt>ともな</rt></ruby>い`,
-          `に<ruby>基<rt>もと</rt></ruby>づいて`
+          `するわけがない`,
+          `せざるを得ない`,
+          `しかねない`,
+          `することはない`
         ],
         answer: 2,
-        explanation: `「名詞／動詞辞書形＋に<ruby>伴<rt>ともな</rt></ruby>い（に<ruby>伴<rt>ともな</rt></ruby>って）」は、ある変化に<ruby>連動<rt>れんどう</rt></ruby>して<ruby>別<rt>べつ</rt></ruby>の変化も起きることを表す。オンライン会議が広がった変化につれて出張が減ったという文脈に合う。`
+        pattern: `〜ざるを得ない`,
+        connection: `Vない形（する→せ）＋ ざるを得ない`,
+        explanation: `本心ではしたくないが、状況から判断して「そうするしかない」を表す硬い表現。「する」に接続するときは「せざるを得ない」になる。`
       },
       {
         id: 2,
-        section: `p7`,
-        sectionLabel: `問題7`,
-        before: `この<ruby>部品<rt>ぶひん</rt></ruby>はすでに<ruby>製造<rt>せいぞう</rt></ruby>が<ruby>中止<rt>ちゅうし</rt></ruby>されているため、<ruby>修理<rt>しゅうり</rt></ruby>は<ruby>諦<rt>あきら</rt></ruby>め`,
-        after: `。`,
+        num: 2,
+        before: `安いという理由だけで駅からの距離をよく確認せずに部屋を<ruby>契約<rt>けいやく</rt></ruby>した`,
+        after: `、毎朝バスを乗り継ぐ<ruby>羽目<rt>はめ</rt></ruby>になった。`,
         choices: [
-          `っこない`,
-          `ざるを<ruby>得<rt>え</rt></ruby>ない`,
-          `きれない`,
-          `がたい`
+          `ばかりに`,
+          `だけに`,
+          `ことに`,
+          `くせに`
         ],
         answer: 1,
-        explanation: `「動詞ナイ形（語幹）＋ざるを<ruby>得<rt>え</rt></ruby>ない」は、本心ではしたくないが<ruby>状況<rt>じょうきょう</rt></ruby>からしてそうするしかないという意味。「あきらめる」のナイ形語幹「あきらめ」に接続する。`
+        pattern: `〜ばかりに`,
+        connection: `普通形（Aナな・Nな/である）＋ ばかりに`,
+        explanation: `「〜というたった一つのことが原因で、残念な結果になってしまった」という後悔の気持ちを表す。「だけに」はそれにふさわしい良い・当然の結果に使う。`
       },
       {
         id: 3,
-        section: `p7`,
-        sectionLabel: `問題7`,
-        before: `チームのリーダーを<ruby>引<rt>ひ</rt></ruby>き<ruby>受<rt>う</rt></ruby>けた`,
-        after: `、<ruby>最後<rt>さいご</rt></ruby>まで<ruby>責任<rt>せきにん</rt></ruby>を<ruby>持<rt>も</rt></ruby>ってやり<ruby>遂<rt>と</rt></ruby>げたい。`,
+        num: 3,
+        before: `この市民講座は、年齢や<ruby>居住地<rt>きょじゅうち</rt></ruby>`,
+        after: `、どなたでも無料でご参加いただけます。`,
         choices: [
-          `ものなら`,
-          `あまり`,
-          `どころか`,
-          `からには`
+          `に反して`,
+          `に応じて`,
+          `にかかわらず`,
+          `に先立って`
         ],
         answer: 3,
-        explanation: `「〜からには」は「〜した以上は当然〜すべきだ／〜するつもりだ」と話し手の強い<ruby>決意<rt>けつい</rt></ruby>や<ruby>義務<rt>ぎむ</rt></ruby>を表す。後件に意志表現「やり<ruby>遂<rt>と</rt></ruby>げたい」が続くのが特徴。`
+        pattern: `〜にかかわらず`,
+        connection: `N ＋ にかかわらず`,
+        explanation: `「〜に関係なく、すべて同じ条件で」を表す。年齢・性別・経験などの語とともに案内文でよく使われる。`
       },
       {
         id: 4,
-        section: `p7`,
-        sectionLabel: `問題7`,
-        before: `こんな<ruby>夜更<rt>よふ</rt></ruby>けに<ruby>一人<rt>ひとり</rt></ruby>で<ruby>山道<rt>やまみち</rt></ruby>を<ruby>歩<rt>ある</rt></ruby>いていたら、<ruby>足<rt>あし</rt></ruby>を<ruby>滑<rt>すべ</rt></ruby>らせてケガを`,
-        after: `よ。`,
+        num: 4,
+        before: `今夜から明日の朝にかけて強い<ruby>寒気<rt>かんき</rt></ruby>が流れ込み、<ruby>山間部<rt>さんかんぶ</rt></ruby>では大雪に`,
+        after: `として、<ruby>気象庁<rt>きしょうちょう</rt></ruby>が注意を呼びかけている。`,
         choices: [
-          `しかねない`,
-          `ざるを<ruby>得<rt>え</rt></ruby>ない`,
-          `ようがない`,
-          `にすぎない`
+          `なるはずがない`,
+          `なりつつある`,
+          `なってはいられない`,
+          `なるおそれがある`
         ],
-        answer: 0,
-        explanation: `「動詞マス形＋かねない」は「〜する<ruby>恐<rt>おそ</rt></ruby>れ・<ruby>危険性<rt>きけんせい</rt></ruby>がある」という悪い<ruby>事態<rt>じたい</rt></ruby>への<ruby>推量<rt>すいりょう</rt></ruby>を表す。「ケガをする」のマス形「し」に接続し「しかねない」となる。`
+        answer: 4,
+        pattern: `〜おそれがある`,
+        connection: `V辞書形・Nの ＋ おそれがある`,
+        explanation: `災害・事故・被害など「よくないことが起きる危険性がある」を表すニュースや公的発表の表現。`
       },
       {
         id: 5,
-        section: `p7`,
-        sectionLabel: `問題7`,
-        before: `<ruby>傘<rt>かさ</rt></ruby>を<ruby>持<rt>も</rt></ruby>って<ruby>出<rt>で</rt></ruby>なかった`,
-        after: `、<ruby>急<rt>きゅう</rt></ruby>な<ruby>雨<rt>あめ</rt></ruby>に<ruby>降<rt>ふ</rt></ruby>られて<ruby>服<rt>ふく</rt></ruby>がびしょぬれになった。`,
+        num: 5,
+        before: `申し訳ございませんが、担当者がただいま席を外しておりまして、私からは<ruby>即答<rt>そくとう</rt></ruby>いたし`,
+        after: `。`,
         choices: [
-          `だけに`,
-          `あまりに`,
-          `ばかりに`,
-          `わりに`
+          `かねません`,
+          `かねます`,
+          `ざるを得ません`,
+          `ようがありません`
         ],
         answer: 2,
-        explanation: `「〜ばかりに」は「〜というたった一つの<ruby>原因<rt>げんいん</rt></ruby>のせいで、<ruby>残念<rt>ざんねん</rt></ruby>な<ruby>結果<rt>けっか</rt></ruby>になってしまった」と<ruby>後悔<rt>こうかい</rt></ruby>する気持ちを表す。「だけに（理由にふさわしく）」と区別する。`
+        pattern: `〜かねる`,
+        connection: `Vます形 ＋ かねる`,
+        explanation: `「（立場上・心情的に）〜することができない」という丁寧な断りの表現。「〜かねない」は「悪いことが起きそうだ」なので混同に注意。`
       },
       {
         id: 6,
-        section: `p7`,
-        sectionLabel: `問題7`,
-        before: `このボランティア<ruby>活動<rt>かつどう</rt></ruby>には、<ruby>年齢<rt>ねんれい</rt></ruby>や<ruby>経験<rt>けいけん</rt></ruby>`,
-        after: `、どなたでもご<ruby>参加<rt>さんか</rt></ruby>いただけます。`,
+        num: 6,
+        before: `オンライン会議の<ruby>普及<rt>ふきゅう</rt></ruby>により、企業の働き方やオフィスのあり方は大きく`,
+        after: `。`,
         choices: [
-          `に<ruby>限<rt>かぎ</rt></ruby>り`,
-          `を<ruby>問<rt>と</rt></ruby>わず`,
-          `をはじめ`,
-          `に<ruby>際<rt>さい</rt></ruby>して`
+          `変わりきりだ`,
+          `変わるどころではない`,
+          `変わりつつある`,
+          `変わるまい`
         ],
-        answer: 1,
-        explanation: `「名詞＋を<ruby>問<rt>と</rt></ruby>わず」は「〜に<ruby>関係<rt>かんけい</rt></ruby>なく・〜を問題にしないで」を表す。「どなたでも」という広い対象と呼応している。「に限り」は「〜だけ」と限定する表現なので不適。`
+        answer: 3,
+        pattern: `〜つつある`,
+        connection: `Vます形 ＋ つつある`,
+        explanation: `変化を表す動詞につき、「今まさにその変化が進行している」ことを表す硬い表現。`
       },
       {
         id: 7,
-        section: `p7`,
-        sectionLabel: `問題7`,
-        before: `この<ruby>曲<rt>きょく</rt></ruby>を`,
-        after: `、<ruby>大学時代<rt>だいがくじだい</rt></ruby>に<ruby>仲間<rt>なかま</rt></ruby>と<ruby>旅<rt>たび</rt></ruby>した<ruby>日々<rt>ひび</rt></ruby>を<ruby>思<rt>おも</rt></ruby>い<ruby>出<rt>だ</rt></ruby>す。`,
+        num: 7,
+        before: `高橋選手は大きな<ruby>怪我<rt>けが</rt></ruby>から<ruby>復帰<rt>ふっき</rt></ruby>したばかり`,
+        after: `、決勝戦でも実に<ruby>堂々<rt>どうどう</rt></ruby>としたプレーを見せた。`,
         choices: [
-          `<ruby>聞<rt>き</rt></ruby>いた<ruby>末<rt>すえ</rt></ruby>に`,
-          `<ruby>聞<rt>き</rt></ruby>く<ruby>限<rt>かぎ</rt></ruby>りでは`,
-          `<ruby>聞<rt>き</rt></ruby>いたあまり`,
-          `<ruby>聞<rt>き</rt></ruby>くにつけ`
+          `にとって`,
+          `にしても`,
+          `について`,
+          `にしては`
         ],
-        answer: 3,
-        explanation: `「動詞辞書形＋につけ」は「〜するたびにいつも（<ruby>自然<rt>しぜん</rt></ruby>とある感情や思い出がわく）」を表す。「〜た<ruby>末<rt>すえ</rt></ruby>に」は長い<ruby>苦労<rt>くろう</rt></ruby>の後の結果を表すため合わない。`
+        answer: 4,
+        pattern: `〜にしては`,
+        connection: `普通形・N ＋ にしては`,
+        explanation: `「〜という事実から予想される状態とは違って、意外にも〜だ」という評価を表す。`
       },
       {
         id: 8,
-        section: `p7`,
-        sectionLabel: `問題7`,
-        before: `あしたは<ruby>朝早<rt>あさはや</rt></ruby>くから<ruby>大切<rt>たいせつ</rt></ruby>なプレゼンがあるので、<ruby>今日<rt>きょう</rt></ruby>は<ruby>夜更<rt>よふ</rt></ruby>かしをする`,
-        after: `。`,
+        num: 8,
+        before: `新しい仕事に慣れて少しは楽になるかと思いきや、楽になる`,
+        after: `、以前より残業が増えてしまった。`,
         choices: [
-          `わけにはいかない`,
-          `わけではない`,
-          `にほかならない`,
-          `ということだ`
+          `ばかりか`,
+          `どころか`,
+          `ことから`,
+          `あまり`
         ],
-        answer: 0,
-        explanation: `「動詞辞書形＋わけにはいかない」は、<ruby>事情<rt>じじょう</rt></ruby>や<ruby>立場<rt>たちば</rt></ruby>上「〜するわけにいかない（できない・すべきでない）」という意味。「わけではない」は部分否定。`
+        answer: 2,
+        pattern: `〜どころか`,
+        connection: `普通形・N ＋ どころか`,
+        explanation: `「Aではなく、実際には正反対のBだ」と程度の大きな違いを強調する。「ばかりか」は同じ方向の追加に使う。`
       },
       {
         id: 9,
-        section: `p7`,
-        sectionLabel: `問題7`,
-        before: `<ruby>何度<rt>なんど</rt></ruby>も<ruby>失敗<rt>しっぱい</rt></ruby>したが、<ruby>彼女<rt>かのじょ</rt></ruby>は<ruby>最後<rt>さいご</rt></ruby>まで<ruby>研究<rt>けんきゅう</rt></ruby>を`,
-        after: `ついに<ruby>新<rt>あたら</rt></ruby>しい<ruby>素材<rt>そざい</rt></ruby>を<ruby>開発<rt>かいはつ</rt></ruby>した。`,
+        num: 9,
+        before: `この店の<ruby>包丁<rt>ほうちょう</rt></ruby>は、<ruby>職人<rt>しょくにん</rt></ruby>が一本ずつ丁寧に仕上げている`,
+        after: `、<ruby>切<rt>き</rt></ruby>れ<ruby>味<rt>あじ</rt></ruby>がまるで違う。`,
         choices: [
-          `やりかけて`,
-          `やり<ruby>抜<rt>ぬ</rt></ruby>いて`,
-          `やりかねて`,
-          `やりがちで`
+          `だけあって`,
+          `ばかりに`,
+          `にわたって`,
+          `からといって`
         ],
         answer: 1,
-        explanation: `「動詞マス形＋<ruby>抜<rt>ぬ</rt></ruby>く」は「大変なことを<ruby>諦<rt>あきら</rt></ruby>めずに最後までやり<ruby>遂<rt>と</rt></ruby>げる」という意味。「やりかける（途中）」「やりかねる（できない）」「やりがち（よくそうなる）」とは意味が異なる。`
+        pattern: `〜だけあって`,
+        connection: `普通形（Aナな・N）＋ だけあって`,
+        explanation: `「さすが〜という特別な理由があるので、それにふさわしく立派だ」と高く評価する表現。`
       },
       {
         id: 10,
-        section: `p7`,
-        sectionLabel: `問題7`,
-        before: `（<ruby>受付<rt>うけつけ</rt></ruby>で）<br>「<ruby>恐<rt>おそ</rt></ruby>れ<ruby>入<rt>い</rt></ruby>りますが、お<ruby>名前<rt>なまえ</rt></ruby>とご<ruby>住所<rt>じゅうしょ</rt></ruby>をこちらにご<ruby>記入<rt>きにゅう</rt></ruby>`,
-        after: `。」`,
+        num: 10,
+        before: `焼き立てのパンをテーブルに`,
+        after: `うちに、子どもたちが<ruby>競<rt>きそ</rt></ruby>うように手を伸ばした。`,
         choices: [
-          `<ruby>申<rt>もう</rt></ruby>し<ruby>上<rt>あ</rt></ruby>げますでしょうか`,
-          `<ruby>拝見<rt>はいけん</rt></ruby>いたしましょうか`,
-          `<ruby>願<rt>ねが</rt></ruby>えますでしょうか`,
-          `くださいますでしょうか`
+          `置くばかりかの`,
+          `置いたかと思うと`,
+          `置くか置かないかの`,
+          `置くにつれて`
         ],
-        answer: 2,
-        explanation: `「ご＋<ruby>漢語<rt>かんご</rt></ruby>名詞＋<ruby>願<rt>ねが</rt></ruby>えます（でしょうか）」は相手に<ruby>丁寧<rt>ていねい</rt></ruby>に<ruby>依頼<rt>いらい</rt></ruby>する敬語表現。「<ruby>申<rt>もう</rt></ruby>し<ruby>上<rt>あ</rt></ruby>げる」「<ruby>拝見<rt>はいけん</rt></ruby>いたす」は自分の動作に使う<ruby>謙譲語<rt>けんじょうご</rt></ruby>のため誤り。`
+        answer: 3,
+        pattern: `〜か〜ないかのうちに`,
+        connection: `V辞書形 ＋ か ＋ Vない形 ＋ かのうちに`,
+        explanation: `「〜するとほとんど同時に次の動作が起きる」を表す。「置いたかと思うと」は「うちに」には続かない。`
       },
       {
         id: 11,
-        section: `p7`,
-        sectionLabel: `問題7`,
-        before: `<ruby>実際<rt>じっさい</rt></ruby>に<ruby>現場<rt>げんば</rt></ruby>の<ruby>様子<rt>ようす</rt></ruby>を<ruby>見<rt>み</rt></ruby>て`,
-        after: `、<ruby>正確<rt>せいかく</rt></ruby>な<ruby>修理費用<rt>しゅうりひよう</rt></ruby>は<ruby>出<rt>だ</rt></ruby>せません。`,
+        num: 11,
+        before: `書類の確認が`,
+        after: `、結果をお知らせいたしますので、今しばらくお待ちください。`,
         choices: [
-          `みたばかりに`,
-          `みたところで`,
-          `みないだけに`,
-          `みないことには`
+          `終わり次第`,
+          `終わった次第`,
+          `終わる次第`,
+          `終わって次第`
         ],
-        answer: 3,
-        explanation: `「〜ないことには〜ない」は「〜しなければ（その条件が満たされなければ）、後のことはできない」を表す。見てみなければ費用が出せないという文脈に合う。`
+        answer: 1,
+        pattern: `〜次第`,
+        connection: `Vます形 ＋ 次第`,
+        explanation: `「〜したらすぐに」を表す硬い表現。動詞は「ます形（ますを省略）」で接続するため、「終わった次第」「終わる次第」は誤り。`
       },
       {
         id: 12,
-        section: `p7`,
-        sectionLabel: `問題7`,
-        before: `あんなに<ruby>失礼<rt>しつれい</rt></ruby>な<ruby>態度<rt>たいど</rt></ruby>をとるレストランには、<ruby>二度<rt>にど</rt></ruby>と`,
-        after: `！`,
+        num: 12,
+        before: `実際に自分で続けて`,
+        after: `、その運動法が本当に自分に合うかどうかは分からない。`,
         choices: [
-          `<ruby>行<rt>い</rt></ruby>くものか`,
-          `<ruby>行<rt>い</rt></ruby>くものだ`,
-          `<ruby>行<rt>い</rt></ruby>ったものだ`,
-          `<ruby>行<rt>い</rt></ruby>くことか`
+          `みたところ`,
+          `みたうえで`,
+          `みないばかりに`,
+          `みないことには`
         ],
-        answer: 0,
-        explanation: `「動詞辞書形＋ものか」は「<ruby>絶対<rt>ぜったい</rt></ruby>に〜しない」という強い否定・<ruby>反発<rt>はんぱつ</rt></ruby>を表す。`
-      },
+        answer: 4,
+        pattern: `〜ないことには`,
+        connection: `Vない形 ＋ ことには`,
+        explanation: `後ろに否定や不可能の意味を伴い、「もし〜しなければ、後のことは実現しない・判断できない」を表す。`
+      }
+    ];
 
-      // === 問題8：文の文法2（★問題・5問：問13〜問17） ===
+    const QUESTIONS_P8 = [
       {
         id: 13,
-        section: `p8`,
-        sectionLabel: `問題8`,
-        before: `テストまであと<ruby>三日<rt>みっか</rt></ruby>しかないので、`,
-        after: `と<ruby>思<rt>おも</rt></ruby>う。`,
+        num: 13,
+        prefix: `このカフェは、駅から少し遠い`,
+        suffix: `ほど人気がある。`,
         choices: [
-          `して`,
-          `のんびり`,
-          `いられない`,
-          `ばかりは`
+          `満席になる`,
+          `にもかかわらず`,
+          `ことがある`,
+          `平日でも`
         ],
-        correctOrder: [1, 0, 3, 2],
-        answer: 3,
-        explanation: `正しい文：「のんびり(2) して(1) ばかりは(4) いられない(3)」。<br>「〜てばかりはいられない」は「ずっとその状態のままではいられない（何か行動しなければ）」という意味。★は「4：ばかりは」。`
+        correctOrder: [2, 4, 1, 3],
+        answer: 1,
+        pattern: `〜にもかかわらず`,
+        connection: `普通形・N ＋ にもかかわらず`,
+        explanation: `「駅から少し遠い（2）にもかかわらず（4）平日でも（1）満席になる（3）ことがある」の順。「遠いのに」という逆接の文脈。`
       },
       {
         id: 14,
-        section: `p8`,
-        sectionLabel: `問題8`,
-        before: `<ruby>私<rt>わたし</rt></ruby>が<ruby>担当<rt>たんとう</rt></ruby>したのは、`,
-        after: `ない。`,
+        num: 14,
+        prefix: `新しいロゴは、<ruby>従来<rt>じゅうらい</rt></ruby>のイメージを`,
+        suffix: `ものになった。`,
         choices: [
-          `<ruby>一部<rt>いちぶ</rt></ruby>に`,
-          `すぎ`,
-          `プロジェクト`,
-          `<ruby>全体<rt>ぜんたい</rt></ruby>の`
+          `取り入れた`,
+          `現代的な`,
+          `大切にしつつも`,
+          `<ruby>要素<rt>ようそ</rt></ruby>を`
         ],
-        correctOrder: [2, 3, 0, 1],
-        answer: 0,
-        explanation: `正しい文：「プロジェクト(3) 全体の(4) 一部に(1) すぎ(2) ない」。<br>「名詞＋にすぎない」は「ただ〜だけだ（大したものではない）」と<ruby>謙遜<rt>けんそん</rt></ruby>や軽い評価を表す。★は「1：一部に」。`
+        correctOrder: [3, 2, 4, 1],
+        answer: 4,
+        pattern: `〜つつも`,
+        connection: `Vます形 ＋ つつも`,
+        explanation: `「大切にしつつも（3）現代的な（2）要素を（4）取り入れた（1）」の順。「〜しながらも一方で」という対比・両立を表す。`
       },
       {
         id: 15,
-        section: `p8`,
-        sectionLabel: `問題8`,
-        before: `<ruby>最近<rt>さいきん</rt></ruby>は<ruby>残業<rt>ざんぎょう</rt></ruby>が<ruby>続<rt>つづ</rt></ruby>き、`,
-        after: `ている。`,
+        num: 15,
+        prefix: `どんなに急いでいる`,
+        suffix: `のは当然だ。`,
         choices: [
-          `どころか`,
-          `<ruby>旅行<rt>りょこう</rt></ruby>に<ruby>行<rt>い</rt></ruby>く`,
-          `ゆっくり<ruby>寝<rt>ね</rt></ruby>る<ruby>時間<rt>じかん</rt></ruby>すら`,
-          `<ruby>不足<rt>ふそく</rt></ruby>し`
+          `ときでさえ`,
+          `わけにはいかない`,
+          `<ruby>怠<rt>おこた</rt></ruby>る`,
+          `安全確認を`
         ],
-        correctOrder: [1, 0, 2, 3],
-        answer: 2,
-        explanation: `正しい文：「旅行に行く(2) どころか(1) ゆっくり寝る時間すら(3) 不足し(4) ている」。<br>「AどころかB」は「Aはもちろん無理で、それより<ruby>程度<rt>ていど</rt></ruby>が低い／<ruby>逆<rt>ぎゃく</rt></ruby>のBだ」を表す。★は「3：ゆっくり寝る時間すら」。`
+        correctOrder: [1, 4, 3, 2],
+        answer: 3,
+        pattern: `〜わけにはいかない`,
+        connection: `V辞書形 ＋ わけにはいかない`,
+        explanation: `「ときでさえ（1）安全確認を（4）怠る（3）わけにはいかない（2）」の順。社会常識・責任上「〜してはいけない」を表す。`
       },
       {
         id: 16,
-        section: `p8`,
-        sectionLabel: `問題8`,
-        before: `この<ruby>地域<rt>ちいき</rt></ruby>は<ruby>冬<rt>ふゆ</rt></ruby>に<ruby>雪<rt>ゆき</rt></ruby>が<ruby>降<rt>ふ</rt></ruby>る`,
-        after: `<ruby>程度<rt>ていど</rt></ruby>だ。`,
+        num: 16,
+        prefix: `彼女が厳しい練習に`,
+        suffix: `<ruby>果<rt>は</rt></ruby>たせたのだろう。`,
         choices: [
-          `すぐに`,
-          `といっても`,
-          `<ruby>溶<rt>と</rt></ruby>けてしまう`,
-          `ほんの<ruby>数<rt>すう</rt></ruby>センチで`
+          `<ruby>耐<rt>た</rt></ruby>え<ruby>抜<rt>ぬ</rt></ruby>いた`,
+          `<ruby>念願<rt>ねんがん</rt></ruby>の`,
+          `優勝を`,
+          `からこそ`
         ],
-        correctOrder: [1, 3, 0, 2],
-        answer: 0,
-        explanation: `正しい文：「といっても(2) ほんの数センチで(4) すぐに(1) 溶けてしまう(3)」。<br>「〜といっても」は「〜と言うけれど、<ruby>実際<rt>じっさい</rt></ruby>はそれほどでもない」と内容を軽く補足する表現。★は「1：すぐに」。`
+        correctOrder: [1, 4, 2, 3],
+        answer: 2,
+        pattern: `〜からこそ / 〜抜く`,
+        connection: `普通形 ＋ からこそ`,
+        explanation: `「耐え抜いた（1）からこそ（4）念願の（2）優勝を（3）」の順。「まさにその理由があるから」と原因を強く強調する。`
       },
       {
         id: 17,
-        section: `p8`,
-        sectionLabel: `問題8`,
-        before: `<ruby>健康<rt>けんこう</rt></ruby>のために<ruby>高価<rt>こうか</rt></ruby>な<ruby>靴<rt>くつ</rt></ruby>を`,
-        after: `<ruby>履<rt>は</rt></ruby>いていない。`,
+        num: 17,
+        prefix: `この計画は、失敗した`,
+        suffix: `ことが問題だった。`,
         choices: [
-          `ものの`,
-          `<ruby>忙<rt>いそが</rt></ruby>しくて`,
-          `<ruby>買<rt>か</rt></ruby>った`,
-          `<ruby>一度<rt>いちど</rt></ruby>も`
+          `準備不足の`,
+          `始めてしまった`,
+          `というより`,
+          `まま`
         ],
-        correctOrder: [2, 0, 1, 3],
-        answer: 1,
-        explanation: `正しい文：「買った(3) ものの(1) 忙しくて(2) 一度も(4) 履いていない」。<br>「〜ものの」は「〜したけれども（期待通りの状態ではない）」という<ruby>逆接<rt>ぎゃくせつ</rt></ruby>を表す。★は「2：忙しくて」。`
-      },
+        correctOrder: [3, 1, 4, 2],
+        answer: 4,
+        pattern: `〜というより / 〜まま`,
+        connection: `普通形 ＋ というより / Nの ＋ まま`,
+        explanation: `「というより（3）準備不足の（1）まま（4）始めてしまった（2）」の順。「AというよりはむしろBだ」という言い換え。`
+      }
+    ];
 
-      // === 問題9：文章の文法（5問：問18〜問22） ===
+    const PASSAGE_PARAGRAPHS = [
+      `近年、インターネット通販や電子<ruby>書籍<rt>しょせき</rt></ruby>の広がりに[[18]]、街の小さな書店が次々と姿を消している。価格や品ぞろえの面で大型店に押されているうえに、紙の本の購入者も年々[[19]]。そのため、多くの個人書店が厳しい経営を<ruby>強<rt>し</rt></ruby>いられているのが<ruby>現状<rt>げんじょう</rt></ruby>だ。`,
+      `[[20]]、最近になって独自の工夫で再び注目を集める小さな書店も増えている。たとえば、<ruby>店主<rt>てんしゅ</rt></ruby>が自ら読んだ本だけを棚に並べ、手書きの紹介カードを<ruby>添<rt>そ</rt></ruby>えたり、地域の人が気軽に集まれる読書会を開いたりする取り組みだ。こうした店では、ただ本を売る[[21]]、本を通じた人とのつながりや<ruby>偶然<rt>ぐうぜん</rt></ruby>の出会いを大切にしている。`,
+      `<ruby>効率<rt>こうりつ</rt></ruby>や速さばかりが求められる時代だからこそ、自分の手でページをめくり、誰かの思いが<ruby>込<rt>こ</rt></ruby>められた一冊に出会える場所は、これからますます欠かせない存在に[[22]]。`
+    ];
+
+    const QUESTIONS_P9 = [
       {
         id: 18,
-        section: `p9`,
-        sectionLabel: `問題9`,
+        num: 18,
+        excerpt: `インターネット通販や電子書籍の広がりに [ 18 ]、街の小さな書店が次々と姿を消している。`,
         choices: [
-          `かねない`,
-          `つつある`,
-          `がたい`,
-          `ようがない`
+          `<ruby>伴<rt>ともな</rt></ruby>い`,
+          `<ruby>反<rt>はん</rt></ruby>して`,
+          `<ruby>対<rt>たい</rt></ruby>して`,
+          `<ruby>関<rt>かん</rt></ruby>して`
         ],
         answer: 1,
-        explanation: `「動詞マス形＋つつある」は「〜という変化が現在進行中だ」を表す。「街の小さな本屋は減りつつある」で減少が続いている状況を述べる。`
+        pattern: `〜に伴い`,
+        connection: `N ＋ に伴い`,
+        explanation: `「Aの変化に合わせてBも変化する」という意味。「ネット通販や電子書籍が広がるにつれて、小さな書店が減っている」という因果・連動を表す。`
       },
       {
         id: 19,
-        section: `p9`,
-        sectionLabel: `問題9`,
+        num: 19,
+        excerpt: `価格や品ぞろえの面で大型店に押されているうえに、紙の本の購入者も年々 [ 19 ]。`,
         choices: [
-          `したがって`,
-          `すなわち`,
-          `しかし`,
-          `なぜなら`
+          `減るわけがない`,
+          `減ってはいられない`,
+          `減る一方だ`,
+          `減るばかりではない`
         ],
-        answer: 2,
-        explanation: `直前の文で「ネット通販は<ruby>確<rt>たし</rt></ruby>かに便利だ」と認めた上で、続く文で「実際の本屋にはネットにない<ruby>魅力<rt>みりょく</rt></ruby>がある」と<ruby>対比<rt>たいひ</rt></ruby>しているため、逆接の「しかし」が入る。`
+        answer: 3,
+        pattern: `〜一方だ`,
+        connection: `V辞書形（変化動詞）＋ 一方だ`,
+        explanation: `「ある一方向にどんどん変化が進んでいく」を表す。厳しい経営が続いている理由として「購入者が減り続けている」が自然。`
       },
       {
         id: 20,
-        section: `p9`,
-        sectionLabel: `問題9`,
+        num: 20,
+        excerpt: `[ 20 ]、最近になって独自の工夫で再び注目を集める小さな書店も増えている。`,
         choices: [
-          `のみならず、`,
-          `ばかりに、`,
-          `あまりに、`,
-          `に<ruby>反<rt>はん</rt></ruby>して、`
+          `その結果`,
+          `その一方で`,
+          `それに比べて`,
+          `それというのも`
         ],
-        answer: 0,
-        explanation: `「動詞普通形＋のみならず」は「〜だけでなく、さらに〜も」という硬めの並列・追加表現。「商品を買うだけでなく、偶然の出会いを楽しむこと」と続く。`
+        answer: 2,
+        pattern: `その一方で`,
+        connection: `文頭接続詞`,
+        explanation: `前段落の「厳しい経営で消えていく書店」と対比して、「その反面、工夫して注目される書店もある」とつなぐ逆の側面の接続詞。`
       },
       {
         id: 21,
-        section: `p9`,
-        sectionLabel: `問題9`,
+        num: 21,
+        excerpt: `こうした店では、ただ本を売る [ 21 ]、本を通じた人とのつながりや偶然の出会いを大切にしている。`,
         choices: [
-          `わけではない`,
-          `にすぎない`,
-          `どころではない`,
-          `にほかならない`
+          `ものの`,
+          `ばかりに`,
+          `ことに`,
+          `のみならず`
         ],
-        answer: 3,
-        explanation: `「〜にほかならない」は「まさに〜そのものである」と筆者の<ruby>主張<rt>しゅちょう</rt></ruby>を強く<ruby>断定<rt>だんてい</rt></ruby>する表現。直前の「単なる〜のみならず」とよく呼応する。`
+        answer: 4,
+        pattern: `〜のみならず`,
+        connection: `普通形・N ＋ のみならず`,
+        explanation: `「〜だけでなく、ほかにも〜」を表す硬い表現。動詞「売る」にそのまま接続し、人とのつながりも大切にするという付加を表す。`
       },
       {
         id: 22,
-        section: `p9`,
-        sectionLabel: `問題9`,
+        num: 22,
+        excerpt: `誰かの思いが込められた一冊に出会える場所は、これからますます欠かせない存在に [ 22 ]。`,
         choices: [
-          `わけにはいかない`,
-          `のではないだろうか`,
-          `ものだろうか`,
-          `おそれがある`
+          `なっていくわけがない`,
+          `なっていくに違いない`,
+          `なっていくわけではない`,
+          `なっていくどころではない`
         ],
-        answer: 1,
-        explanation: `「〜のではないだろうか」は、自分の考えを<ruby>穏<rt>おだ</rt></ruby>やかに示して読者の<ruby>共感<rt>きょうかん</rt></ruby>や<ruby>同意<rt>どうい</rt></ruby>を求める文末表現。`
+        answer: 2,
+        pattern: `〜に違いない`,
+        connection: `普通形 ＋ に違いない`,
+        explanation: `文章全体のまとめとして、筆者の強い確信・推量「きっと〜になるだろう」を表す「〜に違いない」が最も適切。`
       }
-    ];
-
-    const P9_SEGMENTS = [
-      `インターネットで<ruby>本<rt>ほん</rt></ruby>を<ruby>買<rt>か</rt></ruby>う人が<ruby>増<rt>ふ</rt></ruby>えた<ruby>今<rt>いま</rt></ruby>、街の小さな<ruby>本屋<rt>ほんや</rt></ruby>は<ruby>減<rt>へ</rt></ruby>り`,
-      { qId: 18 },
-      `。<ruby>欲<rt>ほ</rt></ruby>しい<ruby>本<rt>ほん</rt></ruby>が<ruby>決<rt>き</rt></ruby>まっているとき、ネット<ruby>通販<rt>つうはん</rt></ruby>は<ruby>確<rt>たし</rt></ruby>かに<ruby>便利<rt>べんり</rt></ruby>だ。`,
-      { qId: 19 },
-      `、<ruby>目的<rt>もくてき</rt></ruby>の<ruby>本<rt>ほん</rt></ruby>を<ruby>探<rt>さが</rt></ruby>しているうちに、まったく<ruby>知<rt>し</rt></ruby>らなかった<ruby>一冊<rt>いっさつ</rt></ruby>に<ruby>思<rt>おも</rt></ruby>わず<ruby>目<rt>め</rt></ruby>を<ruby>引<rt>ひ</rt></ruby>かれる<ruby>経験<rt>けいけん</rt></ruby>は、やはり<ruby>実際<rt>じっさい</rt></ruby>の<ruby>本屋<rt>ほんや</rt></ruby>ならではの<ruby>魅力<rt>みりょく</rt></ruby>だろう。<br><ruby>棚<rt>たな</rt></ruby>に<ruby>並<rt>なら</rt></ruby>ぶ<ruby>本<rt>ほん</rt></ruby>の<ruby>並<rt>なら</rt></ruby>べ<ruby>方<rt>かた</rt></ruby>や、<ruby>店員<rt>てんいん</rt></ruby>が<ruby>書<rt>か</rt></ruby>いた<ruby>手書<rt>てが</rt></ruby>きのポップには、その<ruby>店<rt>みせ</rt></ruby>ならではの<ruby>工夫<rt>くふう</rt></ruby>が<ruby>込<rt>こ</rt></ruby>められている。<ruby>本屋<rt>ほんや</rt></ruby>を<ruby>訪<rt>おとず</rt></ruby>れることは、<ruby>単<rt>たん</rt></ruby>に<ruby>商品<rt>しょうひん</rt></ruby>を<ruby>買<rt>か</rt></ruby>う`,
-      { qId: 20 },
-      `<ruby>自分<rt>じぶん</rt></ruby>の<ruby>興味<rt>きょうみ</rt></ruby>を<ruby>広<rt>ひろ</rt></ruby>げてくれる「<ruby>偶然<rt>ぐうぜん</rt></ruby>の<ruby>出会<rt>であ</rt></ruby>い」を<ruby>楽<rt>たの</rt></ruby>しむこと`,
-      { qId: 21 },
-      `。<br><ruby>効率<rt>こうりつ</rt></ruby>や<ruby>速<rt>はや</rt></ruby>さばかりが<ruby>求<rt>もと</rt></ruby>められる<ruby>時代<rt>じだい</rt></ruby>だからこそ、あえて<ruby>近所<rt>きんじょ</rt></ruby>の<ruby>本屋<rt>ほんや</rt></ruby>に<ruby>足<rt>あし</rt></ruby>を<ruby>運<rt>はこ</rt></ruby>び、<ruby>背表紙<rt>せびょうし</rt></ruby>を<ruby>眺<rt>なが</rt></ruby>めながらゆっくり<ruby>時間<rt>じかん</rt></ruby>を<ruby>過<rt>す</rt></ruby>ごしてみるのもよい`,
-      { qId: 22 },
-      `。`
     ];
 
     let appState = {
-      currentIndex: 0,
-      answers: {},       // { [qId]: choiceIndex (0..3) }
-      p8Slots: {},       // { [qId]: [choiceIndex|null, choiceIndex|null, choiceIndex|null, choiceIndex|null] }
-      remainingSec: TOTAL_SECONDS,
+      activeTab: 'p7',
+      answers: {},
+      slots8: {
+        13: [null, null, null, null],
+        14: [null, null, null, null],
+        15: [null, null, null, null],
+        16: [null, null, null, null],
+        17: [null, null, null, null]
+      },
+      graded: false,
+      elapsedSec: 0,
       timerRunning: true,
-      isSubmitted: false,
-      reviewFilter: `all`
+      reviewFilter: 'all'
     };
 
     let timerInterval = null;
-    let submitArmed = false;
 
-    function saveState() {
-      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
-        window.notebookAppApi.setAppState(appState).catch(() => {});
-      }
+    function stripRubyHtml(htmlStr) {
+      return htmlStr.replace(/<rt>.*?<\/rt>/g, '').replace(/<\/?ruby>/g, '');
     }
 
-    function formatTime(sec) {
-      const s = Math.max(0, Math.floor(sec));
-      const m = Math.floor(s / 60);
-      const r = s % 60;
-      return `${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
+    function formatTime(elapsed) {
+      const diff = TARGET_SECONDS - elapsed;
+      const isOver = diff < 0;
+      const abs = Math.abs(diff);
+      const mins = Math.floor(abs / 60);
+      const secs = abs % 60;
+      const mm = String(mins).padStart(2, '0');
+      const ss = String(secs).padStart(2, '0');
+      return {
+        text: (isOver ? `+` : ``) + `${mm}:${ss}`,
+        isOver: isOver
+      };
     }
 
-    function updateTimerDisplay() {
-      const el = document.getElementById('timer-display');
-      if (!el) return;
-      el.textContent = formatTime(appState.remainingSec);
-      el.classList.remove('is-warning', 'is-expired');
-      if (appState.remainingSec <= 0) {
-        el.classList.add('is-expired');
-      } else if (appState.remainingSec <= 180) {
-        el.classList.add('is-warning');
-      }
+    function formatElapsedDuration(elapsed) {
+      const mins = Math.floor(elapsed / 60);
+      const secs = elapsed % 60;
+      const ss = String(secs).padStart(2, '0');
+      return `${mins}分${ss}秒`;
+    }
+
+    function updateTimerUI() {
+      const displayEl = document.getElementById('timer-display');
+      const textEl = document.getElementById('timer-text');
       const pauseIcon = document.getElementById('timer-icon-pause');
       const playIcon = document.getElementById('timer-icon-play');
-      if (pauseIcon && playIcon) {
-        if (appState.timerRunning && !appState.isSubmitted) {
-          pauseIcon.classList.remove('hidden');
-          playIcon.classList.add('hidden');
+      const toggleBtn = document.getElementById('timer-toggle-btn');
+
+      if (!displayEl || !textEl) return;
+      const fmt = formatTime(appState.elapsedSec);
+      textEl.textContent = fmt.text;
+      displayEl.classList.toggle('is-overtime', fmt.isOver);
+      displayEl.classList.toggle('is-paused', !appState.timerRunning && !appState.graded);
+
+      if (pauseIcon && playIcon && toggleBtn) {
+        if (appState.graded) {
+          toggleBtn.classList.add('hidden');
         } else {
-          pauseIcon.classList.add('hidden');
-          playIcon.classList.remove('hidden');
+          toggleBtn.classList.remove('hidden');
+          pauseIcon.classList.toggle('hidden', !appState.timerRunning);
+          playIcon.classList.toggle('hidden', appState.timerRunning);
+          toggleBtn.setAttribute('aria-label', appState.timerRunning ? 'タイマーを一時停止' : 'タイマーを再開');
         }
       }
     }
 
     function startTimerLoop() {
       if (timerInterval) clearInterval(timerInterval);
-      timerInterval = setInterval(() => {
-        if (appState.isSubmitted || !appState.timerRunning) return;
-        if (appState.remainingSec > 0) {
-          appState.remainingSec -= 1;
-          updateTimerDisplay();
-          if (appState.remainingSec % 5 === 0 || appState.remainingSec === 0) {
-            saveState();
+      timerInterval = setInterval(function () {
+        if (appState.timerRunning && !appState.graded) {
+          appState.elapsedSec += 1;
+          updateTimerUI();
+          if (appState.elapsedSec % 10 === 0) {
+            persistState();
           }
-        } else {
-          appState.timerRunning = false;
-          updateTimerDisplay();
         }
       }, 1000);
     }
 
     function toggleTimer() {
-      if (appState.isSubmitted) return;
-      if (appState.remainingSec <= 0) return;
+      if (appState.graded) return;
       appState.timerRunning = !appState.timerRunning;
-      updateTimerDisplay();
-      saveState();
+      updateTimerUI();
+      persistState();
     }
 
-    function resetTimer() {
-      if (appState.isSubmitted) return;
-      appState.remainingSec = TOTAL_SECONDS;
-      appState.timerRunning = true;
-      updateTimerDisplay();
-      saveState();
-    }
-
-    function getAnsweredCount(section) {
-      return QUESTIONS.filter((q) => (!section || q.section === section) && appState.answers[q.id] !== undefined).length;
-    }
-
-    function getP8Slots(qId) {
-      if (!Array.isArray(appState.p8Slots[qId])) {
-        appState.p8Slots[qId] = [null, null, null, null];
-      }
-      return appState.p8Slots[qId];
-    }
-
-    function updateNavStrip() {
-      const currentQ = QUESTIONS[appState.currentIndex];
-      if (!currentQ) return;
-
-      const tabs = [`p7`, `p8`, `p9`];
-      const totals = { p7: 12, p8: 5, p9: 5 };
-      tabs.forEach((sec) => {
-        const tabEl = document.getElementById(`tab-${sec}`);
-        const countEl = document.getElementById(`count-${sec}`);
-        if (tabEl) {
-          tabEl.classList.toggle('is-active', currentQ.section === sec);
-        }
-        if (countEl) {
-          countEl.textContent = `${getAnsweredCount(sec)}/${totals[sec]}`;
-        }
-      });
-
-      const dotsEl = document.getElementById('q-dots');
-      if (dotsEl) {
-        const sectionQuestions = QUESTIONS.filter((q) => q.section === currentQ.section);
-        dotsEl.innerHTML = sectionQuestions.map((q) => {
-          const idx = QUESTIONS.findIndex((item) => item.id === q.id);
-          const isCurrent = idx === appState.currentIndex;
-          const isAnswered = appState.answers[q.id] !== undefined;
-          const cls = `q-dot${isAnswered ? ' is-answered' : ''}${isCurrent ? ' is-current' : ''}`;
-          return `<button class="${cls}" type="button" onclick="goToIndex(${idx})">${q.id}</button>`;
-        }).join('');
-      }
-
-      const submitBtn = document.getElementById('submit-btn');
-      if (submitBtn) {
-        submitBtn.textContent = `採点する（${getAnsweredCount()} / ${QUESTIONS.length}）`;
-      }
-    }
-
-    function renderP9Passage() {
-      const box = document.getElementById('p9-passage-box');
-      const textEl = document.getElementById('p9-passage-text');
-      const currentQ = QUESTIONS[appState.currentIndex];
-      if (!box || !textEl || !currentQ) return;
-
-      if (currentQ.section !== `p9`) {
-        box.classList.add('hidden');
-        return;
-      }
-      box.classList.remove('hidden');
-
-      textEl.innerHTML = P9_SEGMENTS.map((seg) => {
-        if (typeof seg === 'string') return seg;
-        const q = QUESTIONS.find((item) => item.id === seg.qId);
-        if (!q) return '';
-        const idx = QUESTIONS.findIndex((item) => item.id === seg.qId);
-        const ans = appState.answers[seg.qId];
-        const isActive = idx === appState.currentIndex;
-        const isFilled = ans !== undefined;
-        const label = isFilled ? q.choices[ans] : `${seg.qId}`;
-        const cls = `passage-blank${isFilled ? ' is-filled' : ''}${isActive ? ' is-active' : ''}`;
-        return `<button class="${cls}" type="button" onclick="goToIndex(${idx})">${label}</button>`;
-      }).join('');
-    }
-
-    function renderQuestion() {
-      const q = QUESTIONS[appState.currentIndex];
-      if (!q) return;
-
-      updateNavStrip();
-      renderP9Passage();
-
-      const labelEl = document.getElementById('q-label');
-      const statusEl = document.getElementById('q-status-tag');
-      const clearBtn = document.getElementById('p8-clear-btn');
-      const stemEl = document.getElementById('q-stem');
-      const choicesEl = document.getElementById('choices-list');
-
-      if (labelEl) {
-        labelEl.textContent = `${q.sectionLabel}${q.section === 'p8' ? ' ★' : ''} ・ 問${q.id} / ${QUESTIONS.length}`;
-      }
-
-      const isAnswered = appState.answers[q.id] !== undefined;
-      if (statusEl) {
-        statusEl.classList.toggle('hidden', !isAnswered);
-      }
-
-      if (q.section === `p7`) {
-        if (clearBtn) clearBtn.classList.add('hidden');
-        if (stemEl) {
-          const ans = appState.answers[q.id];
-          const blankHtml = ans !== undefined
-            ? `<span class="inline-blank">${q.choices[ans]}</span>`
-            : `<span class="inline-blank is-empty">　　　</span>`;
-          stemEl.innerHTML = `${q.before}${blankHtml}${q.after}`;
-        }
-        if (choicesEl) {
-          choicesEl.innerHTML = q.choices.map((choice, cIdx) => {
-            const selected = appState.answers[q.id] === cIdx;
-            return `<button class="choice-btn${selected ? ' is-selected' : ''}" type="button" role="radio" aria-checked="${selected}" onclick="selectChoice(${q.id}, ${cIdx})">
-              <span class="choice-num">${cIdx + 1}</span>
-              <span class="choice-text">${choice}</span>
-            </button>`;
-          }).join('');
-        }
-      } else if (q.section === `p8`) {
-        const slots = getP8Slots(q.id);
-        const hasAny = slots.some((v) => v !== null);
-        if (clearBtn) clearBtn.classList.toggle('hidden', !hasAny);
-
-        if (stemEl) {
-          const slotsHtml = slots.map((choiceIdx, slotPos) => {
-            const isStar = slotPos === 2;
-            const isFilled = choiceIdx !== null;
-            const cls = `p8-slot${isStar ? ' is-star' : ''}${isFilled ? ' is-filled' : ''}`;
-            const starMark = isStar ? `<span class="slot-star-mark">★</span>` : '';
-            const content = isFilled ? `${starMark}${q.choices[choiceIdx]}` : (isStar ? `★` : `＿＿`);
-            return `<button class="${cls}" type="button" onclick="removeP8Slot(${q.id}, ${slotPos})" aria-label="スロット${slotPos + 1}${isStar ? '（★）' : ''}">${content}</button>`;
-          }).join('');
-          stemEl.innerHTML = `${q.before}<span class="p8-slots-wrap">${slotsHtml}</span>${q.after}`;
-        }
-
-        if (choicesEl) {
-          choicesEl.innerHTML = q.choices.map((choice, cIdx) => {
-            const placedPos = slots.indexOf(cIdx);
-            const isPlaced = placedPos !== -1;
-            const slotName = placedPos === 2 ? `★` : `${placedPos + 1}`;
-            return `<button class="choice-btn${isPlaced ? ' is-placed' : ''}" type="button" onclick="toggleP8Choice(${q.id}, ${cIdx})">
-              <span class="choice-num">${cIdx + 1}</span>
-              <span class="choice-text">${choice}</span>
-              ${isPlaced ? `<span class="choice-placed-badge">${slotName}</span>` : ''}
-            </button>`;
-          }).join('');
-        }
-      } else if (q.section === `p9`) {
-        if (clearBtn) clearBtn.classList.add('hidden');
-        if (stemEl) {
-          stemEl.innerHTML = `文章中の <strong>[ ${q.id} ]</strong> に入る最もよいものを1つ選んでください。`;
-        }
-        if (choicesEl) {
-          choicesEl.innerHTML = q.choices.map((choice, cIdx) => {
-            const selected = appState.answers[q.id] === cIdx;
-            return `<button class="choice-btn${selected ? ' is-selected' : ''}" type="button" role="radio" aria-checked="${selected}" onclick="selectChoice(${q.id}, ${cIdx})">
-              <span class="choice-num">${cIdx + 1}</span>
-              <span class="choice-text">${choice}</span>
-            </button>`;
-          }).join('');
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (e) {
+          // Ignore transient host errors
         }
       }
-
-      const prevBtn = document.getElementById('prev-btn');
-      const nextBtn = document.getElementById('next-btn');
-      if (prevBtn) prevBtn.disabled = appState.currentIndex === 0;
-      if (nextBtn) nextBtn.disabled = appState.currentIndex === QUESTIONS.length - 1;
     }
 
-    function selectChoice(qId, choiceIdx) {
-      appState.answers[qId] = choiceIdx;
-      cancelSubmit();
-      renderQuestion();
-      saveState();
-    }
-
-    function syncP8Answer(qId) {
-      const slots = getP8Slots(qId);
-      if (slots[2] !== null) {
-        appState.answers[qId] = slots[2];
-      } else {
-        delete appState.answers[qId];
+    function isQAnswered(qId) {
+      if (qId >= 13 && qId <= 17) {
+        const s = appState.slots8[qId] || [null, null, null, null];
+        return s[2] !== null;
       }
+      return Boolean(appState.answers[qId]);
     }
 
-    function toggleP8Choice(qId, choiceIdx) {
-      const slots = getP8Slots(qId);
-      const existingPos = slots.indexOf(choiceIdx);
-      if (existingPos !== -1) {
-        slots[existingPos] = null;
-      } else {
-        const emptyPos = slots.indexOf(null);
-        if (emptyPos !== -1) {
-          slots[emptyPos] = choiceIdx;
-        }
+    function isQCorrect(qId) {
+      if (qId >= 1 && qId <= 12) {
+        const q = QUESTIONS_P7.find(function (item) { return item.id === qId; });
+        return q ? appState.answers[qId] === q.answer : false;
       }
-      syncP8Answer(qId);
-      cancelSubmit();
-      renderQuestion();
-      saveState();
-    }
-
-    function removeP8Slot(qId, slotPos) {
-      const slots = getP8Slots(qId);
-      if (slots[slotPos] === null) return;
-      slots[slotPos] = null;
-      syncP8Answer(qId);
-      cancelSubmit();
-      renderQuestion();
-      saveState();
-    }
-
-    function clearP8Slots() {
-      const q = QUESTIONS[appState.currentIndex];
-      if (!q || q.section !== `p8`) return;
-      appState.p8Slots[q.id] = [null, null, null, null];
-      delete appState.answers[q.id];
-      cancelSubmit();
-      renderQuestion();
-      saveState();
-    }
-
-    function goToIndex(idx) {
-      if (idx < 0 || idx >= QUESTIONS.length) return;
-      appState.currentIndex = idx;
-      cancelSubmit();
-      renderQuestion();
-      saveState();
-    }
-
-    function jumpToSection(sec) {
-      const idx = QUESTIONS.findIndex((q) => q.section === sec);
-      if (idx !== -1) goToIndex(idx);
-    }
-
-    function prevQuestion() {
-      if (appState.currentIndex > 0) goToIndex(appState.currentIndex - 1);
-    }
-
-    function nextQuestion() {
-      if (appState.currentIndex < QUESTIONS.length - 1) goToIndex(appState.currentIndex + 1);
-    }
-
-    function requestSubmit() {
-      const answered = getAnsweredCount();
-      if (answered < QUESTIONS.length && !submitArmed) {
-        const confirmBox = document.getElementById('submit-confirm');
-        const confirmText = document.getElementById('submit-confirm-text');
-        if (confirmBox && confirmText) {
-          confirmText.textContent = `未回答が ${QUESTIONS.length - answered} 問あります。このまま採点しますか？`;
-          confirmBox.classList.remove('hidden');
-          submitArmed = true;
-          return;
-        }
+      if (qId >= 13 && qId <= 17) {
+        const q = QUESTIONS_P8.find(function (item) { return item.id === qId; });
+        const s = appState.slots8[qId] || [null, null, null, null];
+        return q ? s[2] === q.answer : false;
       }
-      confirmSubmit();
+      const q = QUESTIONS_P9.find(function (item) { return item.id === qId; });
+      return q ? appState.answers[qId] === q.answer : false;
     }
 
-    function cancelSubmit() {
-      submitArmed = false;
-      const confirmBox = document.getElementById('submit-confirm');
-      if (confirmBox) confirmBox.classList.add('hidden');
+    function countAnswered() {
+      let c7 = 0, c8 = 0, c9 = 0;
+      QUESTIONS_P7.forEach(function (q) { if (isQAnswered(q.id)) c7 += 1; });
+      QUESTIONS_P8.forEach(function (q) { if (isQAnswered(q.id)) c8 += 1; });
+      QUESTIONS_P9.forEach(function (q) { if (isQAnswered(q.id)) c9 += 1; });
+      return { c7: c7, c8: c8, c9: c9, total: c7 + c8 + c9 };
     }
 
-    function confirmSubmit() {
-      cancelSubmit();
-      appState.isSubmitted = true;
-      appState.timerRunning = false;
-      updateTimerDisplay();
-      renderResults();
-      saveState();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
+    function updateCounters() {
+      const counts = countAnswered();
+      const progEl = document.getElementById('hud-progress');
+      const cp7 = document.getElementById('count-p7');
+      const cp8 = document.getElementById('count-p8');
+      const cp9 = document.getElementById('count-p9');
+      const gradeBtn = document.getElementById('grade-btn');
 
-    function setReviewFilter(filter) {
-      appState.reviewFilter = filter;
-      renderResults();
-      saveState();
-    }
-
-    function renderResults() {
-      const quizView = document.getElementById('quiz-view');
-      const resultView = document.getElementById('result-view');
-      if (quizView) quizView.classList.add('hidden');
-      if (resultView) resultView.classList.remove('hidden');
-
-      let totalCorrect = 0;
-      const secCorrect = { p7: 0, p8: 0, p9: 0 };
-
-      QUESTIONS.forEach((q) => {
-        const isCorrect = appState.answers[q.id] === q.answer;
-        if (isCorrect) {
-          totalCorrect += 1;
-          secCorrect[q.section] += 1;
-        }
-      });
-
-      const wrongCount = QUESTIONS.length - totalCorrect;
-      const pct = Math.round((totalCorrect / QUESTIONS.length) * 100);
-      const elapsed = TOTAL_SECONDS - appState.remainingSec;
-
-      const scoreBig = document.getElementById('score-big');
-      const elapsedEl = document.getElementById('elapsed-time');
-      const resP7 = document.getElementById('res-p7');
-      const resP8 = document.getElementById('res-p8');
-      const resP9 = document.getElementById('res-p9');
-
-      if (scoreBig) scoreBig.textContent = `${totalCorrect} / ${QUESTIONS.length}問（${pct}%）`;
-      if (elapsedEl) elapsedEl.textContent = formatTime(elapsed);
-      if (resP7) resP7.textContent = `${secCorrect.p7} / 12`;
-      if (resP8) resP8.textContent = `${secCorrect.p8} / 5`;
-      if (resP9) resP9.textContent = `${secCorrect.p9} / 5`;
-
-      const filterAll = document.getElementById('filter-all');
-      const filterWrong = document.getElementById('filter-wrong');
-      if (filterAll) {
-        filterAll.textContent = `すべて (${QUESTIONS.length})`;
-        filterAll.classList.toggle('is-active', appState.reviewFilter === 'all');
-      }
-      if (filterWrong) {
-        filterWrong.textContent = `まちがいのみ (${wrongCount})`;
-        filterWrong.classList.toggle('is-active', appState.reviewFilter === 'wrong');
-      }
-
-      const p9Ref = document.getElementById('review-p9-passage');
-      if (p9Ref) {
-        p9Ref.innerHTML = P9_SEGMENTS.map((seg) => {
-          if (typeof seg === 'string') return seg;
-          const q = QUESTIONS.find((item) => item.id === seg.qId);
-          if (!q) return '';
-          return `<span class="inline-blank">${q.id}. ${q.choices[q.answer]}</span>`;
-        }).join('');
-      }
-
-      const listEl = document.getElementById('review-list');
-      if (!listEl) return;
-
-      const items = QUESTIONS.filter((q) => {
-        if (appState.reviewFilter === 'wrong') {
-          return appState.answers[q.id] !== q.answer;
-        }
-        return true;
-      });
-
-      if (items.length === 0) {
-        listEl.innerHTML = `<div class="panel"><p style="margin: 0; color: var(--secondary); font-weight: 500;">全問正解です。まちがえた問題はありません。</p></div>`;
-        return;
-      }
-
-      listEl.innerHTML = items.map((q) => {
-        const myAns = appState.answers[q.id];
-        const isCorrect = myAns === q.answer;
-        const myLabel = myAns !== undefined ? `${myAns + 1}. ${q.choices[myAns]}` : `未回答`;
-        const correctLabel = `${q.answer + 1}. ${q.choices[q.answer]}`;
-
-        let sentenceHtml = '';
-        if (q.section === `p7`) {
-          sentenceHtml = `${q.before}<span class="inline-blank">${q.choices[q.answer]}</span>${q.after}`;
-        } else if (q.section === `p8`) {
-          const orderedHtml = q.correctOrder.map((cIdx, pos) => {
-            const isStar = pos === 2;
-            return `<span class="inline-blank${isStar ? '' : ' is-empty'}" style="min-width: auto; margin: 0 0.15rem;">${isStar ? '★ ' : ''}${q.choices[cIdx]}</span>`;
-          }).join('');
-          sentenceHtml = `${q.before}${orderedHtml}${q.after}`;
+      if (progEl) {
+        if (appState.graded) {
+          const score = computeScore();
+          progEl.textContent = `結果 ${score.total} / 22問正解`;
         } else {
-          sentenceHtml = `問題9 空欄 <strong>[ ${q.id} ]</strong>`;
+          progEl.textContent = `解答 ${counts.total} / 22`;
         }
+      }
+      if (cp7) cp7.textContent = `${counts.c7}/12`;
+      if (cp8) cp8.textContent = `${counts.c8}/5`;
+      if (cp9) cp9.textContent = `${counts.c9}/5`;
+      if (gradeBtn) {
+        gradeBtn.textContent = `採点する（${counts.total} / 22問 解答済み）`;
+      }
+    }
 
-        let p8UserOrderNote = '';
-        if (q.section === `p8` && Array.isArray(appState.p8Slots[q.id])) {
-          const slots = appState.p8Slots[q.id];
-          const userSeq = slots.map((cIdx, pos) => {
-            const prefix = pos === 2 ? '★' : `${pos + 1}`;
-            return cIdx !== null ? `[${prefix}:${q.choices[cIdx]}]` : `[${prefix}:＿]`;
-          }).join(' ');
-          p8UserOrderNote = `<div style="width: 100%; font-size: 0.875rem; color: var(--on-surface-variant);">あなたの並べ替え：${userSeq}</div>`;
+    function computeScore() {
+      let s7 = 0, s8 = 0, s9 = 0;
+      QUESTIONS_P7.forEach(function (q) { if (isQCorrect(q.id)) s7 += 1; });
+      QUESTIONS_P8.forEach(function (q) { if (isQCorrect(q.id)) s8 += 1; });
+      QUESTIONS_P9.forEach(function (q) { if (isQCorrect(q.id)) s9 += 1; });
+      return { s7: s7, s8: s8, s9: s9, total: s7 + s8 + s9 };
+    }
+
+    function renderChoiceQuestionCard(q, sectionType) {
+      const userVal = appState.answers[q.id] || null;
+      const graded = appState.graded;
+      const correct = graded && userVal === q.answer;
+      const cardClass = graded ? (correct ? 'q-card is-correct' : 'q-card is-wrong') : 'q-card';
+
+      let statusHtml = ``;
+      if (graded) {
+        statusHtml = correct
+          ? `<span class="q-status-badge correct">正解</span>`
+          : `<span class="q-status-badge wrong">${userVal ? '不正解' : '未解答'}</span>`;
+      }
+
+      let sentenceHtml = ``;
+      if (sectionType === 'p7') {
+        const blankTxt = userVal ? q.choices[userVal - 1] : `（　　）`;
+        const blankCls = userVal ? `blank-inline is-filled` : `blank-inline`;
+        sentenceHtml = `<p class="q-sentence">${q.before}<span class="${blankCls}">${blankTxt}</span>${q.after}</p>`;
+      } else {
+        const blankTxt = userVal ? q.choices[userVal - 1] : `[ ${q.num} ]`;
+        const blankCls = userVal ? `blank-inline is-filled` : `blank-inline`;
+        const parts = q.excerpt.split(`[ ${q.num} ]`);
+        sentenceHtml = `<p class="q-sentence">${parts[0]}<span class="${blankCls}">${blankTxt}</span>${parts[1] || ''}</p>`;
+      }
+
+      let choicesHtml = `<div class="choice-list">`;
+      q.choices.forEach(function (choiceText, idx) {
+        const cNum = idx + 1;
+        let btnCls = `choice-btn`;
+        if (graded) {
+          if (cNum === q.answer) {
+            btnCls += ` is-correct-choice`;
+          } else if (cNum === userVal && userVal !== q.answer) {
+            btnCls += ` is-wrong-choice`;
+          }
+        } else if (cNum === userVal) {
+          btnCls += ` is-selected`;
         }
+        const disabledAttr = graded ? `disabled` : ``;
+        choicesHtml += `
+          <button type="button" class="${btnCls}" ${disabledAttr} onclick="selectChoice(${q.id}, ${cNum})">
+            <span class="choice-index">${cNum}</span>
+            <span class="choice-text">${choiceText}</span>
+          </button>`;
+      });
+      choicesHtml += `</div>`;
 
-        return `<article class="review-card ${isCorrect ? 'is-correct' : 'is-wrong'}">
-          <div class="q-header">
-            <div class="q-meta">
-              <span class="q-label">${q.sectionLabel}${q.section === 'p8' ? ' ★' : ''} ・ 問${q.id}</span>
-              <span class="${isCorrect ? 'tag-sage' : 'tag-error'}">${isCorrect ? '正解' : '不正解'}</span>
+      let expHtml = ``;
+      if (graded) {
+        expHtml = `
+          <div class="exp-box">
+            <div class="exp-tags">
+              <span class="exp-tag">${q.pattern}</span>
+              <span class="exp-conn">${q.connection}</span>
+            </div>
+            <p class="exp-text">${q.explanation}</p>
+          </div>`;
+      }
+
+      return `
+        <article class="${cardClass}" id="card-q-${q.id}">
+          <div class="q-card-header">
+            <div class="q-num-wrap">
+              <span class="q-num">問${q.num}</span>
+              ${statusHtml}
             </div>
           </div>
-          <p class="q-stem" style="margin-bottom: var(--space-sm); font-size: 1rem;">${sentenceHtml}</p>
-          <div class="review-answers">
-            <div>あなた：<span class="ans-mine ${isCorrect ? 'is-ok' : 'is-ng'}">${myLabel}</span></div>
-            <div>正解：<span class="ans-correct">${correctLabel}</span></div>
-            ${p8UserOrderNote}
-          </div>
-          <p class="review-exp">${q.explanation}</p>
+          ${sentenceHtml}
+          ${choicesHtml}
+          ${expHtml}
         </article>`;
-      }).join('');
     }
 
-    function resetMock(btn) {
-      if (btn && btn.dataset.armed !== 'true') {
+    function renderP8Card(q) {
+      const slots = appState.slots8[q.id] || [null, null, null, null];
+      const graded = appState.graded;
+      const starVal = slots[2];
+      const correct = graded && starVal === q.answer;
+      const cardClass = graded ? (correct ? 'q-card is-correct' : 'q-card is-wrong') : 'q-card';
+
+      let statusHtml = ``;
+      if (graded) {
+        statusHtml = correct
+          ? `<span class="q-status-badge correct">正解（★＝${q.answer}）</span>`
+          : `<span class="q-status-badge wrong">${starVal ? `不正解（★＝${q.answer}）` : `未解答（★＝${q.answer}）`}</span>`;
+      }
+
+      const hasAnyFilled = slots.some(function (v) { return v !== null; });
+      const clearBtnHtml = (!graded && hasAnyFilled)
+        ? `<button type="button" class="clear-slots-btn" onclick="clearP8Slots(${q.id})">やり直す</button>`
+        : ``;
+
+      const firstEmptyIdx = slots.findIndex(function (v) { return v === null; });
+
+      let slotsHtml = ``;
+      for (let i = 0; i < 4; i += 1) {
+        const val = slots[i];
+        const isStar = i === 2;
+        let slotCls = `star-slot`;
+        if (isStar) slotCls += ` is-star-slot`;
+        if (val !== null) slotCls += ` is-filled`;
+        if (!graded && val === null && i === firstEmptyIdx) slotCls += ` is-next-target`;
+        if (graded) {
+          if (isStar) {
+            slotCls += (val === q.answer) ? ` is-graded-correct` : ` is-graded-wrong`;
+          } else if (val === q.correctOrder[i]) {
+            slotCls += ` is-graded-correct`;
+          } else if (val !== null) {
+            slotCls += ` is-graded-wrong`;
+          }
+        }
+
+        let innerLabel = ``;
+        if (val !== null) {
+          innerLabel = isStar
+            ? `<span class="star-mark">★</span><span>${val}. ${q.choices[val - 1]}</span>`
+            : `<span>${val}. ${q.choices[val - 1]}</span>`;
+        } else {
+          innerLabel = isStar ? `<span class="star-mark">★</span>` : `<span>＿</span>`;
+        }
+        const disabledAttr = (graded || val === null) ? `disabled` : ``;
+        const ariaTxt = val !== null ? `空欄${i + 1}（${stripRubyHtml(q.choices[val - 1])}）を取り消す` : `空欄${i + 1}`;
+        slotsHtml += `<button type="button" class="${slotCls}" ${disabledAttr} aria-label="${ariaTxt}" onclick="removeP8Slot(${q.id}, ${i})">${innerLabel}</button>`;
+      }
+
+      let choicesHtml = `<div class="choice-list">`;
+      q.choices.forEach(function (choiceText, idx) {
+        const cNum = idx + 1;
+        const isPlaced = slots.indexOf(cNum) !== -1;
+        let btnCls = `choice-btn`;
+        if (graded) {
+          if (cNum === q.answer) {
+            btnCls += ` is-correct-choice`;
+          } else if (cNum === starVal && starVal !== q.answer) {
+            btnCls += ` is-wrong-choice`;
+          }
+        } else if (isPlaced) {
+          btnCls += ` is-placed`;
+        }
+        const disabledAttr = (graded || isPlaced) ? `disabled` : ``;
+        choicesHtml += `
+          <button type="button" class="${btnCls}" ${disabledAttr} onclick="placeP8Choice(${q.id}, ${cNum})">
+            <span class="choice-index">${cNum}</span>
+            <span class="choice-text">${choiceText}</span>
+          </button>`;
+      });
+      choicesHtml += `</div>`;
+
+      let expHtml = ``;
+      if (graded) {
+        const orderWords = q.correctOrder.map(function (cNum, idx) {
+          const label = `${cNum}.${stripRubyHtml(q.choices[cNum - 1])}`;
+          return idx === 2 ? `★${label}` : label;
+        }).join(` → `);
+        expHtml = `
+          <div class="exp-box">
+            <div class="exp-tags">
+              <span class="exp-tag">${q.pattern}</span>
+              <span class="exp-conn">${q.connection}</span>
+            </div>
+            <div class="exp-order">正しい語順：${orderWords}</div>
+            <p class="exp-text">${q.explanation}</p>
+          </div>`;
+      }
+
+      return `
+        <article class="${cardClass}" id="card-q-${q.id}">
+          <div class="q-card-header">
+            <div class="q-num-wrap">
+              <span class="q-num">問${q.num}</span>
+              ${statusHtml}
+            </div>
+            ${clearBtnHtml}
+          </div>
+          <p class="star-sentence">${q.prefix} ${slotsHtml} ${q.suffix}</p>
+          ${choicesHtml}
+          ${expHtml}
+        </article>`;
+    }
+
+    function renderPassage() {
+      const mount = document.getElementById('passage-card');
+      if (!mount) return;
+      let html = `<h3 class="passage-title">小さな書店が選ばれる理由</h3><div class="passage-body">`;
+      PASSAGE_PARAGRAPHS.forEach(function (para) {
+        let pHtml = para.replace(/\[\[(\d+)\]\]/g, function (_, numStr) {
+          const qId = Number(numStr);
+          const q = QUESTIONS_P9.find(function (item) { return item.id === qId; });
+          const userVal = appState.answers[qId] || null;
+          const label = (q && userVal) ? `${qId} ${q.choices[userVal - 1]}` : `${qId}`;
+          const cls = userVal ? `passage-blank-btn is-answered` : `passage-blank-btn`;
+          return `<button type="button" class="${cls}" onclick="scrollToQuestion(${qId})">${label}</button>`;
+        });
+        html += `<p>${pHtml}</p>`;
+      });
+      html += `</div>`;
+      mount.innerHTML = html;
+    }
+
+    function renderSummaryHTML() {
+      const score = computeScore();
+      const pct = Math.round((score.total / 22) * 100);
+      const timeStr = formatElapsedDuration(appState.elapsedSec);
+      return `
+        <div class="summary-panel">
+          <div class="summary-top">
+            <div class="score-big">
+              <span class="score-num">${score.total}</span>
+              <span class="score-denom">/ 22問</span>
+              <span class="score-rate">${pct}%</span>
+            </div>
+            <span class="score-time">解答時間 ${timeStr}</span>
+          </div>
+          <div class="breakdown-grid">
+            <div class="breakdown-tile">
+              <span class="breakdown-label">問題7</span>
+              <span class="breakdown-val">${score.s7} / 12</span>
+            </div>
+            <div class="breakdown-tile">
+              <span class="breakdown-label">問題8 ★</span>
+              <span class="breakdown-val">${score.s8} / 5</span>
+            </div>
+            <div class="breakdown-tile">
+              <span class="breakdown-label">問題9</span>
+              <span class="breakdown-val">${score.s9} / 5</span>
+            </div>
+          </div>
+        </div>`;
+    }
+
+    function renderReviewList() {
+      const summaryMount = document.getElementById('review-summary-mount');
+      const listMount = document.getElementById('list-review');
+      const fAll = document.getElementById('filter-all');
+      const fWrong = document.getElementById('filter-wrong');
+      if (!listMount || !summaryMount) return;
+
+      summaryMount.innerHTML = renderSummaryHTML();
+
+      const allItems = [];
+      QUESTIONS_P7.forEach(function (q) { allItems.push({ type: 'p7', q: q }); });
+      QUESTIONS_P8.forEach(function (q) { allItems.push({ type: 'p8', q: q }); });
+      QUESTIONS_P9.forEach(function (q) { allItems.push({ type: 'p9', q: q }); });
+
+      const wrongCount = allItems.filter(function (item) { return !isQCorrect(item.q.id); }).length;
+      if (fAll && fWrong) {
+        fAll.textContent = `すべて (22)`;
+        fWrong.textContent = `誤答・未解答のみ (${wrongCount})`;
+        fAll.classList.toggle('is-active', appState.reviewFilter === 'all');
+        fWrong.classList.toggle('is-active', appState.reviewFilter === 'wrong');
+      }
+
+      const filtered = appState.reviewFilter === 'wrong'
+        ? allItems.filter(function (item) { return !isQCorrect(item.q.id); })
+        : allItems;
+
+      if (filtered.length === 0) {
+        listMount.innerHTML = `<div class="empty-state">全問正解です。誤答・未解答の問題はありません。</div>`;
+        return;
+      }
+
+      let html = ``;
+      filtered.forEach(function (item) {
+        const q = item.q;
+        const correct = isQCorrect(q.id);
+        const cardCls = correct ? `q-card is-correct` : `q-card is-wrong`;
+        const badgeHtml = correct
+          ? `<span class="q-status-badge correct">正解</span>`
+          : `<span class="q-status-badge wrong">${isQAnswered(q.id) ? '不正解' : '未解答'}</span>`;
+
+        let secLabel = `問題7`;
+        let sentenceHtml = ``;
+        let userText = ``;
+        let rightText = ``;
+
+        if (item.type === 'p7') {
+          secLabel = `問題7`;
+          const u = appState.answers[q.id] || null;
+          sentenceHtml = `<p class="q-sentence">${q.before}<span class="blank-inline is-filled">${q.choices[q.answer - 1]}</span>${q.after}</p>`;
+          userText = u ? `${u}. ${q.choices[u - 1]}` : `未解答`;
+          rightText = `${q.answer}. ${q.choices[q.answer - 1]}`;
+        } else if (item.type === 'p8') {
+          secLabel = `問題8 ★`;
+          const slots = appState.slots8[q.id] || [null, null, null, null];
+          const u = slots[2];
+          const assembled = q.correctOrder.map(function (cNum, idx) {
+            const txt = q.choices[cNum - 1];
+            return idx === 2 ? `<span class="blank-inline is-filled">★ ${txt}</span>` : ` ${txt}`;
+          }).join('');
+          sentenceHtml = `<p class="q-sentence">${q.prefix}${assembled} ${q.suffix}</p>`;
+          userText = u ? `★ ${u}. ${q.choices[u - 1]}` : `未解答`;
+          rightText = `★ ${q.answer}. ${q.choices[q.answer - 1]}`;
+        } else {
+          secLabel = `問題9`;
+          const u = appState.answers[q.id] || null;
+          const parts = q.excerpt.split(`[ ${q.num} ]`);
+          sentenceHtml = `<p class="q-sentence">${parts[0]}<span class="blank-inline is-filled">${q.choices[q.answer - 1]}</span>${parts[1] || ''}</p>`;
+          userText = u ? `${u}. ${q.choices[u - 1]}` : `未解答`;
+          rightText = `${q.answer}. ${q.choices[q.answer - 1]}`;
+        }
+
+        const userChipCls = correct ? `ans-chip is-right` : `ans-chip is-user-wrong`;
+        const ansRowHtml = correct
+          ? `<div class="review-answer-row"><span class="ans-chip is-right">あなたの解答・正解：${rightText}</span></div>`
+          : `<div class="review-answer-row"><span class="${userChipCls}">あなた：${userText}</span><span class="ans-chip is-right">正解：${rightText}</span></div>`;
+
+        html += `
+          <article class="${cardCls}">
+            <div class="q-card-header">
+              <div class="q-num-wrap">
+                <span class="q-num">${secLabel} 問${q.num}</span>
+                ${badgeHtml}
+              </div>
+            </div>
+            ${sentenceHtml}
+            ${ansRowHtml}
+            <div class="exp-box">
+              <div class="exp-tags">
+                <span class="exp-tag">${q.pattern}</span>
+                <span class="exp-conn">${q.connection}</span>
+              </div>
+              <p class="exp-text">${q.explanation}</p>
+            </div>
+          </article>`;
+      });
+
+      listMount.innerHTML = html;
+    }
+
+    function renderAllSections() {
+      const listP7 = document.getElementById('list-p7');
+      const listP8 = document.getElementById('list-p8');
+      const listP9 = document.getElementById('list-p9');
+      const bannerMount = document.getElementById('score-banner-mount');
+      const submitPanel = document.getElementById('submit-panel');
+      const tabsEl = document.getElementById('hud-tabs');
+      const tabReview = document.getElementById('tab-review');
+
+      if (listP7) {
+        listP7.innerHTML = QUESTIONS_P7.map(function (q) {
+          return renderChoiceQuestionCard(q, 'p7');
+        }).join('');
+      }
+      if (listP8) {
+        listP8.innerHTML = QUESTIONS_P8.map(function (q) {
+          return renderP8Card(q);
+        }).join('');
+      }
+      renderPassage();
+      if (listP9) {
+        listP9.innerHTML = QUESTIONS_P9.map(function (q) {
+          return renderChoiceQuestionCard(q, 'p9');
+        }).join('');
+      }
+
+      if (appState.graded) {
+        if (tabsEl) tabsEl.classList.add('has-review');
+        if (tabReview) tabReview.classList.remove('hidden');
+        if (submitPanel) submitPanel.classList.add('hidden');
+        if (bannerMount) {
+          bannerMount.innerHTML = appState.activeTab !== 'review' ? renderSummaryHTML() : ``;
+        }
+        renderReviewList();
+      } else {
+        if (tabsEl) tabsEl.classList.remove('has-review');
+        if (tabReview) tabReview.classList.add('hidden');
+        if (submitPanel) submitPanel.classList.remove('hidden');
+        if (bannerMount) bannerMount.innerHTML = ``;
+      }
+
+      updateCounters();
+      updateTimerUI();
+      applyActiveTab();
+    }
+
+    function applyActiveTab() {
+      const tabs = ['p7', 'p8', 'p9', 'review'];
+      tabs.forEach(function (t) {
+        const btn = document.getElementById(`tab-${t}`);
+        const panel = document.getElementById(`panel-${t}`);
+        const isActive = appState.activeTab === t;
+        if (btn) {
+          btn.classList.toggle('is-active', isActive);
+          btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+        }
+        if (panel) {
+          panel.classList.toggle('hidden', !isActive);
+        }
+      });
+
+      const bannerMount = document.getElementById('score-banner-mount');
+      if (bannerMount) {
+        bannerMount.innerHTML = (appState.graded && appState.activeTab !== 'review') ? renderSummaryHTML() : ``;
+      }
+    }
+
+    function switchTab(tabName) {
+      if (tabName === 'review' && !appState.graded) return;
+      appState.activeTab = tabName;
+      applyActiveTab();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      persistState();
+    }
+
+    function selectChoice(qId, choiceNum) {
+      if (appState.graded) return;
+      if (appState.answers[qId] === choiceNum) {
+        delete appState.answers[qId];
+      } else {
+        appState.answers[qId] = choiceNum;
+      }
+      cancelGradeConfirm();
+      renderAllSections();
+      persistState();
+    }
+
+    function placeP8Choice(qId, choiceNum) {
+      if (appState.graded) return;
+      const slots = appState.slots8[qId] || [null, null, null, null];
+      if (slots.indexOf(choiceNum) !== -1) return;
+      const emptyIdx = slots.findIndex(function (v) { return v === null; });
+      if (emptyIdx === -1) return;
+      slots[emptyIdx] = choiceNum;
+      appState.slots8[qId] = slots;
+      cancelGradeConfirm();
+      renderAllSections();
+      persistState();
+    }
+
+    function removeP8Slot(qId, slotIdx) {
+      if (appState.graded) return;
+      const slots = appState.slots8[qId] || [null, null, null, null];
+      if (slots[slotIdx] === null) return;
+      slots[slotIdx] = null;
+      appState.slots8[qId] = slots;
+      cancelGradeConfirm();
+      renderAllSections();
+      persistState();
+    }
+
+    function clearP8Slots(qId) {
+      if (appState.graded) return;
+      appState.slots8[qId] = [null, null, null, null];
+      cancelGradeConfirm();
+      renderAllSections();
+      persistState();
+    }
+
+    function scrollToQuestion(qId) {
+      const card = document.getElementById(`card-q-${qId}`);
+      if (!card) return;
+      const hud = document.querySelector('.sticky-hud');
+      const offset = hud ? hud.offsetHeight + 12 : 110;
+      const top = card.getBoundingClientRect().top + window.scrollY - offset;
+      window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+    }
+
+    function requestGrade() {
+      if (appState.graded) return;
+      const counts = countAnswered();
+      const remaining = 22 - counts.total;
+      if (remaining === 0) {
+        executeGrade();
+        return;
+      }
+      const box = document.getElementById('grade-confirm-box');
+      const msg = document.getElementById('grade-confirm-msg');
+      if (box && msg) {
+        msg.textContent = `未解答が ${remaining} 問あります。このまま採点しますか？`;
+        box.classList.remove('hidden');
+      }
+    }
+
+    function cancelGradeConfirm() {
+      const box = document.getElementById('grade-confirm-box');
+      if (box) box.classList.add('hidden');
+    }
+
+    function executeGrade() {
+      cancelGradeConfirm();
+      appState.graded = true;
+      appState.timerRunning = false;
+      appState.activeTab = 'review';
+      renderAllSections();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      persistState();
+    }
+
+    function setReviewFilter(filterMode) {
+      appState.reviewFilter = filterMode;
+      renderReviewList();
+      persistState();
+    }
+
+    function handleResetClick(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
         btn.dataset.armed = 'true';
         btn.textContent = '本当にリセットする';
-        setTimeout(() => {
+        setTimeout(function () {
           if (btn && btn.dataset.armed === 'true') {
             btn.dataset.armed = 'false';
             btn.textContent = 'もう一度解く';
           }
-        }, 3500);
+        }, 4000);
         return;
       }
-      if (btn) {
-        btn.dataset.armed = 'false';
-        btn.textContent = 'もう一度解く';
-      }
+      btn.dataset.armed = 'false';
+      btn.textContent = 'もう一度解く';
+      resetExam();
+    }
 
+    function resetExam() {
       appState = {
-        currentIndex: 0,
+        activeTab: 'p7',
         answers: {},
-        p8Slots: {},
-        remainingSec: TOTAL_SECONDS,
+        slots8: {
+          13: [null, null, null, null],
+          14: [null, null, null, null],
+          15: [null, null, null, null],
+          16: [null, null, null, null],
+          17: [null, null, null, null]
+        },
+        graded: false,
+        elapsedSec: 0,
         timerRunning: true,
-        isSubmitted: false,
-        reviewFilter: `all`
+        reviewFilter: 'all'
       };
-
-      const quizView = document.getElementById('quiz-view');
-      const resultView = document.getElementById('result-view');
-      if (resultView) resultView.classList.add('hidden');
-      if (quizView) quizView.classList.remove('hidden');
-
-      updateTimerDisplay();
-      renderQuestion();
-      saveState();
+      renderAllSections();
       window.scrollTo({ top: 0, behavior: 'smooth' });
+      persistState();
     }
 
     async function initApp() {
-      try {
-        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
           const saved = await window.notebookAppApi.getAppState();
           if (saved && typeof saved === 'object') {
-            appState = {
-              currentIndex: typeof saved.currentIndex === 'number' ? saved.currentIndex : 0,
-              answers: saved.answers && typeof saved.answers === 'object' ? saved.answers : {},
-              p8Slots: saved.p8Slots && typeof saved.p8Slots === 'object' ? saved.p8Slots : {},
-              remainingSec: typeof saved.remainingSec === 'number' ? saved.remainingSec : TOTAL_SECONDS,
-              timerRunning: typeof saved.timerRunning === 'boolean' ? saved.timerRunning : true,
-              isSubmitted: Boolean(saved.isSubmitted),
-              reviewFilter: saved.reviewFilter === 'wrong' ? 'wrong' : 'all'
-            };
+            if (saved.activeTab) appState.activeTab = saved.activeTab;
+            if (saved.answers && typeof saved.answers === 'object') appState.answers = saved.answers;
+            if (saved.slots8 && typeof saved.slots8 === 'object') appState.slots8 = saved.slots8;
+            if (typeof saved.graded === 'boolean') appState.graded = saved.graded;
+            if (typeof saved.elapsedSec === 'number') appState.elapsedSec = saved.elapsedSec;
+            if (typeof saved.timerRunning === 'boolean') appState.timerRunning = saved.timerRunning;
+            if (saved.reviewFilter) appState.reviewFilter = saved.reviewFilter;
           }
+        } catch (e) {
+          // Proceed with fresh state
         }
-      } catch (e) {
-        // Fallback to fresh state
       }
 
-      updateTimerDisplay();
+      if (!appState.graded && appState.activeTab === 'review') {
+        appState.activeTab = 'p7';
+      }
+
+      renderAllSections();
       startTimerLoop();
-
-      if (appState.isSubmitted) {
-        renderResults();
-      } else {
-        renderQuestion();
-      }
 
       if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
         window.notebookAppApi.notifyAppReady();
       }
     }
 
-    initApp();
+    document.addEventListener('DOMContentLoaded', initApp);
   </script>
 </body>
 </html>
