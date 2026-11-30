@@ -1,0 +1,1777 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="handbook">
+  <title>JLPT N2 文法 模擬問題</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800&family=Public+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Handbook) */
+      --background: #ffffff;
+      --surface-container-low: #f3f2f1;
+      --surface-container: #e8e7e5;
+      --surface-container-high: #dbdad9;
+
+      /* Ink */
+      --on-surface: #0b0c0c;
+      --on-surface-variant: #505a5f;
+
+      /* Rules */
+      --outline: #0b0c0c;
+      --outline-variant: #b1b4b6;
+
+      /* Accents */
+      --primary: #162e51;
+      --on-primary: #ffffff;
+      --primary-container: #d2e2f1;
+      --on-primary-container: #0c2d4a;
+      --secondary: #4c2c92;
+      --tertiary: #1a569e;
+      --error: #d4351c;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #1a569e;
+      --data-2: #c75a0a;
+      --data-3: #28a197;
+      --data-4: #4c2c92;
+      --data-context: #b1b4b6;
+
+      /* Semantic */
+      --positive: #00703c;
+      --positive-container: #e6f4ec;
+      --error-container: #fdeae7;
+      --warning: #944b00;
+      --focus: #162e51;
+
+      /* Fonts */
+      --font-headline: 'Noto Sans JP', 'Public Sans', sans-serif;
+      --font-body: 'Noto Sans JP', 'Public Sans', sans-serif;
+      --font-label: 'Noto Sans JP', 'Public Sans', sans-serif;
+
+      /* Shape */
+      --rounded: 0;
+      --rounded-lg: 0;
+      --rounded-full: 0;
+
+      /* Style effects */
+      --top-index-rule: 6px solid var(--primary);
+      --inset-rule: 5px solid var(--tertiary);
+      --inset-rule-positive: 5px solid var(--positive);
+      --inset-rule-error: 5px solid var(--error);
+      --button-ground: 0 2px 0 var(--on-surface);
+      --button-ground-secondary: 0 2px 0 var(--outline-variant);
+      --focus-yellow: #ffdd00;
+      --focus-ring: 3px solid var(--focus-yellow);
+      --focus-bar: inset 0 0 0 2px var(--on-surface);
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.5rem, 1.25rem + 1vw, 2rem);
+      --headline-size: clamp(1.2rem, 1.08rem + 0.45vw, 1.45rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(1rem, 0.95rem + 0.2vw, 1.0625rem);
+      --label-size: 0.75rem;
+      --timer-size: clamp(2rem, 1.65rem + 1.4vw, 2.625rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-tap-highlight-color: transparent;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+      padding: var(--space-md) var(--space-md) var(--space-2xl);
+      max-width: 720px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings (Handbook yellow focus) */
+    button:focus-visible, a:focus-visible {
+      outline: var(--focus-ring);
+      outline-offset: 0;
+      box-shadow: var(--focus-bar);
+    }
+
+    /* Ruby styling */
+    ruby {
+      ruby-align: center;
+    }
+    rt {
+      font-size: 0.62em;
+      font-weight: 400;
+      color: var(--on-surface-variant);
+      letter-spacing: 0;
+    }
+
+    /* Header & Timer */
+    .exam-header {
+      border-top: var(--top-index-rule);
+      padding-top: var(--space-md);
+      border-bottom: 1px solid var(--on-surface);
+      padding-bottom: var(--space-md);
+    }
+    .header-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+    }
+    .title-block {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .exam-title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: 0;
+      color: var(--on-surface);
+    }
+    .exam-meta-line {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      font-weight: 400;
+    }
+
+    /* Timer Panel */
+    .timer-block {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: var(--space-xs);
+    }
+    .timer-row {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      background: var(--surface-container-low);
+      border-left: var(--inset-rule);
+      padding: var(--space-xs) var(--space-md);
+    }
+    .timer-digits {
+      font-family: 'Public Sans', var(--font-label);
+      font-size: var(--timer-size);
+      font-weight: 800;
+      line-height: 1.05;
+      font-variant-numeric: tabular-nums;
+      color: var(--primary);
+      letter-spacing: -0.02em;
+    }
+    .timer-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 2.75rem;
+      min-height: 2.75rem;
+      padding: var(--space-xs);
+      background: var(--background);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .timer-toggle-btn:hover {
+      background: var(--surface-container);
+    }
+    .time-guide {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      line-height: 1.4;
+      text-align: right;
+    }
+
+    /* Compact Section Jump & Progress Strip */
+    .section-nav {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .section-pill {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-xs);
+      min-height: 2.75rem;
+      padding: var(--space-sm) var(--space-sm);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      color: var(--on-surface);
+      text-decoration: none;
+      cursor: pointer;
+      text-align: left;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .section-pill:hover {
+      background: var(--surface-container);
+    }
+    .section-pill-title {
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--on-surface);
+      line-height: 1.2;
+    }
+    .section-pill-count {
+      font-size: var(--label-size);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface-variant);
+    }
+    .section-pill.is-complete {
+      background: var(--primary-container);
+      border-color: var(--tertiary);
+    }
+    .section-pill.is-complete .section-pill-count {
+      color: var(--on-primary-container);
+    }
+
+    /* Section Headings */
+    .exam-section {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      padding-top: var(--space-sm);
+    }
+    .exam-section + .exam-section {
+      border-top: 2px solid var(--on-surface);
+      padding-top: var(--space-xl);
+      margin-top: var(--space-md);
+    }
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-xs) var(--space-sm);
+      min-height: 2rem;
+      background: var(--primary);
+      color: var(--on-primary);
+      font-weight: 800;
+      font-size: 0.875rem;
+      letter-spacing: 0;
+      flex-shrink: 0;
+    }
+    .section-title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 800;
+      line-height: 1.25;
+      color: var(--on-surface);
+    }
+
+    /* Question Block */
+    .question-block {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      padding-bottom: var(--space-lg);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .question-block:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+    .question-stem {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+    }
+    .q-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 1.875rem;
+      height: 1.875rem;
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline);
+      color: var(--on-surface);
+      font-weight: 800;
+      font-size: 0.875rem;
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+      margin-top: 0.25rem;
+    }
+    .q-num.is-answered {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .q-text {
+      margin: 0;
+      font-size: 1.0625rem;
+      line-height: 2.15;
+      color: var(--on-surface);
+      word-break: break-word;
+    }
+    .dialogue-line {
+      display: block;
+    }
+    .dialogue-line + .dialogue-line {
+      margin-top: var(--space-xs);
+    }
+    .blank-paren {
+      display: inline-block;
+      min-width: 4.5rem;
+      padding: 0 var(--space-xs);
+      margin: 0 var(--space-xs);
+      border-bottom: 2px solid var(--outline);
+      text-align: center;
+      font-weight: 700;
+      color: var(--tertiary);
+      line-height: 1.4;
+      vertical-align: baseline;
+    }
+    .blank-paren.is-filled {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-bottom-color: var(--primary);
+      padding: 0 var(--space-sm);
+    }
+
+    /* Options List (問題7 & 問題9) */
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .option-btn {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      width: 100%;
+      min-height: 3rem;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      color: var(--on-surface);
+      border: 2px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      text-align: left;
+      font-size: 1rem;
+      line-height: 1.5;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .option-btn:hover {
+      background: var(--surface-container-low);
+    }
+    .option-btn.is-selected {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--on-primary-container);
+      font-weight: 700;
+    }
+    .opt-idx {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 1.5rem;
+      height: 1.5rem;
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.8125rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+    .option-btn.is-selected .opt-idx {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    /* 問題8 (★問題) Interactive Slots */
+    .star-sentence {
+      line-height: 2.4;
+      font-size: 1.0625rem;
+    }
+    .star-slots-inline {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-xs);
+      margin: 0 var(--space-xs);
+      vertical-align: middle;
+    }
+    .star-slot-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-width: 4.25rem;
+      min-height: 2.75rem;
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--surface-container-low);
+      border: 2px dashed var(--outline-variant);
+      border-radius: var(--rounded);
+      color: var(--on-surface-variant);
+      font-size: 0.9375rem;
+      line-height: 1.3;
+      cursor: default;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .star-slot-btn.is-star {
+      border-style: solid;
+      border-color: var(--tertiary);
+      background: var(--background);
+    }
+    .star-slot-btn.is-filled {
+      border-style: solid;
+      border-color: var(--outline);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .star-slot-btn.is-star.is-filled {
+      border-color: var(--primary);
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .star-slot-btn.is-filled:hover {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+    .star-slot-btn.is-star.is-filled:hover {
+      background: var(--tertiary);
+      color: var(--on-primary);
+    }
+    .star-mark {
+      font-weight: 800;
+      color: var(--tertiary);
+      font-size: 1rem;
+    }
+    .star-slot-btn.is-star.is-filled .star-mark {
+      color: var(--focus-yellow);
+    }
+    .slot-clear-x {
+      font-size: 0.875rem;
+      opacity: 0.75;
+      margin-left: var(--space-xs);
+    }
+    .star-choice-btn.is-placed {
+      background: var(--surface-container-low);
+      border-color: var(--outline-variant);
+      color: var(--on-surface-variant);
+      opacity: 0.42;
+      cursor: default;
+    }
+
+    /* 問題9 Passage Box */
+    .passage-panel {
+      background: var(--surface-container-low);
+      border-left: var(--inset-rule);
+      padding: var(--space-md) var(--space-lg);
+      font-size: 1.0625rem;
+      line-height: 2.25;
+      color: var(--on-surface);
+    }
+    .passage-panel p {
+      margin: 0;
+    }
+    .passage-panel p + p {
+      margin-top: var(--space-md);
+      text-indent: 1em;
+    }
+    .passage-blank-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 2.5rem;
+      min-height: 2rem;
+      padding: 0 var(--space-sm);
+      margin: 0 var(--space-xs);
+      background: var(--background);
+      border: 2px solid var(--outline);
+      color: var(--on-surface);
+      font-size: 0.9375rem;
+      font-weight: 700;
+      line-height: 1.3;
+      cursor: pointer;
+      vertical-align: baseline;
+    }
+    .passage-blank-btn.is-filled {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--on-primary-container);
+    }
+
+    /* Primary & Secondary Action Buttons (Handbook grounded) */
+    .action-bar {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      padding-top: var(--space-md);
+      border-top: 2px solid var(--on-surface);
+    }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 3rem;
+      padding: var(--space-sm) var(--space-lg);
+      font-size: 1.0625rem;
+      font-weight: 700;
+      line-height: 1.2;
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 0;
+      border-radius: var(--rounded);
+      box-shadow: var(--button-ground);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .button:hover {
+      background: var(--tertiary);
+    }
+    .button:active {
+      transform: translateY(2px);
+      box-shadow: none;
+    }
+    .button--secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--outline);
+      box-shadow: var(--button-ground-secondary);
+    }
+    .button--secondary:hover {
+      background: var(--surface-container);
+    }
+    .inline-status-msg {
+      margin: 0;
+      font-size: 0.9375rem;
+      font-weight: 700;
+      color: var(--error);
+    }
+
+    /* Results & Review View */
+    .results-summary {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      background: var(--surface-container-low);
+      border-left: var(--inset-rule);
+      padding: var(--space-lg);
+    }
+    .score-headline-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-md);
+    }
+    .score-big {
+      font-family: 'Public Sans', var(--font-headline);
+      font-size: clamp(2rem, 1.5rem + 1.8vw, 2.75rem);
+      font-weight: 800;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+      color: var(--primary);
+    }
+    .score-sub {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .breakdown-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .breakdown-tile {
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .breakdown-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+    .breakdown-val {
+      font-family: 'Public Sans', var(--font-headline);
+      font-size: 1.25rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+      margin-top: var(--space-xs);
+    }
+
+    .results-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .filter-btn {
+      min-height: 2.75rem;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--background);
+      color: var(--on-surface);
+      border: 2px solid var(--outline-variant);
+      font-size: 0.9375rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .filter-btn.is-active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .review-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .review-card {
+      border-left: var(--inset-rule-positive);
+      background: var(--background);
+      border-top: 1px solid var(--outline-variant);
+      border-right: 1px solid var(--outline-variant);
+      border-bottom: 1px solid var(--outline-variant);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .review-card.is-wrong {
+      border-left: var(--inset-rule-error);
+    }
+    .review-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .review-q-label {
+      font-size: 0.875rem;
+      font-weight: 800;
+      color: var(--on-surface-variant);
+    }
+    .status-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-sm);
+      font-size: var(--label-size);
+      font-weight: 800;
+    }
+    .status-tag.is-correct {
+      background: var(--positive-container);
+      color: var(--positive);
+    }
+    .status-tag.is-wrong {
+      background: var(--error-container);
+      color: var(--error);
+    }
+    .review-sentence {
+      margin: 0;
+      font-size: 1.0625rem;
+      line-height: 2.1;
+      color: var(--on-surface);
+    }
+    .ans-highlight {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      padding: 0 var(--space-xs);
+      font-weight: 700;
+      border-bottom: 2px solid var(--primary);
+    }
+    .review-answers-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      font-size: 0.9375rem;
+      padding: var(--space-sm) 0;
+      border-top: 1px solid var(--outline-variant);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .review-exp-box {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      font-size: 0.9375rem;
+      line-height: 1.75;
+    }
+    .grammar-tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: baseline;
+    }
+    .grammar-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      padding: var(--space-xs) var(--space-sm);
+      font-size: 0.8125rem;
+      font-weight: 700;
+    }
+    .conn-rule {
+      font-size: 0.8125rem;
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+    .empty-review {
+      background: var(--surface-container-low);
+      border-left: var(--inset-rule-positive);
+      padding: var(--space-lg);
+      font-weight: 700;
+    }
+
+    .is-hidden { display: none !important; }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-sm) var(--space-md) var(--space-xl);
+      }
+      .header-top-row {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .timer-block {
+        align-items: flex-start;
+        width: 100%;
+      }
+      .time-guide {
+        text-align: left;
+      }
+      .options-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .breakdown-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .passage-panel {
+        padding: var(--space-md);
+      }
+      .review-card {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <header class="exam-header">
+      <div class="header-top-row">
+        <div class="title-block">
+          <h1 class="exam-title">JLPT N2 文法 模擬問題</h1>
+          <div class="exam-meta-line" id="progress-summary">全22問（問題7〜問題9）｜回答済み 0 / 22</div>
+        </div>
+        <div class="timer-block">
+          <div class="timer-row">
+            <span class="timer-digits" id="timer-display" aria-live="off">00:00</span>
+            <button type="button" class="timer-toggle-btn" id="timer-toggle-btn" onclick="toggleTimer()" aria-label="タイマー一時停止">
+              <svg id="icon-pause" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <rect x="6" y="4" width="4" height="16"></rect>
+                <rect x="14" y="4" width="4" height="16"></rect>
+              </svg>
+              <svg id="icon-play" class="is-hidden" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <polygon points="6 4 20 12 6 20 6 4"></polygon>
+              </svg>
+            </button>
+          </div>
+          <div class="time-guide">時間配分の目安：計15〜20分（問題7 約6分／問題8 約5分／問題9 約6分）</div>
+        </div>
+      </div>
+
+      <nav class="section-nav" id="section-nav" aria-label="大問移動">
+        <button type="button" class="section-pill" id="nav-s7" onclick="jumpToSection('sec-7')">
+          <span class="section-pill-title">問題7</span>
+          <span class="section-pill-count" id="count-s7">0 / 12</span>
+        </button>
+        <button type="button" class="section-pill" id="nav-s8" onclick="jumpToSection('sec-8')">
+          <span class="section-pill-title">問題8（★）</span>
+          <span class="section-pill-count" id="count-s8">0 / 5</span>
+        </button>
+        <button type="button" class="section-pill" id="nav-s9" onclick="jumpToSection('sec-9')">
+          <span class="section-pill-title">問題9</span>
+          <span class="section-pill-count" id="count-s9">0 / 5</span>
+        </button>
+      </nav>
+    </header>
+
+    <main id="exam-view">
+      <!-- 問題7：文の文法1（12問） -->
+      <section class="exam-section" id="sec-7" aria-labelledby="heading-s7">
+        <div class="section-header">
+          <span class="step-badge">問題7</span>
+          <h2 class="section-title" id="heading-s7">文の文法1（問1〜12）</h2>
+        </div>
+        <div id="list-s7"></div>
+      </section>
+
+      <!-- 問題8：文の文法2／★問題（5問） -->
+      <section class="exam-section" id="sec-8" aria-labelledby="heading-s8">
+        <div class="section-header">
+          <span class="step-badge">問題8</span>
+          <h2 class="section-title" id="heading-s8">文の文法2 ★（問13〜17）</h2>
+        </div>
+        <div id="list-s8"></div>
+      </section>
+
+      <!-- 問題9：文章の文法（5問） -->
+      <section class="exam-section" id="sec-9" aria-labelledby="heading-s9">
+        <div class="section-header">
+          <span class="step-badge">問題9</span>
+          <h2 class="section-title" id="heading-s9">文章の文法（問18〜22）</h2>
+        </div>
+        <article class="passage-panel" id="passage-container"></article>
+        <div id="list-s9"></div>
+      </section>
+
+      <div class="action-bar">
+        <button type="button" class="button" id="submit-btn" onclick="handleSubmit(this)">採点する</button>
+        <p class="inline-status-msg is-hidden" id="submit-warning"></p>
+      </div>
+    </main>
+
+    <section id="results-view" class="is-hidden" aria-live="polite">
+      <div class="results-summary">
+        <div class="score-headline-row">
+          <div class="score-big" id="score-big">0 / 22</div>
+          <div class="score-sub" id="score-sub">正答率 0% ｜ 所要時間 00:00</div>
+        </div>
+        <div class="breakdown-grid">
+          <div class="breakdown-tile">
+            <div class="breakdown-label">問題7（文の文法1）</div>
+            <div class="breakdown-val" id="res-s7">0 / 12</div>
+          </div>
+          <div class="breakdown-tile">
+            <div class="breakdown-label">問題8（文の文法2・★）</div>
+            <div class="breakdown-val" id="res-s8">0 / 5</div>
+          </div>
+          <div class="breakdown-tile">
+            <div class="breakdown-label">問題9（文章の文法）</div>
+            <div class="breakdown-val" id="res-s9">0 / 5</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="results-controls" style="margin-top: var(--space-lg); margin-bottom: var(--space-lg);">
+        <div class="filter-group">
+          <button type="button" class="filter-btn is-active" id="filter-all" onclick="setReviewFilter('all')">すべて表示（22）</button>
+          <button type="button" class="filter-btn" id="filter-wrong" onclick="setReviewFilter('wrong')">誤答のみ（0）</button>
+        </div>
+        <button type="button" class="button button--secondary" onclick="resetExam()">もう一度解く</button>
+      </div>
+
+      <div class="review-list" id="review-list"></div>
+    </section>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    const QUESTIONS_S7 = [
+      {
+        id: 1,
+        section: 7,
+        before: `ただいま店内<ruby>改装<rt>かいそう</rt></ruby>中`,
+        after: `、来月５日まで休業いたします。`,
+        options: [`にわたり`, `につき`, `にかけて`, `に応じて`],
+        answer: 2,
+        grammar: `〜につき`,
+        connection: `名詞 ＋ につき`,
+        explanation: `お知らせや掲示などで理由（〜のため・〜なので）を改まって述べる表現です。「店内改装中につき」で「店内改装中のため」の意味になります。`
+      },
+      {
+        id: 2,
+        section: 7,
+        before: `台風が<ruby>接近<rt>せっきん</rt></ruby>しているため、明日の運動会は中止`,
+        after: `。`,
+        options: [`すざるを得ない`, `しないわけだ`, `するべきではない`, `せざるを得ない`],
+        answer: 4,
+        grammar: `〜ざるを得ない`,
+        connection: `動詞ない形（する→せ）＋ ざるを得ない`,
+        explanation: `「本当はしたくないが、状況から考えてそうするしかない」というやむを得ない判断を表します。「する」は「せざるを得ない」になる点も重要です。`
+      },
+      {
+        id: 3,
+        section: 7,
+        before: `こんな夜遅くに一人で歩いていたら、事故に`,
+        after: `から、駅まで送っていくよ。`,
+        options: [`あいかねない`, `あいかねる`, `あうどころではない`, `あうはずがない`],
+        answer: 1,
+        grammar: `〜かねない`,
+        connection: `動詞ます形 ＋ かねない`,
+        explanation: `「〜という悪いことが起こる可能性がある・おそれがある」を表します。「あいかねる」は「することが難しい・できない」という逆のニュアンスになるため不適です。`
+      },
+      {
+        id: 4,
+        section: 7,
+        before: `雨が降るという<ruby>予報<rt>よほう</rt></ruby>`,
+        after: `、当日は朝から気持ちよく<ruby>晴<rt>は</rt></ruby>れわたった。`,
+        options: [`にしたがって`, `をもとに`, `に反して`, `につれて`],
+        answer: 3,
+        grammar: `〜に反して`,
+        connection: `名詞 ＋ に反して`,
+        explanation: `予想・期待・規則などの基準とは逆の結果になったことを表します。「予報とは逆に晴れた」という対比に最も合います。`
+      },
+      {
+        id: 5,
+        section: 7,
+        before: `朝の電車でつい<ruby>居眠<rt>いねむ</rt></ruby>りをしてしまった`,
+        after: `、大切な会議に<ruby>遅刻<rt>ちこく</rt></ruby>してしまった。`,
+        options: [`くせに`, `ばかりに`, `つつも`, `どころか`],
+        answer: 2,
+        grammar: `〜ばかりに`,
+        connection: `普通形（ナ形-な／名詞-な・である）＋ ばかりに`,
+        explanation: `「ただ〜という原因のせいで、残念な結果になってしまった」という後悔や不満の気持ちを表します。`
+      },
+      {
+        id: 6,
+        section: 7,
+        before: `<ruby>普段<rt>ふだん</rt></ruby>はほとんど忘れ物をしないのに、急いでいる日`,
+        after: `、<ruby>定期券<rt>ていきけん</rt></ruby>を家に忘れてしまう。`,
+        options: [`に限って`, `に限らず`, `に限り`, `限りでは`],
+        answer: 1,
+        grammar: `〜に限って`,
+        connection: `名詞 ＋ に限って`,
+        explanation: `「運悪くよりによって〜の日に限って」と、悪いタイミングが重なることへの不満を表します。「〜に限り」は特別・例外の案内、「〜に限らず」は範囲を広げるときに使います。`
+      },
+      {
+        id: 7,
+        section: 7,
+        before: `どんなに説明を聞いても、実際に自分で試して`,
+        after: `、使いやすさはわからない。`,
+        options: [`みたあげく`, `みるものなら`, `みたばかりに`, `みないことには`],
+        answer: 4,
+        grammar: `〜ないことには`,
+        connection: `動詞ない形 ＋ ことには（〜ない）`,
+        explanation: `「もし〜しなければ、後ろのことは成立しない・わからない」という条件を表し、後ろには否定的な文が続くのが特徴です。`
+      },
+      {
+        id: 8,
+        section: 7,
+        before: `このチームが<ruby>優勝<rt>ゆうしょう</rt></ruby>できたのは、選手一人ひとりの<ruby>地道<rt>じみち</rt></ruby>な努力の成果`,
+        after: `。`,
+        options: [`にすぎない`, `わけではない`, `にほかならない`, `どころではない`],
+        answer: 3,
+        grammar: `〜にほかならない`,
+        connection: `名詞 ＋ にほかならない`,
+        explanation: `「まさに〜だ／〜以外の何ものでもない」と、理由や本質を強く断定する硬い表現です。`
+      },
+      {
+        id: 9,
+        section: 7,
+        before: `近年、電子書籍の<ruby>普及<rt>ふきゅう</rt></ruby>により、人々の読書スタイルは大きく`,
+        after: `。`,
+        options: [`変わるきりだ`, `変わりつつある`, `変わるところだった`, `変わってばかりいる`],
+        answer: 2,
+        grammar: `〜つつある`,
+        connection: `動詞ます形 ＋ つつある`,
+        explanation: `「現在、少しずつ〜の変化が進行している」という意味を表し、「変わる」「増える」など変化を表す動詞につきます。`
+      },
+      {
+        id: 10,
+        section: 7,
+        before: `長年<ruby>親<rt>した</rt></ruby>しんだ図書館が来月で<ruby>閉館<rt>へいかん</rt></ruby>すると聞き、本当に`,
+        after: `。`,
+        options: [`残念でならない`, `残念なわけがない`, `残念にすぎない`, `残念というほどではない`],
+        answer: 1,
+        grammar: `〜てならない`,
+        connection: `イ形-くて／ナ形-で／動詞て形 ＋ ならない`,
+        explanation: `自然と感じられる感情が抑えられないほど強いことを表します。「残念でならない」で「とても残念だ」の硬い表現になります。`
+      },
+      {
+        id: 11,
+        section: 7,
+        dialogue: [
+          `客「<ruby>領収書<rt>りょうしゅうしょ</rt></ruby>の<ruby>宛名<rt>あてな</rt></ruby>は会社名でお願いできますか。」`,
+          `店員「かしこまりました。恐れ入りますが、こちらの<ruby>用紙<rt>ようし</rt></ruby>にお名前を`
+        ],
+        after: `。」`,
+        options: [`ご記入申し上げます`, `お記入になります`, `ご記入願えますでしょうか`, `ご記入いたしましょうか`],
+        answer: 3,
+        grammar: `ご〜願えますでしょうか`,
+        connection: `ご ＋ サ変名詞（漢語）＋ 願えますでしょうか`,
+        explanation: `相手に何かをしてほしいときの丁寧な依頼表現です。「申し上げます」「いたしましょうか」は話し手自身の謙譲語なので文脈に合いません。`
+      },
+      {
+        id: 12,
+        section: 7,
+        dialogue: [
+          `A「今週末、みんなで山に登りに行くんだけど、佐藤さんもどう？」`,
+          `B「<ruby>誘<rt>さそ</rt></ruby>ってくれてありがとう。でも、月曜日に大事なプレゼンがあるから、遊びに`
+        ],
+        after: `。」`,
+        options: [`行くところだったんだ`, `行かざるを得ないんだ`, `行ったばかりなんだ`, `行くわけにはいかないんだ`],
+        answer: 4,
+        grammar: `〜わけにはいかない`,
+        connection: `動詞辞書形 ＋ わけにはいかない`,
+        explanation: `社会的な事情や自分の責任などを考えると「したくてもそうすることはできない」と断る場面で使います。`
+      }
+    ];
+
+    const QUESTIONS_S8 = [
+      {
+        id: 13,
+        section: 8,
+        before: `クラスの中で、`,
+        after: `いないだろう。`,
+        options: [`スピード`, `彼にかなう人は`, `にかけては`, `計算の`],
+        order: [4, 1, 3, 2],
+        answer: 3,
+        grammar: `〜にかけては`,
+        connection: `名詞 ＋ にかけては`,
+        explanation: `「〜の技術・能力の点ではだれにも負けない」と評価するときに使います。「計算の → スピード → ★にかけては → 彼にかなう人は」の順になります。`
+      },
+      {
+        id: 14,
+        section: 8,
+        before: `家族で`,
+        after: `ことに決めた。`,
+        options: [`話し合った`, `来月は京都へ行く`, `何度も`, `末に`],
+        order: [3, 1, 4, 2],
+        answer: 4,
+        grammar: `〜た末（に）`,
+        connection: `動詞た形 ＋ 末に`,
+        explanation: `長い時間や多くの過程を経たあとの最終的な結果を表します。「何度も → 話し合った → ★末に → 来月は京都へ行く」の順になります。`
+      },
+      {
+        id: 15,
+        section: 8,
+        before: `高校時代の`,
+        after: `興味を持つようになった。`,
+        options: [`出会いを`, `きっかけに`, `友人との`, `<ruby>陶芸<rt>とうげい</rt></ruby>に`],
+        order: [3, 1, 2, 4],
+        answer: 2,
+        grammar: `〜をきっかけに`,
+        connection: `名詞 ＋ をきっかけに`,
+        explanation: `ある出来事を出発点として新しい変化や行動が始まることを表します。「友人との → 出会いを → ★きっかけに → 陶芸に」の順になります。`
+      },
+      {
+        id: 16,
+        section: 8,
+        before: `思い<ruby>切<rt>き</rt></ruby>って`,
+        after: `わからない。`,
+        options: [`ものの`, `買った`, `使い方がまだよく`, `最新のパソコンを`],
+        order: [4, 2, 1, 3],
+        answer: 1,
+        grammar: `〜ものの`,
+        connection: `普通形（ナ形-な／名詞-である）＋ ものの`,
+        explanation: `「〜したけれども、実際は思いどおりではない」という逆接を表します。「最新のパソコンを → 買った → ★ものの → 使い方がまだよく」の順になります。`
+      },
+      {
+        id: 17,
+        section: 8,
+        before: `朝から薬を飲んでいるのに、熱は`,
+        after: `しまった。`,
+        options: [`下がる`, `かえって`, `高くなって`, `どころか`],
+        order: [1, 4, 2, 3],
+        answer: 2,
+        grammar: `〜どころか`,
+        connection: `動詞辞書形／名詞・形容詞 ＋ どころか`,
+        explanation: `「Aではなく、それとは正反対・程度がひどいBだ」という対比を表します。「下がる → どころか → ★かえって → 高くなって」の順になります。`
+      }
+    ];
+
+    const PASSAGE_PARAGRAPHS = [
+      `仕事や勉強で新しいアイデアが<ruby>浮<rt>う</rt></ruby>かばず、机の前で何時間も悩んでしまうことがある。パソコンの画面を見つめ続けても、よい考えが出ないばかりか、かえって頭が疲れてしまうことも少なくない。`,
+      `{{18}}、外に出て少し歩くだけで、不思議と頭が整理されることがある。実際、歩いている最中に、急に<ruby>解決策<rt>かいけつさく</rt></ruby>を思いついた経験がある人も多いだろう。もちろん、散歩をすれば必ず素晴らしいアイデアが生まれる{{19}}。しかし、体を動かすことで気分が変わり、別の角度から物事を見られるようになるのは確かだ。`,
+      `かつての有名な作家や研究者の中にも、毎日決まった時間に散歩をする習慣を持っていた人がいたという。彼らもまた、歩くことが<ruby>思考<rt>しこう</rt></ruby>を深めるのに役立つと{{20}}。`,
+      `行き<ruby>詰<rt>づ</rt></ruby>まったときほど、机に座り続けて頑張ろうとしがちだ。けれども、そんなとき{{21}}、一度外へ出て風にあたってみるのがよいかもしれない。短い時間{{22}}、その一歩が新しい発想につながることもあるのだ。`
+    ];
+
+    const QUESTIONS_S9 = [
+      {
+        id: 18,
+        section: 9,
+        contextSnippet: `{{18}}、外に出て少し歩くだけで、不思議と頭が整理されることがある。`,
+        options: [`したがって`, `ちなみに`, `一方`, `すなわち`],
+        answer: 3,
+        grammar: `一方（で）`,
+        connection: `文の対比を導く接続詞`,
+        explanation: `前段の「机の前で画面を見つめ続けても頭が疲れる」状況と、後段の「外に出て歩くと頭が整理される」状況とを対比させるため、「一方」が最も適切です。`
+      },
+      {
+        id: 19,
+        section: 9,
+        contextSnippet: `もちろん、散歩をすれば必ず素晴らしいアイデアが生まれる{{19}}。しかし、…`,
+        options: [`わけではない`, `にすぎない`, `べきではない`, `ほかはない`],
+        answer: 1,
+        grammar: `〜わけではない`,
+        connection: `普通形（ナ形-な／名詞-の・である）＋ わけではない`,
+        explanation: `「必ず〜というわけではない」で部分否定を表します。「もちろん〜わけではない。しかし〜」は論説文やエッセーでよく使われる譲歩と主張の型です。`
+      },
+      {
+        id: 20,
+        section: 9,
+        contextSnippet: `彼らもまた、歩くことが<ruby>思考<rt>しこう</rt></ruby>を深めるのに役立つと{{20}}。`,
+        options: [`考えていたわけがない`, `考えるどころではなかった`, `考えざるを得なかった`, `考えていたに違いない`],
+        answer: 4,
+        grammar: `〜に違いない`,
+        connection: `普通形 ＋ に違いない`,
+        explanation: `「毎日散歩する習慣を持っていた」という事実から、「きっとそう考えていたはずだ」と強く推量する「〜に違いない」が文脈に合います。`
+      },
+      {
+        id: 21,
+        section: 9,
+        contextSnippet: `けれども、そんなとき{{21}}、一度外へ出て風にあたってみるのがよいかもしれない。`,
+        options: [`ばかり`, `こそ`, `にしては`, `につれて`],
+        answer: 2,
+        grammar: `〜こそ`,
+        connection: `名詞・指示語 ＋ こそ`,
+        explanation: `「行き詰まったそんなときだからこそ」と強調する「〜こそ」が入ります。「行き詰まったときほど〜しがちだ。けれども、そんなときこそ〜」と対比で強調しています。`
+      },
+      {
+        id: 22,
+        section: 9,
+        contextSnippet: `短い時間{{22}}、その一歩が新しい発想につながることもあるのだ。`,
+        options: [`だけあって`, `にわたって`, `とはいえ`, `に限らず`],
+        answer: 3,
+        grammar: `〜とはいえ`,
+        connection: `名詞／普通形 ＋ とはいえ`,
+        explanation: `「短い時間だとしても／短時間ではあるが」と前件を認めつつ、それでも大切な意味があることを後ろで述べる逆接表現です。`
+      }
+    ];
+
+    const ALL_QUESTIONS = [...QUESTIONS_S7, ...QUESTIONS_S8, ...QUESTIONS_S9];
+
+    let appState = {
+      answers: {},
+      starSlots: {
+        13: [null, null, null, null],
+        14: [null, null, null, null],
+        15: [null, null, null, null],
+        16: [null, null, null, null],
+        17: [null, null, null, null]
+      },
+      elapsedSeconds: 0,
+      submitted: false,
+      reviewFilter: 'all'
+    };
+
+    let timerRunning = true;
+    let timerIntervalId = null;
+
+    function formatTime(totalSec) {
+      const m = Math.floor(totalSec / 60);
+      const s = totalSec % 60;
+      const mm = String(m).padStart(2, '0');
+      const ss = String(s).padStart(2, '0');
+      return mm + ':' + ss;
+    }
+
+    function updateTimerUI() {
+      const el = document.getElementById('timer-display');
+      if (el) el.textContent = formatTime(appState.elapsedSeconds);
+    }
+
+    function startTimerLoop() {
+      if (timerIntervalId) clearInterval(timerIntervalId);
+      timerIntervalId = setInterval(function () {
+        if (!timerRunning || appState.submitted) return;
+        appState.elapsedSeconds += 1;
+        updateTimerUI();
+        if (appState.elapsedSeconds % 5 === 0) {
+          saveAppStateSafe();
+        }
+      }, 1000);
+    }
+
+    function toggleTimer() {
+      if (appState.submitted) return;
+      timerRunning = !timerRunning;
+      const btn = document.getElementById('timer-toggle-btn');
+      const iconPause = document.getElementById('icon-pause');
+      const iconPlay = document.getElementById('icon-play');
+      if (btn) {
+        btn.setAttribute('aria-label', timerRunning ? 'タイマー一時停止' : 'タイマー再開');
+      }
+      if (iconPause) iconPause.classList.toggle('is-hidden', !timerRunning);
+      if (iconPlay) iconPlay.classList.toggle('is-hidden', timerRunning);
+    }
+
+    async function saveAppStateSafe() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        try {
+          await window.notebookAppApi.setAppState({
+            answers: appState.answers,
+            starSlots: appState.starSlots,
+            elapsedSeconds: appState.elapsedSeconds,
+            submitted: appState.submitted,
+            reviewFilter: appState.reviewFilter
+          });
+        } catch (e) {
+          // Ignore transient persistence errors
+        }
+      }
+    }
+
+    function getAnsweredCount(sectionList) {
+      let count = 0;
+      for (let i = 0; i < sectionList.length; i += 1) {
+        const q = sectionList[i];
+        if (q.section === 8) {
+          const slots = appState.starSlots[q.id];
+          if (slots && slots.every(function (v) { return v !== null; })) {
+            count += 1;
+          }
+        } else if (appState.answers[q.id] !== undefined && appState.answers[q.id] !== null) {
+          count += 1;
+        }
+      }
+      return count;
+    }
+
+    function updateProgressUI() {
+      const c7 = getAnsweredCount(QUESTIONS_S7);
+      const c8 = getAnsweredCount(QUESTIONS_S8);
+      const c9 = getAnsweredCount(QUESTIONS_S9);
+      const total = c7 + c8 + c9;
+
+      const summary = document.getElementById('progress-summary');
+      if (summary) {
+        summary.textContent = '全22問（問題7〜問題9）｜回答済み ' + total + ' / 22';
+      }
+
+      const elC7 = document.getElementById('count-s7');
+      const elC8 = document.getElementById('count-s8');
+      const elC9 = document.getElementById('count-s9');
+      if (elC7) elC7.textContent = c7 + ' / 12';
+      if (elC8) elC8.textContent = c8 + ' / 5';
+      if (elC9) elC9.textContent = c9 + ' / 5';
+
+      const nav7 = document.getElementById('nav-s7');
+      const nav8 = document.getElementById('nav-s8');
+      const nav9 = document.getElementById('nav-s9');
+      if (nav7) nav7.classList.toggle('is-complete', c7 === 12);
+      if (nav8) nav8.classList.toggle('is-complete', c8 === 5);
+      if (nav9) nav9.classList.toggle('is-complete', c9 === 5);
+    }
+
+    function jumpToSection(secId) {
+      const target = document.getElementById(secId);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    function jumpToQuestion(qId) {
+      const el = document.getElementById('q-block-' + qId);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }
+
+    function renderChoiceQuestion(q) {
+      const selected = appState.answers[q.id];
+      const isAnswered = selected !== undefined && selected !== null;
+      let stemHtml = '';
+
+      if (q.section === 7) {
+        let blankDisplay = '　　　';
+        let blankCls = 'blank-paren';
+        if (isAnswered) {
+          blankDisplay = q.options[selected - 1];
+          blankCls = 'blank-paren is-filled';
+        }
+        if (q.dialogue) {
+          stemHtml = '<p class="q-text">' +
+            '<span class="dialogue-line">' + q.dialogue[0] + '</span>' +
+            '<span class="dialogue-line">' + q.dialogue[1] + '<span class="' + blankCls + '">' + blankDisplay + '</span>' + q.after + '</span>' +
+            '</p>';
+        } else {
+          stemHtml = '<p class="q-text">' + q.before + '<span class="' + blankCls + '">' + blankDisplay + '</span>' + q.after + '</p>';
+        }
+      } else {
+        const preview = isAnswered ? q.options[selected - 1] : '　　　';
+        const previewCls = isAnswered ? 'blank-paren is-filled' : 'blank-paren';
+        stemHtml = '<p class="q-text">' + q.contextSnippet.replace('{{' + q.id + '}}', '<span class="' + previewCls + '">' + preview + '</span>') + '</p>';
+      }
+
+      let optsHtml = '';
+      for (let i = 0; i < q.options.length; i += 1) {
+        const optNum = i + 1;
+        const isSel = selected === optNum;
+        optsHtml += '<button type="button" class="option-btn' + (isSel ? ' is-selected' : '') + '" onclick="selectChoice(' + q.id + ', ' + optNum + ')" aria-pressed="' + (isSel ? 'true' : 'false') + '">' +
+          '<span class="opt-idx">' + optNum + '</span>' +
+          '<span>' + q.options[i] + '</span>' +
+          '</button>';
+      }
+
+      return '<div class="question-block" id="q-block-' + q.id + '">' +
+        '<div class="question-stem">' +
+          '<span class="q-num' + (isAnswered ? ' is-answered' : '') + '">' + q.id + '</span>' +
+          stemHtml +
+        '</div>' +
+        '<div class="options-grid">' + optsHtml + '</div>' +
+      '</div>';
+    }
+
+    function renderStarQuestion(q) {
+      const slots = appState.starSlots[q.id] || [null, null, null, null];
+      const isComplete = slots.every(function (v) { return v !== null; });
+
+      let slotsHtml = '<span class="star-slots-inline">';
+      for (let sIdx = 0; sIdx < 4; sIdx += 1) {
+        const placedOptNum = slots[sIdx];
+        const isStar = sIdx === 2;
+        const isFilled = placedOptNum !== null;
+        let cls = 'star-slot-btn';
+        if (isStar) cls += ' is-star';
+        if (isFilled) cls += ' is-filled';
+
+        let inner = '';
+        if (isFilled) {
+          inner = (isStar ? '<span class="star-mark">★</span>' : '') +
+            '<span>' + placedOptNum + ' ' + q.options[placedOptNum - 1] + '</span>' +
+            '<span class="slot-clear-x" aria-hidden="true">×</span>';
+        } else {
+          inner = isStar ? '<span class="star-mark">★</span>' : '<span>＿＿</span>';
+        }
+
+        const aria = isFilled
+          ? '空欄' + (sIdx + 1) + 'を戻す：' + q.options[placedOptNum - 1]
+          : (isStar ? '空欄3（★）' : '空欄' + (sIdx + 1));
+
+        slotsHtml += '<button type="button" class="' + cls + '" onclick="removeStarSlot(' + q.id + ', ' + sIdx + ')" aria-label="' + aria + '"' + (isFilled ? '' : ' disabled') + '>' + inner + '</button>';
+      }
+      slotsHtml += '</span>';
+
+      let optsHtml = '';
+      for (let i = 0; i < q.options.length; i += 1) {
+        const optNum = i + 1;
+        const isPlaced = slots.indexOf(optNum) !== -1;
+        optsHtml += '<button type="button" class="option-btn star-choice-btn' + (isPlaced ? ' is-placed' : '') + '" onclick="placeStarOption(' + q.id + ', ' + optNum + ')"' + (isPlaced ? ' disabled' : '') + '>' +
+          '<span class="opt-idx">' + optNum + '</span>' +
+          '<span>' + q.options[i] + '</span>' +
+          '</button>';
+      }
+
+      return '<div class="question-block" id="q-block-' + q.id + '">' +
+        '<div class="question-stem">' +
+          '<span class="q-num' + (isComplete ? ' is-answered' : '') + '">' + q.id + '</span>' +
+          '<p class="q-text star-sentence">' + q.before + slotsHtml + q.after + '</p>' +
+        '</div>' +
+        '<div class="options-grid">' + optsHtml + '</div>' +
+      '</div>';
+    }
+
+    function renderPassage() {
+      const container = document.getElementById('passage-container');
+      if (!container) return;
+      let html = '';
+      for (let i = 0; i < PASSAGE_PARAGRAPHS.length; i += 1) {
+        let p = PASSAGE_PARAGRAPHS[i];
+        for (let qIdx = 0; qIdx < QUESTIONS_S9.length; qIdx += 1) {
+          const q = QUESTIONS_S9[qIdx];
+          const token = '{{' + q.id + '}}';
+          if (p.indexOf(token) !== -1) {
+            const ans = appState.answers[q.id];
+            const isFilled = ans !== undefined && ans !== null;
+            const label = isFilled ? (q.id + ' ' + q.options[ans - 1]) : String(q.id);
+            const btnHtml = '<button type="button" class="passage-blank-btn' + (isFilled ? ' is-filled' : '') + '" onclick="jumpToQuestion(' + q.id + ')">' + label + '</button>';
+            p = p.replace(token, btnHtml);
+          }
+        }
+        html += '<p>' + p + '</p>';
+      }
+      container.innerHTML = html;
+    }
+
+    function renderExamQuestions() {
+      const l7 = document.getElementById('list-s7');
+      const l8 = document.getElementById('list-s8');
+      const l9 = document.getElementById('list-s9');
+
+      if (l7) {
+        let html7 = '';
+        for (let i = 0; i < QUESTIONS_S7.length; i += 1) {
+          html7 += renderChoiceQuestion(QUESTIONS_S7[i]);
+        }
+        l7.innerHTML = html7;
+      }
+
+      if (l8) {
+        let html8 = '';
+        for (let i = 0; i < QUESTIONS_S8.length; i += 1) {
+          html8 += renderStarQuestion(QUESTIONS_S8[i]);
+        }
+        l8.innerHTML = html8;
+      }
+
+      renderPassage();
+
+      if (l9) {
+        let html9 = '';
+        for (let i = 0; i < QUESTIONS_S9.length; i += 1) {
+          html9 += renderChoiceQuestion(QUESTIONS_S9[i]);
+        }
+        l9.innerHTML = html9;
+      }
+
+      updateProgressUI();
+    }
+
+    function resetSubmitArming() {
+      const btn = document.getElementById('submit-btn');
+      const warn = document.getElementById('submit-warning');
+      if (btn) {
+        btn.dataset.armed = 'false';
+        btn.textContent = '採点する';
+      }
+      if (warn) {
+        warn.classList.add('is-hidden');
+        warn.textContent = '';
+      }
+    }
+
+    function selectChoice(qId, optNum) {
+      if (appState.submitted) return;
+      appState.answers[qId] = optNum;
+      resetSubmitArming();
+      renderExamQuestions();
+      saveAppStateSafe();
+    }
+
+    function placeStarOption(qId, optNum) {
+      if (appState.submitted) return;
+      const slots = appState.starSlots[qId] || [null, null, null, null];
+      if (slots.indexOf(optNum) !== -1) return;
+      const emptyIdx = slots.indexOf(null);
+      if (emptyIdx === -1) return;
+      slots[emptyIdx] = optNum;
+      appState.starSlots[qId] = slots;
+      if (slots[2] !== null) {
+        appState.answers[qId] = slots[2];
+      } else {
+        delete appState.answers[qId];
+      }
+      resetSubmitArming();
+      renderExamQuestions();
+      saveAppStateSafe();
+    }
+
+    function removeStarSlot(qId, slotIdx) {
+      if (appState.submitted) return;
+      const slots = appState.starSlots[qId] || [null, null, null, null];
+      if (slots[slotIdx] === null) return;
+      slots[slotIdx] = null;
+      appState.starSlots[qId] = slots;
+      if (slots[2] !== null) {
+        appState.answers[qId] = slots[2];
+      } else {
+        delete appState.answers[qId];
+      }
+      resetSubmitArming();
+      renderExamQuestions();
+      saveAppStateSafe();
+    }
+
+    function handleSubmit(btn) {
+      const c7 = getAnsweredCount(QUESTIONS_S7);
+      const c8 = getAnsweredCount(QUESTIONS_S8);
+      const c9 = getAnsweredCount(QUESTIONS_S9);
+      const totalAnswered = c7 + c8 + c9;
+      const missing = 22 - totalAnswered;
+
+      if (missing > 0 && btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = 'もう一度押して採点する';
+        const warn = document.getElementById('submit-warning');
+        if (warn) {
+          warn.textContent = '未回答が ' + missing + ' 問あります。';
+          warn.classList.remove('is-hidden');
+        }
+        return;
+      }
+
+      appState.submitted = true;
+      timerRunning = false;
+      saveAppStateSafe();
+      showResultsView();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function isQuestionCorrect(q) {
+      if (q.section === 8) {
+        const slots = appState.starSlots[q.id];
+        return Boolean(slots && slots[2] === q.answer);
+      }
+      return appState.answers[q.id] === q.answer;
+    }
+
+    function getUserAnswerText(q) {
+      if (q.section === 8) {
+        const slots = appState.starSlots[q.id];
+        if (!slots || slots[2] === null) return '未回答';
+        return slots[2] + ' ' + q.options[slots[2] - 1];
+      }
+      const ans = appState.answers[q.id];
+      if (ans === undefined || ans === null) return '未回答';
+      return ans + ' ' + q.options[ans - 1];
+    }
+
+    function renderCompletedSentence(q) {
+      if (q.section === 7) {
+        const ansHtml = '<span class="ans-highlight">' + q.options[q.answer - 1] + '</span>';
+        if (q.dialogue) {
+          return '<span class="dialogue-line">' + q.dialogue[0] + '</span>' +
+            '<span class="dialogue-line">' + q.dialogue[1] + ansHtml + q.after + '</span>';
+        }
+        return q.before + ansHtml + q.after;
+      }
+      if (q.section === 8) {
+        let mid = '';
+        for (let i = 0; i < 4; i += 1) {
+          const optNum = q.order[i];
+          const text = q.options[optNum - 1];
+          if (i === 2) {
+            mid += ' <span class="ans-highlight">★ ' + text + '</span> ';
+          } else {
+            mid += ' ' + text + ' ';
+          }
+        }
+        return q.before + mid + q.after;
+      }
+      const token = '{{' + q.id + '}}';
+      const ansHtml = '<span class="ans-highlight">' + q.options[q.answer - 1] + '</span>';
+      return q.contextSnippet.replace(token, ansHtml);
+    }
+
+    function renderReviewList() {
+      const listEl = document.getElementById('review-list');
+      if (!listEl) return;
+
+      let html = '';
+      let shownCount = 0;
+
+      for (let i = 0; i < ALL_QUESTIONS.length; i += 1) {
+        const q = ALL_QUESTIONS[i];
+        const correct = isQuestionCorrect(q);
+        if (appState.reviewFilter === 'wrong' && correct) continue;
+        shownCount += 1;
+
+        const secName = q.section === 7 ? '問題7' : (q.section === 8 ? '問題8（★）' : '問題9');
+        const statusHtml = correct
+          ? '<span class="status-tag is-correct">正解</span>'
+          : '<span class="status-tag is-wrong">不正解</span>';
+
+        const userAnsText = getUserAnswerText(q);
+        const correctAnsText = q.answer + ' ' + q.options[q.answer - 1];
+
+        html += '<article class="review-card' + (correct ? '' : ' is-wrong') + '">' +
+          '<div class="review-top">' +
+            '<span class="review-q-label">' + secName + '・問' + q.id + '</span>' +
+            statusHtml +
+          '</div>' +
+          '<p class="review-sentence">' + renderCompletedSentence(q) + '</p>' +
+          '<div class="review-answers-row">' +
+            '<span><strong>あなたの解答：</strong>' + userAnsText + '</span>' +
+            '<span><strong>正答：</strong>' + correctAnsText + '</span>' +
+          '</div>' +
+          '<div class="review-exp-box">' +
+            '<div class="grammar-tag-row">' +
+              '<span class="grammar-pill">' + q.grammar + '</span>' +
+              '<span class="conn-rule">' + q.connection + '</span>' +
+            '</div>' +
+            '<div>' + q.explanation + '</div>' +
+          '</div>' +
+        '</article>';
+      }
+
+      if (shownCount === 0 && appState.reviewFilter === 'wrong') {
+        html = '<div class="empty-review">全問正解です。誤答はありません。</div>';
+      }
+
+      listEl.innerHTML = html;
+    }
+
+    function setReviewFilter(mode) {
+      appState.reviewFilter = mode;
+      const btnAll = document.getElementById('filter-all');
+      const btnWrong = document.getElementById('filter-wrong');
+      if (btnAll) btnAll.classList.toggle('is-active', mode === 'all');
+      if (btnWrong) btnWrong.classList.toggle('is-active', mode === 'wrong');
+      renderReviewList();
+      saveAppStateSafe();
+    }
+
+    function showResultsView() {
+      const examView = document.getElementById('exam-view');
+      const resultsView = document.getElementById('results-view');
+      const sectionNav = document.getElementById('section-nav');
+      const timerBtn = document.getElementById('timer-toggle-btn');
+
+      if (examView) examView.classList.add('is-hidden');
+      if (sectionNav) sectionNav.classList.add('is-hidden');
+      if (timerBtn) timerBtn.classList.add('is-hidden');
+      if (resultsView) resultsView.classList.remove('is-hidden');
+
+      let s7Ok = 0;
+      let s8Ok = 0;
+      let s9Ok = 0;
+
+      for (let i = 0; i < QUESTIONS_S7.length; i += 1) {
+        if (isQuestionCorrect(QUESTIONS_S7[i])) s7Ok += 1;
+      }
+      for (let i = 0; i < QUESTIONS_S8.length; i += 1) {
+        if (isQuestionCorrect(QUESTIONS_S8[i])) s8Ok += 1;
+      }
+      for (let i = 0; i < QUESTIONS_S9.length; i += 1) {
+        if (isQuestionCorrect(QUESTIONS_S9[i])) s9Ok += 1;
+      }
+
+      const totalOk = s7Ok + s8Ok + s9Ok;
+      const wrongCount = 22 - totalOk;
+      const pct = Math.round((totalOk / 22) * 100);
+
+      const elBig = document.getElementById('score-big');
+      const elSub = document.getElementById('score-sub');
+      const elR7 = document.getElementById('res-s7');
+      const elR8 = document.getElementById('res-s8');
+      const elR9 = document.getElementById('res-s9');
+      const elFilterWrong = document.getElementById('filter-wrong');
+      const elSummary = document.getElementById('progress-summary');
+
+      if (elBig) elBig.textContent = totalOk + ' / 22 問正解';
+      if (elSub) elSub.textContent = '正答率 ' + pct + '% ｜ 所要時間 ' + formatTime(appState.elapsedSeconds);
+      if (elR7) elR7.textContent = s7Ok + ' / 12';
+      if (elR8) elR8.textContent = s8Ok + ' / 5';
+      if (elR9) elR9.textContent = s9Ok + ' / 5';
+      if (elFilterWrong) elFilterWrong.textContent = '誤答のみ（' + wrongCount + '）';
+      if (elSummary) elSummary.textContent = '採点完了｜正解 ' + totalOk + ' / 22 問';
+
+      setReviewFilter(appState.reviewFilter || 'all');
+    }
+
+    function resetExam() {
+      appState = {
+        answers: {},
+        starSlots: {
+          13: [null, null, null, null],
+          14: [null, null, null, null],
+          15: [null, null, null, null],
+          16: [null, null, null, null],
+          17: [null, null, null, null]
+        },
+        elapsedSeconds: 0,
+        submitted: false,
+        reviewFilter: 'all'
+      };
+      timerRunning = true;
+
+      const examView = document.getElementById('exam-view');
+      const resultsView = document.getElementById('results-view');
+      const sectionNav = document.getElementById('section-nav');
+      const timerBtn = document.getElementById('timer-toggle-btn');
+      const iconPause = document.getElementById('icon-pause');
+      const iconPlay = document.getElementById('icon-play');
+
+      if (examView) examView.classList.remove('is-hidden');
+      if (sectionNav) sectionNav.classList.remove('is-hidden');
+      if (timerBtn) {
+        timerBtn.classList.remove('is-hidden');
+        timerBtn.setAttribute('aria-label', 'タイマー一時停止');
+      }
+      if (iconPause) iconPause.classList.remove('is-hidden');
+      if (iconPlay) iconPlay.classList.add('is-hidden');
+      if (resultsView) resultsView.classList.add('is-hidden');
+
+      resetSubmitArming();
+      updateTimerUI();
+      renderExamQuestions();
+      saveAppStateSafe();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            if (saved.answers) appState.answers = saved.answers;
+            if (saved.starSlots) appState.starSlots = saved.starSlots;
+            if (typeof saved.elapsedSeconds === 'number') appState.elapsedSeconds = saved.elapsedSeconds;
+            if (typeof saved.submitted === 'boolean') appState.submitted = saved.submitted;
+            if (saved.reviewFilter) appState.reviewFilter = saved.reviewFilter;
+          }
+        } catch (e) {
+          // Proceed with fresh state
+        }
+      }
+
+      updateTimerUI();
+      renderExamQuestions();
+
+      if (appState.submitted) {
+        timerRunning = false;
+        showResultsView();
+      } else {
+        startTimerLoop();
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>

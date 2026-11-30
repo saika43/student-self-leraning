@@ -1,0 +1,1897 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="haven">
+  <title>JLPT N2 文法パート 模擬問題②（第2回）</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Hanken+Grotesk:wght@400;500&family=Noto+Sans+JP:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Haven) */
+      --background: #f5f6f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #e3ebe2;
+      --surface-container-high: #dbe2dd;
+
+      /* Ink */
+      --on-surface: #23272a;
+      --on-surface-variant: #5c6468;
+
+      /* Rules */
+      --outline: #c9d0cc;
+      --outline-variant: #dde2df;
+
+      /* Accents */
+      --primary: #3c5a6e;
+      --on-primary: #ffffff;
+      --primary-container: #e2e9ee;
+      --on-primary-container: #2a4152;
+      --secondary: #4f6b53;
+      --tertiary: #5f7c63;
+      --error: #a63d32;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #3c5a6e;
+      --data-2: #5f7c63;
+      --data-3: #a8694a;
+      --data-4: #8a7a68;
+      --data-context: #c3cac6;
+
+      /* Fonts */
+      --font-headline: 'Noto Sans JP', 'Outfit', sans-serif;
+      --font-body: 'Noto Sans JP', 'Hanken Grotesk', sans-serif;
+      --font-label: 'Outfit', 'Noto Sans JP', sans-serif;
+
+      /* Shape */
+      --rounded: 0.375rem;
+      --rounded-lg: 0.5rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-control: 1px solid var(--outline);
+      --elevation: none;
+
+      /* Shared semantic & state tokens */
+      --positive: #3b6e52;
+      --positive-container: #e3ebe2;
+      --warning: #a8694a;
+      --warning-container: #f5ebe4;
+      --error-container: #f7e6e4;
+      --focus: #3c5a6e;
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.5rem, 1.25rem + 1vw, 1.875rem);
+      --headline-size: clamp(1.1875rem, 1.05rem + 0.45vw, 1.375rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1.0625rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      padding: 0;
+    }
+
+    button:focus-visible,
+    [tabindex]:focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    ruby {
+      ruby-align: center;
+    }
+    rt {
+      font-size: 0.6em;
+      font-weight: 400;
+      color: var(--on-surface-variant);
+      letter-spacing: 0;
+      user-select: none;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-md);
+      padding: var(--space-md);
+      max-width: 720px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Header & Large Timer */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--hairline);
+      flex-wrap: wrap;
+    }
+
+    .title-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: 0.015em;
+      color: var(--secondary);
+    }
+
+    .headline {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 400;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+      color: var(--on-surface);
+    }
+    .headline strong {
+      font-weight: 600;
+    }
+
+    .timer-box {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xs) var(--space-sm) var(--space-xs) var(--space-md);
+    }
+
+    .timer-display {
+      font-family: 'Outfit', sans-serif;
+      font-size: clamp(1.75rem, 5.5vw, 2.25rem);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      color: var(--on-surface);
+      min-width: 4.8ch;
+      text-align: center;
+      transition: color var(--dur-short) var(--ease-out);
+    }
+    .timer-display.is-warning { color: var(--warning); }
+    .timer-display.is-expired { color: var(--error); }
+
+    .timer-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border-radius: var(--rounded);
+      border: var(--hairline-control);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .timer-btn:hover {
+      background-color: var(--surface-container-high);
+    }
+    .timer-btn:active {
+      background-color: var(--primary-container);
+    }
+
+    /* Section & Progress Navigation */
+    .nav-strip {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .section-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+
+    .section-tab {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      border: var(--hairline);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      font-weight: 500;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .section-tab:hover {
+      background-color: var(--surface-container-high);
+    }
+    .section-tab.is-active {
+      background-color: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--on-primary-container);
+      font-weight: 600;
+    }
+
+    .tab-count {
+      font-size: 0.75rem;
+      font-variant-numeric: tabular-nums;
+      opacity: 0.85;
+    }
+
+    .q-dots {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      align-items: center;
+    }
+
+    .q-dot {
+      min-width: 40px;
+      height: 36px;
+      padding: 0 var(--space-xs);
+      border-radius: var(--rounded);
+      border: var(--hairline);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .q-dot:hover {
+      background-color: var(--surface-container-high);
+    }
+    .q-dot.is-answered {
+      background-color: var(--surface-container);
+      color: var(--secondary);
+      border-color: var(--outline);
+    }
+    .q-dot.is-current {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* Main Panel (Haven Hairline Panel) */
+    .panel {
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--elevation);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    .q-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--hairline);
+    }
+
+    .q-meta {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    .q-label {
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tag-sage {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.15rem 0.65rem;
+      border-radius: var(--rounded-full);
+      background-color: var(--surface-container);
+      color: var(--secondary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+    }
+
+    .tag-slate {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.15rem 0.65rem;
+      border-radius: var(--rounded-full);
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+    }
+
+    .tag-error {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.15rem 0.65rem;
+      border-radius: var(--rounded-full);
+      background-color: var(--error-container);
+      color: var(--error);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+    }
+
+    .btn-ghost-sm {
+      min-height: 36px;
+      padding: 0 var(--space-sm);
+      border-radius: var(--rounded);
+      border: var(--hairline-control);
+      color: var(--on-surface-variant);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .btn-ghost-sm:hover {
+      background-color: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+
+    /* Question Stem */
+    .q-stem {
+      font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.1875rem);
+      line-height: 2.2;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-lg) 0;
+      word-break: normal;
+      overflow-wrap: break-word;
+    }
+
+    .inline-blank {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 5.5rem;
+      padding: 0.05rem 0.55rem;
+      margin: 0 0.2rem;
+      border-bottom: 2px solid var(--primary);
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      border-radius: var(--rounded) var(--rounded) 0 0;
+      font-weight: 600;
+      line-height: 1.5;
+      vertical-align: baseline;
+    }
+    .inline-blank.is-empty {
+      background-color: var(--background);
+      border-bottom-color: var(--outline);
+      color: var(--on-surface-variant);
+      font-weight: 400;
+    }
+
+    /* Problem 8 Slots */
+    .p8-slots-wrap {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.35rem;
+      margin: 0.25rem 0.15rem;
+      vertical-align: middle;
+    }
+
+    .p8-slot {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 4.25rem;
+      min-height: 44px;
+      padding: 0.25rem 0.65rem;
+      border-radius: var(--rounded);
+      border: 1.5px dashed var(--outline);
+      background-color: var(--background);
+      color: var(--on-surface-variant);
+      font-size: 0.9375rem;
+      line-height: 1.5;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .p8-slot.is-star {
+      border-style: solid;
+      border-color: var(--primary);
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      font-weight: 600;
+    }
+
+    .p8-slot.is-filled {
+      border-style: solid;
+      border-color: var(--outline);
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+      font-weight: 500;
+    }
+
+    .p8-slot.is-star.is-filled {
+      border-color: var(--primary);
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .p8-slot:hover.is-filled {
+      background-color: var(--surface-container-high);
+    }
+    .p8-slot.is-star.is-filled:hover {
+      background-color: var(--on-primary-container);
+    }
+
+    .slot-star-mark {
+      font-size: 0.875rem;
+      margin-right: 0.2rem;
+    }
+
+    /* Problem 9 Passage */
+    .passage-box {
+      padding: var(--space-md) var(--space-lg);
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      margin-bottom: var(--space-md);
+    }
+
+    .passage-title {
+      margin: 0 0 var(--space-sm) 0;
+      font-family: var(--font-headline);
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    .passage-text {
+      margin: 0;
+      font-size: 1rem;
+      line-height: 2.25;
+      color: var(--on-surface);
+    }
+
+    .passage-blank {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 32px;
+      padding: 0 0.55rem;
+      margin: 0 0.15rem;
+      border-radius: var(--rounded);
+      border: var(--hairline-control);
+      background-color: var(--background);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+      font-weight: 500;
+      line-height: 1.4;
+      vertical-align: baseline;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .passage-blank.is-filled {
+      background-color: var(--surface-container);
+      color: var(--secondary);
+      border-color: var(--secondary);
+      font-weight: 600;
+    }
+    .passage-blank.is-active {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+
+    /* Choices List */
+    .choices-list {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-sm);
+    }
+
+    .choice-btn {
+      width: 100%;
+      min-height: 52px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--hairline-control);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      text-align: left;
+      line-height: 1.85;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), opacity var(--dur-micro) var(--ease-out);
+    }
+    .choice-btn:hover {
+      background-color: var(--surface-container-high);
+    }
+    .choice-btn.is-selected {
+      background-color: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--on-primary-container);
+      font-weight: 500;
+    }
+    .choice-btn.is-placed {
+      background-color: var(--background);
+      border-color: var(--outline-variant);
+      color: var(--on-surface-variant);
+      opacity: 0.72;
+    }
+
+    .choice-num {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      border-radius: var(--rounded);
+      border: var(--hairline-control);
+      background-color: var(--background);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .choice-btn.is-selected .choice-num {
+      background-color: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .choice-btn.is-placed .choice-num {
+      background-color: var(--surface-container);
+      border-color: var(--secondary);
+      color: var(--secondary);
+    }
+
+    .choice-text {
+      flex: 1;
+      font-size: 1rem;
+    }
+
+    .choice-placed-badge {
+      flex-shrink: 0;
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--secondary);
+      background-color: var(--surface-container);
+      padding: 0.1rem 0.45rem;
+      border-radius: var(--rounded-full);
+    }
+
+    /* Footer Controls */
+    .action-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-top: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    .nav-pair {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .btn-primary {
+      min-height: 46px;
+      padding: 0 var(--space-lg);
+      border-radius: var(--rounded);
+      background-color: var(--primary);
+      color: var(--on-primary);
+      font-family: var(--font-label);
+      font-size: 0.9375rem;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary:hover {
+      background-color: var(--on-primary-container);
+    }
+
+    .btn-secondary {
+      min-height: 46px;
+      padding: 0 var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--hairline-control);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 0.9375rem;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background-color: var(--surface-container-high);
+    }
+    .btn-secondary:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .inline-confirm {
+      width: 100%;
+      margin-top: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      background-color: var(--warning-container);
+      border: 1px solid var(--warning);
+      color: var(--on-surface);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+      font-size: 0.875rem;
+    }
+
+    /* Results & Review Mode */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+
+    .stat-tile {
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--hairline);
+      background-color: var(--background);
+    }
+
+    .stat-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 500;
+    }
+
+    .stat-value {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.375rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+      margin-top: var(--space-xs);
+    }
+
+    .score-hero {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+    }
+
+    .score-big {
+      font-family: 'Outfit', sans-serif;
+      font-size: clamp(2rem, 6vw, 2.75rem);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+      color: var(--primary);
+    }
+
+    .filter-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+      padding-top: var(--space-md);
+      border-top: var(--hairline);
+    }
+
+    .filter-pills {
+      display: flex;
+      gap: var(--space-xs);
+      flex-wrap: wrap;
+    }
+
+    .filter-pill {
+      min-height: 40px;
+      padding: 0 var(--space-md);
+      border-radius: var(--rounded-full);
+      border: var(--hairline-control);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+      font-weight: 500;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .filter-pill.is-active {
+      background-color: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .review-list {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-md);
+    }
+
+    .review-card {
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .review-card.is-wrong {
+      border-left: 3px solid var(--error);
+    }
+    .review-card.is-correct {
+      border-left: 3px solid var(--positive);
+    }
+
+    .review-answers {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm) var(--space-lg);
+      margin: var(--space-sm) 0;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      background-color: var(--background);
+      font-size: 0.9375rem;
+    }
+
+    .ans-mine.is-ok { color: var(--positive); font-weight: 600; }
+    .ans-mine.is-ng { color: var(--error); font-weight: 600; }
+    .ans-correct { color: var(--primary); font-weight: 600; }
+
+    .review-exp {
+      margin: var(--space-sm) 0 0 0;
+      font-size: 0.9375rem;
+      line-height: 1.85;
+      color: var(--on-surface-variant);
+    }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-sm);
+        gap: var(--space-sm);
+      }
+      .panel, .passage-box, .review-card {
+        padding: var(--space-md);
+      }
+      .summary-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .action-bar {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .nav-pair {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .btn-primary {
+        width: 100%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+    <!-- Top Header & Large Timer -->
+    <header class="top-bar">
+      <div class="title-group">
+        <span class="kicker">JLPT N2 文法パート ・ 第2回</span>
+        <h1 class="headline">模擬問題 <strong>②</strong></h1>
+      </div>
+
+      <div class="timer-box" aria-label="タイマー">
+        <div id="timer-display" class="timer-display">20:00</div>
+        <button id="timer-toggle-btn" class="timer-btn" type="button" onclick="toggleTimer()" aria-label="タイマーを一時停止または再開">
+          <svg id="timer-icon-pause" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="6" y="4" width="4" height="16"></rect>
+            <rect x="14" y="4" width="4" height="16"></rect>
+          </svg>
+          <svg id="timer-icon-play" class="hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="5 3 19 12 5 21 5 3"></polygon>
+          </svg>
+        </button>
+        <button class="timer-btn" type="button" onclick="resetTimer()" aria-label="タイマーを20分にリセット">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+            <path d="M3 3v5h5"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Quiz View -->
+    <section id="quiz-view" aria-label="問題解答エリア">
+      <div class="nav-strip">
+        <div class="section-tabs" role="tablist" aria-label="大問選択">
+          <button id="tab-p7" class="section-tab is-active" type="button" role="tab" onclick="jumpToSection('p7')">
+            <span>問題7</span>
+            <span id="count-p7" class="tab-count">0/12</span>
+          </button>
+          <button id="tab-p8" class="section-tab" type="button" role="tab" onclick="jumpToSection('p8')">
+            <span>問題8 ★</span>
+            <span id="count-p8" class="tab-count">0/5</span>
+          </button>
+          <button id="tab-p9" class="section-tab" type="button" role="tab" onclick="jumpToSection('p9')">
+            <span>問題9</span>
+            <span id="count-p9" class="tab-count">0/5</span>
+          </button>
+        </div>
+
+        <div id="q-dots" class="q-dots" aria-label="問題番号ナビゲーション"></div>
+      </div>
+
+      <!-- Problem 9 Passage (shown only during Problem 9) -->
+      <article id="p9-passage-box" class="passage-box hidden" aria-label="問題9の文章">
+        <h2 class="passage-title">街の小さな<ruby>本屋<rt>ほんや</rt></ruby>と「<ruby>偶然<rt>ぐうぜん</rt></ruby>の<ruby>出会<rt>であ</rt></ruby>い」</h2>
+        <p id="p9-passage-text" class="passage-text"></p>
+      </article>
+
+      <!-- Active Question Card -->
+      <article id="question-panel" class="panel" style="margin-top: var(--space-sm);">
+        <div class="q-header">
+          <div class="q-meta">
+            <span id="q-label" class="q-label">問題7 ・ 問1 / 22</span>
+            <span id="q-status-tag" class="tag-sage hidden">回答済</span>
+          </div>
+          <button id="p8-clear-btn" class="btn-ghost-sm hidden" type="button" onclick="clearP8Slots()">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+              <path d="M3 3v5h5"></path>
+            </svg>
+            <span>戻す</span>
+          </button>
+        </div>
+
+        <div id="q-stem" class="q-stem"></div>
+        <div id="choices-list" class="choices-list" role="radiogroup" aria-label="選択肢"></div>
+      </article>
+
+      <!-- Action Footer -->
+      <div class="action-bar">
+        <div class="nav-pair">
+          <button id="prev-btn" class="btn-secondary" type="button" onclick="prevQuestion()">前へ</button>
+          <button id="next-btn" class="btn-secondary" type="button" onclick="nextQuestion()">次へ</button>
+        </div>
+        <button id="submit-btn" class="btn-primary" type="button" onclick="requestSubmit()">採点する（0 / 22）</button>
+      </div>
+
+      <div id="submit-confirm" class="inline-confirm hidden" role="alert">
+        <span id="submit-confirm-text"></span>
+        <div class="nav-pair">
+          <button class="btn-ghost-sm" type="button" onclick="cancelSubmit()">戻る</button>
+          <button class="btn-primary" style="min-height: 36px; padding: 0 var(--space-md);" type="button" onclick="confirmSubmit()">このまま採点する</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Results & Review View -->
+    <section id="result-view" class="hidden" aria-label="採点結果と解説">
+      <div class="panel">
+        <div class="score-hero">
+          <div>
+            <span class="kicker">採点結果</span>
+            <div id="score-big" class="score-big">0 / 22問</div>
+          </div>
+          <div style="text-align: right;">
+            <span class="kicker">解答時間</span>
+            <div id="elapsed-time" class="stat-value" style="margin-top: 0;">00:00</div>
+          </div>
+        </div>
+
+        <div class="summary-grid">
+          <div class="stat-tile">
+            <div class="stat-label">問題7（文の文法1）</div>
+            <div id="res-p7" class="stat-value">0 / 12</div>
+          </div>
+          <div class="stat-tile">
+            <div class="stat-label">問題8（★並べ替え）</div>
+            <div id="res-p8" class="stat-value">0 / 5</div>
+          </div>
+          <div class="stat-tile">
+            <div class="stat-label">問題9（文章の文法）</div>
+            <div id="res-p9" class="stat-value">0 / 5</div>
+          </div>
+        </div>
+
+        <div class="filter-row" style="margin-top: var(--space-md);">
+          <div class="filter-pills">
+            <button id="filter-all" class="filter-pill is-active" type="button" onclick="setReviewFilter('all')">すべて (22)</button>
+            <button id="filter-wrong" class="filter-pill" type="button" onclick="setReviewFilter('wrong')">まちがいのみ (0)</button>
+          </div>
+          <button id="retry-btn" class="btn-secondary" style="min-height: 40px;" type="button" onclick="resetMock(this)">もう一度解く</button>
+        </div>
+      </div>
+
+      <!-- Problem 9 Completed Passage Reference -->
+      <div class="passage-box" style="margin-top: var(--space-md);">
+        <h2 class="passage-title">問題9 完成文：街の小さな<ruby>本屋<rt>ほんや</rt></ruby>と「<ruby>偶然<rt>ぐうぜん</rt></ruby>の<ruby>出会<rt>であ</rt></ruby>い」</h2>
+        <p id="review-p9-passage" class="passage-text"></p>
+      </div>
+
+      <div id="review-list" class="review-list"></div>
+    </section>
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    const TOTAL_SECONDS = 20 * 60;
+
+    const QUESTIONS = [
+      // === 問題7：文の文法1（12問：問1〜問12） ===
+      {
+        id: 1,
+        section: `p7`,
+        sectionLabel: `問題7`,
+        before: `オンライン<ruby>会議<rt>かいぎ</rt></ruby>の<ruby>普及<rt>ふきゅう</rt></ruby>`,
+        after: `、<ruby>出張<rt>しゅっちょう</rt></ruby>の<ruby>回数<rt>かいすう</rt></ruby>が<ruby>大幅<rt>おおはば</rt></ruby>に<ruby>減<rt>へ</rt></ruby>った。`,
+        choices: [
+          `に<ruby>反<rt>はん</rt></ruby>して`,
+          `に<ruby>比<rt>くら</rt></ruby>べて`,
+          `に<ruby>伴<rt>ともな</rt></ruby>い`,
+          `に<ruby>基<rt>もと</rt></ruby>づいて`
+        ],
+        answer: 2,
+        explanation: `「名詞／動詞辞書形＋に<ruby>伴<rt>ともな</rt></ruby>い（に<ruby>伴<rt>ともな</rt></ruby>って）」は、ある変化に<ruby>連動<rt>れんどう</rt></ruby>して<ruby>別<rt>べつ</rt></ruby>の変化も起きることを表す。オンライン会議が広がった変化につれて出張が減ったという文脈に合う。`
+      },
+      {
+        id: 2,
+        section: `p7`,
+        sectionLabel: `問題7`,
+        before: `この<ruby>部品<rt>ぶひん</rt></ruby>はすでに<ruby>製造<rt>せいぞう</rt></ruby>が<ruby>中止<rt>ちゅうし</rt></ruby>されているため、<ruby>修理<rt>しゅうり</rt></ruby>は<ruby>諦<rt>あきら</rt></ruby>め`,
+        after: `。`,
+        choices: [
+          `っこない`,
+          `ざるを<ruby>得<rt>え</rt></ruby>ない`,
+          `きれない`,
+          `がたい`
+        ],
+        answer: 1,
+        explanation: `「動詞ナイ形（語幹）＋ざるを<ruby>得<rt>え</rt></ruby>ない」は、本心ではしたくないが<ruby>状況<rt>じょうきょう</rt></ruby>からしてそうするしかないという意味。「あきらめる」のナイ形語幹「あきらめ」に接続する。`
+      },
+      {
+        id: 3,
+        section: `p7`,
+        sectionLabel: `問題7`,
+        before: `チームのリーダーを<ruby>引<rt>ひ</rt></ruby>き<ruby>受<rt>う</rt></ruby>けた`,
+        after: `、<ruby>最後<rt>さいご</rt></ruby>まで<ruby>責任<rt>せきにん</rt></ruby>を<ruby>持<rt>も</rt></ruby>ってやり<ruby>遂<rt>と</rt></ruby>げたい。`,
+        choices: [
+          `ものなら`,
+          `あまり`,
+          `どころか`,
+          `からには`
+        ],
+        answer: 3,
+        explanation: `「〜からには」は「〜した以上は当然〜すべきだ／〜するつもりだ」と話し手の強い<ruby>決意<rt>けつい</rt></ruby>や<ruby>義務<rt>ぎむ</rt></ruby>を表す。後件に意志表現「やり<ruby>遂<rt>と</rt></ruby>げたい」が続くのが特徴。`
+      },
+      {
+        id: 4,
+        section: `p7`,
+        sectionLabel: `問題7`,
+        before: `こんな<ruby>夜更<rt>よふ</rt></ruby>けに<ruby>一人<rt>ひとり</rt></ruby>で<ruby>山道<rt>やまみち</rt></ruby>を<ruby>歩<rt>ある</rt></ruby>いていたら、<ruby>足<rt>あし</rt></ruby>を<ruby>滑<rt>すべ</rt></ruby>らせてケガを`,
+        after: `よ。`,
+        choices: [
+          `しかねない`,
+          `ざるを<ruby>得<rt>え</rt></ruby>ない`,
+          `ようがない`,
+          `にすぎない`
+        ],
+        answer: 0,
+        explanation: `「動詞マス形＋かねない」は「〜する<ruby>恐<rt>おそ</rt></ruby>れ・<ruby>危険性<rt>きけんせい</rt></ruby>がある」という悪い<ruby>事態<rt>じたい</rt></ruby>への<ruby>推量<rt>すいりょう</rt></ruby>を表す。「ケガをする」のマス形「し」に接続し「しかねない」となる。`
+      },
+      {
+        id: 5,
+        section: `p7`,
+        sectionLabel: `問題7`,
+        before: `<ruby>傘<rt>かさ</rt></ruby>を<ruby>持<rt>も</rt></ruby>って<ruby>出<rt>で</rt></ruby>なかった`,
+        after: `、<ruby>急<rt>きゅう</rt></ruby>な<ruby>雨<rt>あめ</rt></ruby>に<ruby>降<rt>ふ</rt></ruby>られて<ruby>服<rt>ふく</rt></ruby>がびしょぬれになった。`,
+        choices: [
+          `だけに`,
+          `あまりに`,
+          `ばかりに`,
+          `わりに`
+        ],
+        answer: 2,
+        explanation: `「〜ばかりに」は「〜というたった一つの<ruby>原因<rt>げんいん</rt></ruby>のせいで、<ruby>残念<rt>ざんねん</rt></ruby>な<ruby>結果<rt>けっか</rt></ruby>になってしまった」と<ruby>後悔<rt>こうかい</rt></ruby>する気持ちを表す。「だけに（理由にふさわしく）」と区別する。`
+      },
+      {
+        id: 6,
+        section: `p7`,
+        sectionLabel: `問題7`,
+        before: `このボランティア<ruby>活動<rt>かつどう</rt></ruby>には、<ruby>年齢<rt>ねんれい</rt></ruby>や<ruby>経験<rt>けいけん</rt></ruby>`,
+        after: `、どなたでもご<ruby>参加<rt>さんか</rt></ruby>いただけます。`,
+        choices: [
+          `に<ruby>限<rt>かぎ</rt></ruby>り`,
+          `を<ruby>問<rt>と</rt></ruby>わず`,
+          `をはじめ`,
+          `に<ruby>際<rt>さい</rt></ruby>して`
+        ],
+        answer: 1,
+        explanation: `「名詞＋を<ruby>問<rt>と</rt></ruby>わず」は「〜に<ruby>関係<rt>かんけい</rt></ruby>なく・〜を問題にしないで」を表す。「どなたでも」という広い対象と呼応している。「に限り」は「〜だけ」と限定する表現なので不適。`
+      },
+      {
+        id: 7,
+        section: `p7`,
+        sectionLabel: `問題7`,
+        before: `この<ruby>曲<rt>きょく</rt></ruby>を`,
+        after: `、<ruby>大学時代<rt>だいがくじだい</rt></ruby>に<ruby>仲間<rt>なかま</rt></ruby>と<ruby>旅<rt>たび</rt></ruby>した<ruby>日々<rt>ひび</rt></ruby>を<ruby>思<rt>おも</rt></ruby>い<ruby>出<rt>だ</rt></ruby>す。`,
+        choices: [
+          `<ruby>聞<rt>き</rt></ruby>いた<ruby>末<rt>すえ</rt></ruby>に`,
+          `<ruby>聞<rt>き</rt></ruby>く<ruby>限<rt>かぎ</rt></ruby>りでは`,
+          `<ruby>聞<rt>き</rt></ruby>いたあまり`,
+          `<ruby>聞<rt>き</rt></ruby>くにつけ`
+        ],
+        answer: 3,
+        explanation: `「動詞辞書形＋につけ」は「〜するたびにいつも（<ruby>自然<rt>しぜん</rt></ruby>とある感情や思い出がわく）」を表す。「〜た<ruby>末<rt>すえ</rt></ruby>に」は長い<ruby>苦労<rt>くろう</rt></ruby>の後の結果を表すため合わない。`
+      },
+      {
+        id: 8,
+        section: `p7`,
+        sectionLabel: `問題7`,
+        before: `あしたは<ruby>朝早<rt>あさはや</rt></ruby>くから<ruby>大切<rt>たいせつ</rt></ruby>なプレゼンがあるので、<ruby>今日<rt>きょう</rt></ruby>は<ruby>夜更<rt>よふ</rt></ruby>かしをする`,
+        after: `。`,
+        choices: [
+          `わけにはいかない`,
+          `わけではない`,
+          `にほかならない`,
+          `ということだ`
+        ],
+        answer: 0,
+        explanation: `「動詞辞書形＋わけにはいかない」は、<ruby>事情<rt>じじょう</rt></ruby>や<ruby>立場<rt>たちば</rt></ruby>上「〜するわけにいかない（できない・すべきでない）」という意味。「わけではない」は部分否定。`
+      },
+      {
+        id: 9,
+        section: `p7`,
+        sectionLabel: `問題7`,
+        before: `<ruby>何度<rt>なんど</rt></ruby>も<ruby>失敗<rt>しっぱい</rt></ruby>したが、<ruby>彼女<rt>かのじょ</rt></ruby>は<ruby>最後<rt>さいご</rt></ruby>まで<ruby>研究<rt>けんきゅう</rt></ruby>を`,
+        after: `ついに<ruby>新<rt>あたら</rt></ruby>しい<ruby>素材<rt>そざい</rt></ruby>を<ruby>開発<rt>かいはつ</rt></ruby>した。`,
+        choices: [
+          `やりかけて`,
+          `やり<ruby>抜<rt>ぬ</rt></ruby>いて`,
+          `やりかねて`,
+          `やりがちで`
+        ],
+        answer: 1,
+        explanation: `「動詞マス形＋<ruby>抜<rt>ぬ</rt></ruby>く」は「大変なことを<ruby>諦<rt>あきら</rt></ruby>めずに最後までやり<ruby>遂<rt>と</rt></ruby>げる」という意味。「やりかける（途中）」「やりかねる（できない）」「やりがち（よくそうなる）」とは意味が異なる。`
+      },
+      {
+        id: 10,
+        section: `p7`,
+        sectionLabel: `問題7`,
+        before: `（<ruby>受付<rt>うけつけ</rt></ruby>で）<br>「<ruby>恐<rt>おそ</rt></ruby>れ<ruby>入<rt>い</rt></ruby>りますが、お<ruby>名前<rt>なまえ</rt></ruby>とご<ruby>住所<rt>じゅうしょ</rt></ruby>をこちらにご<ruby>記入<rt>きにゅう</rt></ruby>`,
+        after: `。」`,
+        choices: [
+          `<ruby>申<rt>もう</rt></ruby>し<ruby>上<rt>あ</rt></ruby>げますでしょうか`,
+          `<ruby>拝見<rt>はいけん</rt></ruby>いたしましょうか`,
+          `<ruby>願<rt>ねが</rt></ruby>えますでしょうか`,
+          `くださいますでしょうか`
+        ],
+        answer: 2,
+        explanation: `「ご＋<ruby>漢語<rt>かんご</rt></ruby>名詞＋<ruby>願<rt>ねが</rt></ruby>えます（でしょうか）」は相手に<ruby>丁寧<rt>ていねい</rt></ruby>に<ruby>依頼<rt>いらい</rt></ruby>する敬語表現。「<ruby>申<rt>もう</rt></ruby>し<ruby>上<rt>あ</rt></ruby>げる」「<ruby>拝見<rt>はいけん</rt></ruby>いたす」は自分の動作に使う<ruby>謙譲語<rt>けんじょうご</rt></ruby>のため誤り。`
+      },
+      {
+        id: 11,
+        section: `p7`,
+        sectionLabel: `問題7`,
+        before: `<ruby>実際<rt>じっさい</rt></ruby>に<ruby>現場<rt>げんば</rt></ruby>の<ruby>様子<rt>ようす</rt></ruby>を<ruby>見<rt>み</rt></ruby>て`,
+        after: `、<ruby>正確<rt>せいかく</rt></ruby>な<ruby>修理費用<rt>しゅうりひよう</rt></ruby>は<ruby>出<rt>だ</rt></ruby>せません。`,
+        choices: [
+          `みたばかりに`,
+          `みたところで`,
+          `みないだけに`,
+          `みないことには`
+        ],
+        answer: 3,
+        explanation: `「〜ないことには〜ない」は「〜しなければ（その条件が満たされなければ）、後のことはできない」を表す。見てみなければ費用が出せないという文脈に合う。`
+      },
+      {
+        id: 12,
+        section: `p7`,
+        sectionLabel: `問題7`,
+        before: `あんなに<ruby>失礼<rt>しつれい</rt></ruby>な<ruby>態度<rt>たいど</rt></ruby>をとるレストランには、<ruby>二度<rt>にど</rt></ruby>と`,
+        after: `！`,
+        choices: [
+          `<ruby>行<rt>い</rt></ruby>くものか`,
+          `<ruby>行<rt>い</rt></ruby>くものだ`,
+          `<ruby>行<rt>い</rt></ruby>ったものだ`,
+          `<ruby>行<rt>い</rt></ruby>くことか`
+        ],
+        answer: 0,
+        explanation: `「動詞辞書形＋ものか」は「<ruby>絶対<rt>ぜったい</rt></ruby>に〜しない」という強い否定・<ruby>反発<rt>はんぱつ</rt></ruby>を表す。`
+      },
+
+      // === 問題8：文の文法2（★問題・5問：問13〜問17） ===
+      {
+        id: 13,
+        section: `p8`,
+        sectionLabel: `問題8`,
+        before: `テストまであと<ruby>三日<rt>みっか</rt></ruby>しかないので、`,
+        after: `と<ruby>思<rt>おも</rt></ruby>う。`,
+        choices: [
+          `して`,
+          `のんびり`,
+          `いられない`,
+          `ばかりは`
+        ],
+        correctOrder: [1, 0, 3, 2],
+        answer: 3,
+        explanation: `正しい文：「のんびり(2) して(1) ばかりは(4) いられない(3)」。<br>「〜てばかりはいられない」は「ずっとその状態のままではいられない（何か行動しなければ）」という意味。★は「4：ばかりは」。`
+      },
+      {
+        id: 14,
+        section: `p8`,
+        sectionLabel: `問題8`,
+        before: `<ruby>私<rt>わたし</rt></ruby>が<ruby>担当<rt>たんとう</rt></ruby>したのは、`,
+        after: `ない。`,
+        choices: [
+          `<ruby>一部<rt>いちぶ</rt></ruby>に`,
+          `すぎ`,
+          `プロジェクト`,
+          `<ruby>全体<rt>ぜんたい</rt></ruby>の`
+        ],
+        correctOrder: [2, 3, 0, 1],
+        answer: 0,
+        explanation: `正しい文：「プロジェクト(3) 全体の(4) 一部に(1) すぎ(2) ない」。<br>「名詞＋にすぎない」は「ただ〜だけだ（大したものではない）」と<ruby>謙遜<rt>けんそん</rt></ruby>や軽い評価を表す。★は「1：一部に」。`
+      },
+      {
+        id: 15,
+        section: `p8`,
+        sectionLabel: `問題8`,
+        before: `<ruby>最近<rt>さいきん</rt></ruby>は<ruby>残業<rt>ざんぎょう</rt></ruby>が<ruby>続<rt>つづ</rt></ruby>き、`,
+        after: `ている。`,
+        choices: [
+          `どころか`,
+          `<ruby>旅行<rt>りょこう</rt></ruby>に<ruby>行<rt>い</rt></ruby>く`,
+          `ゆっくり<ruby>寝<rt>ね</rt></ruby>る<ruby>時間<rt>じかん</rt></ruby>すら`,
+          `<ruby>不足<rt>ふそく</rt></ruby>し`
+        ],
+        correctOrder: [1, 0, 2, 3],
+        answer: 2,
+        explanation: `正しい文：「旅行に行く(2) どころか(1) ゆっくり寝る時間すら(3) 不足し(4) ている」。<br>「AどころかB」は「Aはもちろん無理で、それより<ruby>程度<rt>ていど</rt></ruby>が低い／<ruby>逆<rt>ぎゃく</rt></ruby>のBだ」を表す。★は「3：ゆっくり寝る時間すら」。`
+      },
+      {
+        id: 16,
+        section: `p8`,
+        sectionLabel: `問題8`,
+        before: `この<ruby>地域<rt>ちいき</rt></ruby>は<ruby>冬<rt>ふゆ</rt></ruby>に<ruby>雪<rt>ゆき</rt></ruby>が<ruby>降<rt>ふ</rt></ruby>る`,
+        after: `<ruby>程度<rt>ていど</rt></ruby>だ。`,
+        choices: [
+          `すぐに`,
+          `といっても`,
+          `<ruby>溶<rt>と</rt></ruby>けてしまう`,
+          `ほんの<ruby>数<rt>すう</rt></ruby>センチで`
+        ],
+        correctOrder: [1, 3, 0, 2],
+        answer: 0,
+        explanation: `正しい文：「といっても(2) ほんの数センチで(4) すぐに(1) 溶けてしまう(3)」。<br>「〜といっても」は「〜と言うけれど、<ruby>実際<rt>じっさい</rt></ruby>はそれほどでもない」と内容を軽く補足する表現。★は「1：すぐに」。`
+      },
+      {
+        id: 17,
+        section: `p8`,
+        sectionLabel: `問題8`,
+        before: `<ruby>健康<rt>けんこう</rt></ruby>のために<ruby>高価<rt>こうか</rt></ruby>な<ruby>靴<rt>くつ</rt></ruby>を`,
+        after: `<ruby>履<rt>は</rt></ruby>いていない。`,
+        choices: [
+          `ものの`,
+          `<ruby>忙<rt>いそが</rt></ruby>しくて`,
+          `<ruby>買<rt>か</rt></ruby>った`,
+          `<ruby>一度<rt>いちど</rt></ruby>も`
+        ],
+        correctOrder: [2, 0, 1, 3],
+        answer: 1,
+        explanation: `正しい文：「買った(3) ものの(1) 忙しくて(2) 一度も(4) 履いていない」。<br>「〜ものの」は「〜したけれども（期待通りの状態ではない）」という<ruby>逆接<rt>ぎゃくせつ</rt></ruby>を表す。★は「2：忙しくて」。`
+      },
+
+      // === 問題9：文章の文法（5問：問18〜問22） ===
+      {
+        id: 18,
+        section: `p9`,
+        sectionLabel: `問題9`,
+        choices: [
+          `かねない`,
+          `つつある`,
+          `がたい`,
+          `ようがない`
+        ],
+        answer: 1,
+        explanation: `「動詞マス形＋つつある」は「〜という変化が現在進行中だ」を表す。「街の小さな本屋は減りつつある」で減少が続いている状況を述べる。`
+      },
+      {
+        id: 19,
+        section: `p9`,
+        sectionLabel: `問題9`,
+        choices: [
+          `したがって`,
+          `すなわち`,
+          `しかし`,
+          `なぜなら`
+        ],
+        answer: 2,
+        explanation: `直前の文で「ネット通販は<ruby>確<rt>たし</rt></ruby>かに便利だ」と認めた上で、続く文で「実際の本屋にはネットにない<ruby>魅力<rt>みりょく</rt></ruby>がある」と<ruby>対比<rt>たいひ</rt></ruby>しているため、逆接の「しかし」が入る。`
+      },
+      {
+        id: 20,
+        section: `p9`,
+        sectionLabel: `問題9`,
+        choices: [
+          `のみならず、`,
+          `ばかりに、`,
+          `あまりに、`,
+          `に<ruby>反<rt>はん</rt></ruby>して、`
+        ],
+        answer: 0,
+        explanation: `「動詞普通形＋のみならず」は「〜だけでなく、さらに〜も」という硬めの並列・追加表現。「商品を買うだけでなく、偶然の出会いを楽しむこと」と続く。`
+      },
+      {
+        id: 21,
+        section: `p9`,
+        sectionLabel: `問題9`,
+        choices: [
+          `わけではない`,
+          `にすぎない`,
+          `どころではない`,
+          `にほかならない`
+        ],
+        answer: 3,
+        explanation: `「〜にほかならない」は「まさに〜そのものである」と筆者の<ruby>主張<rt>しゅちょう</rt></ruby>を強く<ruby>断定<rt>だんてい</rt></ruby>する表現。直前の「単なる〜のみならず」とよく呼応する。`
+      },
+      {
+        id: 22,
+        section: `p9`,
+        sectionLabel: `問題9`,
+        choices: [
+          `わけにはいかない`,
+          `のではないだろうか`,
+          `ものだろうか`,
+          `おそれがある`
+        ],
+        answer: 1,
+        explanation: `「〜のではないだろうか」は、自分の考えを<ruby>穏<rt>おだ</rt></ruby>やかに示して読者の<ruby>共感<rt>きょうかん</rt></ruby>や<ruby>同意<rt>どうい</rt></ruby>を求める文末表現。`
+      }
+    ];
+
+    const P9_SEGMENTS = [
+      `インターネットで<ruby>本<rt>ほん</rt></ruby>を<ruby>買<rt>か</rt></ruby>う人が<ruby>増<rt>ふ</rt></ruby>えた<ruby>今<rt>いま</rt></ruby>、街の小さな<ruby>本屋<rt>ほんや</rt></ruby>は<ruby>減<rt>へ</rt></ruby>り`,
+      { qId: 18 },
+      `。<ruby>欲<rt>ほ</rt></ruby>しい<ruby>本<rt>ほん</rt></ruby>が<ruby>決<rt>き</rt></ruby>まっているとき、ネット<ruby>通販<rt>つうはん</rt></ruby>は<ruby>確<rt>たし</rt></ruby>かに<ruby>便利<rt>べんり</rt></ruby>だ。`,
+      { qId: 19 },
+      `、<ruby>目的<rt>もくてき</rt></ruby>の<ruby>本<rt>ほん</rt></ruby>を<ruby>探<rt>さが</rt></ruby>しているうちに、まったく<ruby>知<rt>し</rt></ruby>らなかった<ruby>一冊<rt>いっさつ</rt></ruby>に<ruby>思<rt>おも</rt></ruby>わず<ruby>目<rt>め</rt></ruby>を<ruby>引<rt>ひ</rt></ruby>かれる<ruby>経験<rt>けいけん</rt></ruby>は、やはり<ruby>実際<rt>じっさい</rt></ruby>の<ruby>本屋<rt>ほんや</rt></ruby>ならではの<ruby>魅力<rt>みりょく</rt></ruby>だろう。<br><ruby>棚<rt>たな</rt></ruby>に<ruby>並<rt>なら</rt></ruby>ぶ<ruby>本<rt>ほん</rt></ruby>の<ruby>並<rt>なら</rt></ruby>べ<ruby>方<rt>かた</rt></ruby>や、<ruby>店員<rt>てんいん</rt></ruby>が<ruby>書<rt>か</rt></ruby>いた<ruby>手書<rt>てが</rt></ruby>きのポップには、その<ruby>店<rt>みせ</rt></ruby>ならではの<ruby>工夫<rt>くふう</rt></ruby>が<ruby>込<rt>こ</rt></ruby>められている。<ruby>本屋<rt>ほんや</rt></ruby>を<ruby>訪<rt>おとず</rt></ruby>れることは、<ruby>単<rt>たん</rt></ruby>に<ruby>商品<rt>しょうひん</rt></ruby>を<ruby>買<rt>か</rt></ruby>う`,
+      { qId: 20 },
+      `<ruby>自分<rt>じぶん</rt></ruby>の<ruby>興味<rt>きょうみ</rt></ruby>を<ruby>広<rt>ひろ</rt></ruby>げてくれる「<ruby>偶然<rt>ぐうぜん</rt></ruby>の<ruby>出会<rt>であ</rt></ruby>い」を<ruby>楽<rt>たの</rt></ruby>しむこと`,
+      { qId: 21 },
+      `。<br><ruby>効率<rt>こうりつ</rt></ruby>や<ruby>速<rt>はや</rt></ruby>さばかりが<ruby>求<rt>もと</rt></ruby>められる<ruby>時代<rt>じだい</rt></ruby>だからこそ、あえて<ruby>近所<rt>きんじょ</rt></ruby>の<ruby>本屋<rt>ほんや</rt></ruby>に<ruby>足<rt>あし</rt></ruby>を<ruby>運<rt>はこ</rt></ruby>び、<ruby>背表紙<rt>せびょうし</rt></ruby>を<ruby>眺<rt>なが</rt></ruby>めながらゆっくり<ruby>時間<rt>じかん</rt></ruby>を<ruby>過<rt>す</rt></ruby>ごしてみるのもよい`,
+      { qId: 22 },
+      `。`
+    ];
+
+    let appState = {
+      currentIndex: 0,
+      answers: {},       // { [qId]: choiceIndex (0..3) }
+      p8Slots: {},       // { [qId]: [choiceIndex|null, choiceIndex|null, choiceIndex|null, choiceIndex|null] }
+      remainingSec: TOTAL_SECONDS,
+      timerRunning: true,
+      isSubmitted: false,
+      reviewFilter: `all`
+    };
+
+    let timerInterval = null;
+    let submitArmed = false;
+
+    function saveState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        window.notebookAppApi.setAppState(appState).catch(() => {});
+      }
+    }
+
+    function formatTime(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      return `${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
+    }
+
+    function updateTimerDisplay() {
+      const el = document.getElementById('timer-display');
+      if (!el) return;
+      el.textContent = formatTime(appState.remainingSec);
+      el.classList.remove('is-warning', 'is-expired');
+      if (appState.remainingSec <= 0) {
+        el.classList.add('is-expired');
+      } else if (appState.remainingSec <= 180) {
+        el.classList.add('is-warning');
+      }
+      const pauseIcon = document.getElementById('timer-icon-pause');
+      const playIcon = document.getElementById('timer-icon-play');
+      if (pauseIcon && playIcon) {
+        if (appState.timerRunning && !appState.isSubmitted) {
+          pauseIcon.classList.remove('hidden');
+          playIcon.classList.add('hidden');
+        } else {
+          pauseIcon.classList.add('hidden');
+          playIcon.classList.remove('hidden');
+        }
+      }
+    }
+
+    function startTimerLoop() {
+      if (timerInterval) clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        if (appState.isSubmitted || !appState.timerRunning) return;
+        if (appState.remainingSec > 0) {
+          appState.remainingSec -= 1;
+          updateTimerDisplay();
+          if (appState.remainingSec % 5 === 0 || appState.remainingSec === 0) {
+            saveState();
+          }
+        } else {
+          appState.timerRunning = false;
+          updateTimerDisplay();
+        }
+      }, 1000);
+    }
+
+    function toggleTimer() {
+      if (appState.isSubmitted) return;
+      if (appState.remainingSec <= 0) return;
+      appState.timerRunning = !appState.timerRunning;
+      updateTimerDisplay();
+      saveState();
+    }
+
+    function resetTimer() {
+      if (appState.isSubmitted) return;
+      appState.remainingSec = TOTAL_SECONDS;
+      appState.timerRunning = true;
+      updateTimerDisplay();
+      saveState();
+    }
+
+    function getAnsweredCount(section) {
+      return QUESTIONS.filter((q) => (!section || q.section === section) && appState.answers[q.id] !== undefined).length;
+    }
+
+    function getP8Slots(qId) {
+      if (!Array.isArray(appState.p8Slots[qId])) {
+        appState.p8Slots[qId] = [null, null, null, null];
+      }
+      return appState.p8Slots[qId];
+    }
+
+    function updateNavStrip() {
+      const currentQ = QUESTIONS[appState.currentIndex];
+      if (!currentQ) return;
+
+      const tabs = [`p7`, `p8`, `p9`];
+      const totals = { p7: 12, p8: 5, p9: 5 };
+      tabs.forEach((sec) => {
+        const tabEl = document.getElementById(`tab-${sec}`);
+        const countEl = document.getElementById(`count-${sec}`);
+        if (tabEl) {
+          tabEl.classList.toggle('is-active', currentQ.section === sec);
+        }
+        if (countEl) {
+          countEl.textContent = `${getAnsweredCount(sec)}/${totals[sec]}`;
+        }
+      });
+
+      const dotsEl = document.getElementById('q-dots');
+      if (dotsEl) {
+        const sectionQuestions = QUESTIONS.filter((q) => q.section === currentQ.section);
+        dotsEl.innerHTML = sectionQuestions.map((q) => {
+          const idx = QUESTIONS.findIndex((item) => item.id === q.id);
+          const isCurrent = idx === appState.currentIndex;
+          const isAnswered = appState.answers[q.id] !== undefined;
+          const cls = `q-dot${isAnswered ? ' is-answered' : ''}${isCurrent ? ' is-current' : ''}`;
+          return `<button class="${cls}" type="button" onclick="goToIndex(${idx})">${q.id}</button>`;
+        }).join('');
+      }
+
+      const submitBtn = document.getElementById('submit-btn');
+      if (submitBtn) {
+        submitBtn.textContent = `採点する（${getAnsweredCount()} / ${QUESTIONS.length}）`;
+      }
+    }
+
+    function renderP9Passage() {
+      const box = document.getElementById('p9-passage-box');
+      const textEl = document.getElementById('p9-passage-text');
+      const currentQ = QUESTIONS[appState.currentIndex];
+      if (!box || !textEl || !currentQ) return;
+
+      if (currentQ.section !== `p9`) {
+        box.classList.add('hidden');
+        return;
+      }
+      box.classList.remove('hidden');
+
+      textEl.innerHTML = P9_SEGMENTS.map((seg) => {
+        if (typeof seg === 'string') return seg;
+        const q = QUESTIONS.find((item) => item.id === seg.qId);
+        if (!q) return '';
+        const idx = QUESTIONS.findIndex((item) => item.id === seg.qId);
+        const ans = appState.answers[seg.qId];
+        const isActive = idx === appState.currentIndex;
+        const isFilled = ans !== undefined;
+        const label = isFilled ? q.choices[ans] : `${seg.qId}`;
+        const cls = `passage-blank${isFilled ? ' is-filled' : ''}${isActive ? ' is-active' : ''}`;
+        return `<button class="${cls}" type="button" onclick="goToIndex(${idx})">${label}</button>`;
+      }).join('');
+    }
+
+    function renderQuestion() {
+      const q = QUESTIONS[appState.currentIndex];
+      if (!q) return;
+
+      updateNavStrip();
+      renderP9Passage();
+
+      const labelEl = document.getElementById('q-label');
+      const statusEl = document.getElementById('q-status-tag');
+      const clearBtn = document.getElementById('p8-clear-btn');
+      const stemEl = document.getElementById('q-stem');
+      const choicesEl = document.getElementById('choices-list');
+
+      if (labelEl) {
+        labelEl.textContent = `${q.sectionLabel}${q.section === 'p8' ? ' ★' : ''} ・ 問${q.id} / ${QUESTIONS.length}`;
+      }
+
+      const isAnswered = appState.answers[q.id] !== undefined;
+      if (statusEl) {
+        statusEl.classList.toggle('hidden', !isAnswered);
+      }
+
+      if (q.section === `p7`) {
+        if (clearBtn) clearBtn.classList.add('hidden');
+        if (stemEl) {
+          const ans = appState.answers[q.id];
+          const blankHtml = ans !== undefined
+            ? `<span class="inline-blank">${q.choices[ans]}</span>`
+            : `<span class="inline-blank is-empty">　　　</span>`;
+          stemEl.innerHTML = `${q.before}${blankHtml}${q.after}`;
+        }
+        if (choicesEl) {
+          choicesEl.innerHTML = q.choices.map((choice, cIdx) => {
+            const selected = appState.answers[q.id] === cIdx;
+            return `<button class="choice-btn${selected ? ' is-selected' : ''}" type="button" role="radio" aria-checked="${selected}" onclick="selectChoice(${q.id}, ${cIdx})">
+              <span class="choice-num">${cIdx + 1}</span>
+              <span class="choice-text">${choice}</span>
+            </button>`;
+          }).join('');
+        }
+      } else if (q.section === `p8`) {
+        const slots = getP8Slots(q.id);
+        const hasAny = slots.some((v) => v !== null);
+        if (clearBtn) clearBtn.classList.toggle('hidden', !hasAny);
+
+        if (stemEl) {
+          const slotsHtml = slots.map((choiceIdx, slotPos) => {
+            const isStar = slotPos === 2;
+            const isFilled = choiceIdx !== null;
+            const cls = `p8-slot${isStar ? ' is-star' : ''}${isFilled ? ' is-filled' : ''}`;
+            const starMark = isStar ? `<span class="slot-star-mark">★</span>` : '';
+            const content = isFilled ? `${starMark}${q.choices[choiceIdx]}` : (isStar ? `★` : `＿＿`);
+            return `<button class="${cls}" type="button" onclick="removeP8Slot(${q.id}, ${slotPos})" aria-label="スロット${slotPos + 1}${isStar ? '（★）' : ''}">${content}</button>`;
+          }).join('');
+          stemEl.innerHTML = `${q.before}<span class="p8-slots-wrap">${slotsHtml}</span>${q.after}`;
+        }
+
+        if (choicesEl) {
+          choicesEl.innerHTML = q.choices.map((choice, cIdx) => {
+            const placedPos = slots.indexOf(cIdx);
+            const isPlaced = placedPos !== -1;
+            const slotName = placedPos === 2 ? `★` : `${placedPos + 1}`;
+            return `<button class="choice-btn${isPlaced ? ' is-placed' : ''}" type="button" onclick="toggleP8Choice(${q.id}, ${cIdx})">
+              <span class="choice-num">${cIdx + 1}</span>
+              <span class="choice-text">${choice}</span>
+              ${isPlaced ? `<span class="choice-placed-badge">${slotName}</span>` : ''}
+            </button>`;
+          }).join('');
+        }
+      } else if (q.section === `p9`) {
+        if (clearBtn) clearBtn.classList.add('hidden');
+        if (stemEl) {
+          stemEl.innerHTML = `文章中の <strong>[ ${q.id} ]</strong> に入る最もよいものを1つ選んでください。`;
+        }
+        if (choicesEl) {
+          choicesEl.innerHTML = q.choices.map((choice, cIdx) => {
+            const selected = appState.answers[q.id] === cIdx;
+            return `<button class="choice-btn${selected ? ' is-selected' : ''}" type="button" role="radio" aria-checked="${selected}" onclick="selectChoice(${q.id}, ${cIdx})">
+              <span class="choice-num">${cIdx + 1}</span>
+              <span class="choice-text">${choice}</span>
+            </button>`;
+          }).join('');
+        }
+      }
+
+      const prevBtn = document.getElementById('prev-btn');
+      const nextBtn = document.getElementById('next-btn');
+      if (prevBtn) prevBtn.disabled = appState.currentIndex === 0;
+      if (nextBtn) nextBtn.disabled = appState.currentIndex === QUESTIONS.length - 1;
+    }
+
+    function selectChoice(qId, choiceIdx) {
+      appState.answers[qId] = choiceIdx;
+      cancelSubmit();
+      renderQuestion();
+      saveState();
+    }
+
+    function syncP8Answer(qId) {
+      const slots = getP8Slots(qId);
+      if (slots[2] !== null) {
+        appState.answers[qId] = slots[2];
+      } else {
+        delete appState.answers[qId];
+      }
+    }
+
+    function toggleP8Choice(qId, choiceIdx) {
+      const slots = getP8Slots(qId);
+      const existingPos = slots.indexOf(choiceIdx);
+      if (existingPos !== -1) {
+        slots[existingPos] = null;
+      } else {
+        const emptyPos = slots.indexOf(null);
+        if (emptyPos !== -1) {
+          slots[emptyPos] = choiceIdx;
+        }
+      }
+      syncP8Answer(qId);
+      cancelSubmit();
+      renderQuestion();
+      saveState();
+    }
+
+    function removeP8Slot(qId, slotPos) {
+      const slots = getP8Slots(qId);
+      if (slots[slotPos] === null) return;
+      slots[slotPos] = null;
+      syncP8Answer(qId);
+      cancelSubmit();
+      renderQuestion();
+      saveState();
+    }
+
+    function clearP8Slots() {
+      const q = QUESTIONS[appState.currentIndex];
+      if (!q || q.section !== `p8`) return;
+      appState.p8Slots[q.id] = [null, null, null, null];
+      delete appState.answers[q.id];
+      cancelSubmit();
+      renderQuestion();
+      saveState();
+    }
+
+    function goToIndex(idx) {
+      if (idx < 0 || idx >= QUESTIONS.length) return;
+      appState.currentIndex = idx;
+      cancelSubmit();
+      renderQuestion();
+      saveState();
+    }
+
+    function jumpToSection(sec) {
+      const idx = QUESTIONS.findIndex((q) => q.section === sec);
+      if (idx !== -1) goToIndex(idx);
+    }
+
+    function prevQuestion() {
+      if (appState.currentIndex > 0) goToIndex(appState.currentIndex - 1);
+    }
+
+    function nextQuestion() {
+      if (appState.currentIndex < QUESTIONS.length - 1) goToIndex(appState.currentIndex + 1);
+    }
+
+    function requestSubmit() {
+      const answered = getAnsweredCount();
+      if (answered < QUESTIONS.length && !submitArmed) {
+        const confirmBox = document.getElementById('submit-confirm');
+        const confirmText = document.getElementById('submit-confirm-text');
+        if (confirmBox && confirmText) {
+          confirmText.textContent = `未回答が ${QUESTIONS.length - answered} 問あります。このまま採点しますか？`;
+          confirmBox.classList.remove('hidden');
+          submitArmed = true;
+          return;
+        }
+      }
+      confirmSubmit();
+    }
+
+    function cancelSubmit() {
+      submitArmed = false;
+      const confirmBox = document.getElementById('submit-confirm');
+      if (confirmBox) confirmBox.classList.add('hidden');
+    }
+
+    function confirmSubmit() {
+      cancelSubmit();
+      appState.isSubmitted = true;
+      appState.timerRunning = false;
+      updateTimerDisplay();
+      renderResults();
+      saveState();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function setReviewFilter(filter) {
+      appState.reviewFilter = filter;
+      renderResults();
+      saveState();
+    }
+
+    function renderResults() {
+      const quizView = document.getElementById('quiz-view');
+      const resultView = document.getElementById('result-view');
+      if (quizView) quizView.classList.add('hidden');
+      if (resultView) resultView.classList.remove('hidden');
+
+      let totalCorrect = 0;
+      const secCorrect = { p7: 0, p8: 0, p9: 0 };
+
+      QUESTIONS.forEach((q) => {
+        const isCorrect = appState.answers[q.id] === q.answer;
+        if (isCorrect) {
+          totalCorrect += 1;
+          secCorrect[q.section] += 1;
+        }
+      });
+
+      const wrongCount = QUESTIONS.length - totalCorrect;
+      const pct = Math.round((totalCorrect / QUESTIONS.length) * 100);
+      const elapsed = TOTAL_SECONDS - appState.remainingSec;
+
+      const scoreBig = document.getElementById('score-big');
+      const elapsedEl = document.getElementById('elapsed-time');
+      const resP7 = document.getElementById('res-p7');
+      const resP8 = document.getElementById('res-p8');
+      const resP9 = document.getElementById('res-p9');
+
+      if (scoreBig) scoreBig.textContent = `${totalCorrect} / ${QUESTIONS.length}問（${pct}%）`;
+      if (elapsedEl) elapsedEl.textContent = formatTime(elapsed);
+      if (resP7) resP7.textContent = `${secCorrect.p7} / 12`;
+      if (resP8) resP8.textContent = `${secCorrect.p8} / 5`;
+      if (resP9) resP9.textContent = `${secCorrect.p9} / 5`;
+
+      const filterAll = document.getElementById('filter-all');
+      const filterWrong = document.getElementById('filter-wrong');
+      if (filterAll) {
+        filterAll.textContent = `すべて (${QUESTIONS.length})`;
+        filterAll.classList.toggle('is-active', appState.reviewFilter === 'all');
+      }
+      if (filterWrong) {
+        filterWrong.textContent = `まちがいのみ (${wrongCount})`;
+        filterWrong.classList.toggle('is-active', appState.reviewFilter === 'wrong');
+      }
+
+      const p9Ref = document.getElementById('review-p9-passage');
+      if (p9Ref) {
+        p9Ref.innerHTML = P9_SEGMENTS.map((seg) => {
+          if (typeof seg === 'string') return seg;
+          const q = QUESTIONS.find((item) => item.id === seg.qId);
+          if (!q) return '';
+          return `<span class="inline-blank">${q.id}. ${q.choices[q.answer]}</span>`;
+        }).join('');
+      }
+
+      const listEl = document.getElementById('review-list');
+      if (!listEl) return;
+
+      const items = QUESTIONS.filter((q) => {
+        if (appState.reviewFilter === 'wrong') {
+          return appState.answers[q.id] !== q.answer;
+        }
+        return true;
+      });
+
+      if (items.length === 0) {
+        listEl.innerHTML = `<div class="panel"><p style="margin: 0; color: var(--secondary); font-weight: 500;">全問正解です。まちがえた問題はありません。</p></div>`;
+        return;
+      }
+
+      listEl.innerHTML = items.map((q) => {
+        const myAns = appState.answers[q.id];
+        const isCorrect = myAns === q.answer;
+        const myLabel = myAns !== undefined ? `${myAns + 1}. ${q.choices[myAns]}` : `未回答`;
+        const correctLabel = `${q.answer + 1}. ${q.choices[q.answer]}`;
+
+        let sentenceHtml = '';
+        if (q.section === `p7`) {
+          sentenceHtml = `${q.before}<span class="inline-blank">${q.choices[q.answer]}</span>${q.after}`;
+        } else if (q.section === `p8`) {
+          const orderedHtml = q.correctOrder.map((cIdx, pos) => {
+            const isStar = pos === 2;
+            return `<span class="inline-blank${isStar ? '' : ' is-empty'}" style="min-width: auto; margin: 0 0.15rem;">${isStar ? '★ ' : ''}${q.choices[cIdx]}</span>`;
+          }).join('');
+          sentenceHtml = `${q.before}${orderedHtml}${q.after}`;
+        } else {
+          sentenceHtml = `問題9 空欄 <strong>[ ${q.id} ]</strong>`;
+        }
+
+        let p8UserOrderNote = '';
+        if (q.section === `p8` && Array.isArray(appState.p8Slots[q.id])) {
+          const slots = appState.p8Slots[q.id];
+          const userSeq = slots.map((cIdx, pos) => {
+            const prefix = pos === 2 ? '★' : `${pos + 1}`;
+            return cIdx !== null ? `[${prefix}:${q.choices[cIdx]}]` : `[${prefix}:＿]`;
+          }).join(' ');
+          p8UserOrderNote = `<div style="width: 100%; font-size: 0.875rem; color: var(--on-surface-variant);">あなたの並べ替え：${userSeq}</div>`;
+        }
+
+        return `<article class="review-card ${isCorrect ? 'is-correct' : 'is-wrong'}">
+          <div class="q-header">
+            <div class="q-meta">
+              <span class="q-label">${q.sectionLabel}${q.section === 'p8' ? ' ★' : ''} ・ 問${q.id}</span>
+              <span class="${isCorrect ? 'tag-sage' : 'tag-error'}">${isCorrect ? '正解' : '不正解'}</span>
+            </div>
+          </div>
+          <p class="q-stem" style="margin-bottom: var(--space-sm); font-size: 1rem;">${sentenceHtml}</p>
+          <div class="review-answers">
+            <div>あなた：<span class="ans-mine ${isCorrect ? 'is-ok' : 'is-ng'}">${myLabel}</span></div>
+            <div>正解：<span class="ans-correct">${correctLabel}</span></div>
+            ${p8UserOrderNote}
+          </div>
+          <p class="review-exp">${q.explanation}</p>
+        </article>`;
+      }).join('');
+    }
+
+    function resetMock(btn) {
+      if (btn && btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = '本当にリセットする';
+        setTimeout(() => {
+          if (btn && btn.dataset.armed === 'true') {
+            btn.dataset.armed = 'false';
+            btn.textContent = 'もう一度解く';
+          }
+        }, 3500);
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = 'false';
+        btn.textContent = 'もう一度解く';
+      }
+
+      appState = {
+        currentIndex: 0,
+        answers: {},
+        p8Slots: {},
+        remainingSec: TOTAL_SECONDS,
+        timerRunning: true,
+        isSubmitted: false,
+        reviewFilter: `all`
+      };
+
+      const quizView = document.getElementById('quiz-view');
+      const resultView = document.getElementById('result-view');
+      if (resultView) resultView.classList.add('hidden');
+      if (quizView) quizView.classList.remove('hidden');
+
+      updateTimerDisplay();
+      renderQuestion();
+      saveState();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            appState = {
+              currentIndex: typeof saved.currentIndex === 'number' ? saved.currentIndex : 0,
+              answers: saved.answers && typeof saved.answers === 'object' ? saved.answers : {},
+              p8Slots: saved.p8Slots && typeof saved.p8Slots === 'object' ? saved.p8Slots : {},
+              remainingSec: typeof saved.remainingSec === 'number' ? saved.remainingSec : TOTAL_SECONDS,
+              timerRunning: typeof saved.timerRunning === 'boolean' ? saved.timerRunning : true,
+              isSubmitted: Boolean(saved.isSubmitted),
+              reviewFilter: saved.reviewFilter === 'wrong' ? 'wrong' : 'all'
+            };
+          }
+        }
+      } catch (e) {
+        // Fallback to fresh state
+      }
+
+      updateTimerDisplay();
+      startTimerLoop();
+
+      if (appState.isSubmitted) {
+        renderResults();
+      } else {
+        renderQuestion();
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>
