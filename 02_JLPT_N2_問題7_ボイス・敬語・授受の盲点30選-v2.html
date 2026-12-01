@@ -1,0 +1,1137 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>02｜N2 問題7：ボイス・敬語・授受の盲点30選</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f5f4ef;
+      --card-bg: #ffffff;
+      --ink: #1e2022;
+      --ink-sub: #5c6166;
+      --border: #dcd8ce;
+      --accent: #1b4d3e;
+      --accent-light: #e8f1ee;
+      --ok: #1b7a43;
+      --ok-bg: #e7f6ed;
+      --ok-border: #1b7a43;
+      --ng: #c43225;
+      --ng-bg: #fdeceb;
+      --ng-border: #c43225;
+      --star: #b87400;
+      --star-bg: #fff5e0;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100dvh;
+      overflow: hidden;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
+      overscroll-behavior-x: none;
+    }
+
+    /* Ruby (Furigana) - compact so 1-screen fits cleanly */
+    ruby {
+      ruby-align: center;
+    }
+    rt {
+      font-size: 0.55em;
+      font-weight: 500;
+      color: #4f565c;
+      letter-spacing: 0;
+      user-select: none;
+    }
+    body.no-ruby rt {
+      display: none;
+    }
+
+    /* 1-Screen Container */
+    .app {
+      display: flex;
+      flex-direction: column;
+      height: 100dvh;
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 8px 12px 10px;
+      gap: 7px;
+    }
+
+    /* Compact 1-Row Top Bar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      min-height: 34px;
+      flex-shrink: 0;
+    }
+
+    .title-group {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+    }
+
+    .badge-level {
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 5px;
+      flex-shrink: 0;
+    }
+
+    .progress-text {
+      font-size: 0.85rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .mini-btn {
+      height: 30px;
+      padding: 0 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--card-bg);
+      color: var(--ink);
+      font-size: 0.74rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+    }
+    .mini-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .mini-btn.review-filter-active {
+      background: var(--star);
+      color: #fff;
+      border-color: var(--star);
+    }
+
+    /* Progress Bar */
+    .progress-bar {
+      height: 3px;
+      background: #e2dfd7;
+      border-radius: 99px;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      transition: width 0.2s ease;
+    }
+
+    /* Main Flashcard (Swipeable Stage) */
+    .card {
+      flex: 1;
+      min-height: 0;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+      overflow: hidden;
+      touch-action: pan-y;
+      transition: transform 0.16s ease, opacity 0.16s ease;
+    }
+
+    .card.slide-left {
+      transform: translateX(-14px);
+      opacity: 0.6;
+    }
+    .card.slide-right {
+      transform: translateX(14px);
+      opacity: 0.6;
+    }
+
+    /* Card Top Row: Tag + Single Review Toggle */
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-light);
+      padding: 3px 8px;
+      border-radius: 5px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .review-toggle-btn {
+      height: 30px;
+      padding: 0 10px;
+      border-radius: 99px;
+      border: 1px solid var(--border);
+      background: #faf9f6;
+      color: var(--ink-sub);
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+      transition: all 0.12s ease;
+    }
+    .review-toggle-btn.is-flagged {
+      background: var(--star-bg);
+      border-color: var(--star);
+      color: var(--star);
+    }
+
+    /* Card Body: Question + 2 Choices + Inline Explanation */
+    .card-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 10px;
+      min-height: 0;
+    }
+
+    .question-sentence {
+      font-size: clamp(1.04rem, 4.1vw, 1.2rem);
+      font-weight: 500;
+      line-height: 1.9;
+      margin: 0;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+
+    .blank-slot {
+      display: inline-block;
+      min-width: 4.2em;
+      text-align: center;
+      border-bottom: 2.5px solid var(--accent);
+      color: var(--accent);
+      font-weight: 700;
+      padding: 0 4px;
+      margin: 0 2px;
+      transition: all 0.15s ease;
+    }
+    .blank-slot.filled-ok {
+      border-bottom-color: var(--ok);
+      color: var(--ok);
+      background: var(--ok-bg);
+      border-radius: 4px;
+    }
+    .blank-slot.filled-ng {
+      border-bottom-color: var(--ng);
+      color: var(--ng);
+      background: var(--ng-bg);
+      border-radius: 4px;
+    }
+
+    /* 2-Choice Buttons (Always visible; turn Green/Red on tap) */
+    .choices-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .choice-btn {
+      width: 100%;
+      min-height: 46px;
+      padding: 7px 12px;
+      border-radius: 10px;
+      border: 2px solid var(--border);
+      background: #faf9f6;
+      color: var(--ink);
+      font-size: 0.98rem;
+      font-weight: 700;
+      line-height: 1.7;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      transition: border-color 0.12s ease, background-color 0.12s ease, transform 0.08s ease;
+    }
+    .choice-btn:active {
+      transform: scale(0.99);
+    }
+
+    .choice-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .choice-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #e5e2d9;
+      color: var(--ink);
+      font-size: 0.74rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .choice-mark {
+      font-size: 0.85rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    /* Visual Result States on Choice Buttons */
+    .choice-btn.state-correct {
+      border-color: var(--ok-border);
+      background: var(--ok-bg);
+      color: var(--ok);
+    }
+    .choice-btn.state-correct .choice-badge {
+      background: var(--ok);
+      color: #fff;
+    }
+
+    .choice-btn.state-wrong {
+      border-color: var(--ng-border);
+      background: var(--ng-bg);
+      color: var(--ng);
+    }
+    .choice-btn.state-wrong .choice-badge {
+      background: var(--ng);
+      color: #fff;
+    }
+
+    .choice-btn.state-dimmed {
+      opacity: 0.55;
+    }
+
+    /* Inline Explanation Panel (Reveals smoothly after selection) */
+    .explain-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding-top: 4px;
+      animation: fadeIn 0.16s ease;
+    }
+
+    .explain-panel.hidden {
+      display: none;
+    }
+
+    .rule-line {
+      background: #f3f2ed;
+      border-left: 3px solid var(--accent);
+      padding: 5px 9px;
+      border-radius: 0 6px 6px 0;
+      font-size: 0.81rem;
+      line-height: 1.7;
+    }
+    .rule-label {
+      font-weight: 700;
+      color: var(--accent);
+      margin-right: 4px;
+    }
+
+    .memo-line {
+      background: #fffdf6;
+      border: 1px solid #e6dec8;
+      padding: 5px 9px;
+      border-radius: 6px;
+      font-size: 0.81rem;
+      line-height: 1.7;
+    }
+    .memo-label {
+      font-weight: 700;
+      color: #8a5a00;
+      margin-right: 4px;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(3px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Subtle Bottom Navigation (Backup for Flick) */
+    .bottom-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 34px;
+      padding: 0 4px;
+      flex-shrink: 0;
+      font-size: 0.78rem;
+      color: var(--ink-sub);
+    }
+
+    .nav-link {
+      background: none;
+      border: none;
+      color: var(--ink);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 6px 10px;
+      cursor: pointer;
+      border-radius: 6px;
+    }
+    .nav-link:active {
+      background: #e5e2d9;
+    }
+
+    .swipe-hint {
+      font-size: 0.73rem;
+      color: var(--ink-sub);
+    }
+
+    /* Empty State */
+    .empty-view {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 12px;
+      padding: 16px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <!-- Compact 1-Row Top Bar -->
+    <header class="topbar">
+      <div class="title-group">
+        <span class="badge-level">02｜<ruby>盲点<rt>もうてん</rt></ruby>30</span>
+        <span class="progress-text" id="progress-label">1 / 30</span>
+      </div>
+      <div class="top-actions">
+        <button type="button" class="mini-btn" id="btn-filter-review" onclick="toggleReviewFilter()">
+          ★<ruby>要復習<rt>ようふくしゅう</rt></ruby>(0)
+        </button>
+        <button type="button" class="mini-btn active" id="btn-ruby" onclick="toggleRuby()">
+          ふりがな
+        </button>
+        <button type="button" class="mini-btn" onclick="shuffleCards()" title="シャッフル">
+          ⇄
+        </button>
+      </div>
+    </header>
+
+    <div class="progress-bar">
+      <div class="progress-fill" id="progress-fill"></div>
+    </div>
+
+    <!-- Main Swipeable Card -->
+    <main class="card" id="card-container"></main>
+
+    <!-- Subtle Thumb-Zone Footer -->
+    <footer class="bottom-nav">
+      <button type="button" class="nav-link" onclick="prevCard()">‹ <ruby>前<rt>まえ</rt></ruby>へ</button>
+      <span class="swipe-hint"><ruby>左右<rt>さゆう</rt></ruby>フリックで<ruby>移動<rt>いどう</rt></ruby></span>
+      <button type="button" class="nav-link" onclick="nextCard()"><ruby>次<rt>つぎ</rt></ruby>へ ›</button>
+    </footer>
+  </div>
+
+  <script>
+    // 02｜N2 問題7：ボイス・敬語・授受の盲点30選（語彙レベル調整済・全漢字ふりがな付）
+    const CARDS = [
+      {
+            "id": "n2_b01",
+            "tag": "受身・間接受身（迷惑）",
+            "before": "<ruby>朝<rt>あさ</rt></ruby>の<ruby>満員<rt>まんいん</rt></ruby><ruby>電車<rt>でんしゃ</rt></ruby>で、<ruby>隣<rt>となり</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>に<ruby>足<rt>あし</rt></ruby>を",
+            "after": "。",
+            "choices": [
+                  "<ruby>踏<rt>ふ</rt></ruby>まれた",
+                  "<ruby>踏<rt>ふ</rt></ruby>ませた"
+            ],
+            "answer": 0,
+            "rule": "<ruby>被害<rt>ひがい</rt></ruby>を<ruby>受<rt>う</rt></ruby>けた<ruby>側<rt>がわ</rt></ruby>が<ruby>主語<rt>しゅご</rt></ruby> → <ruby>受身形<rt>うけみけい</rt></ruby>（〜れる/られる）",
+            "memo": "<ruby>自分<rt>じぶん</rt></ruby>の<ruby>体<rt>からだ</rt></ruby>や<ruby>持<rt>も</rt></ruby>ち<ruby>物<rt>もの</rt></ruby>に<ruby>迷惑<rt>めいわく</rt></ruby>なことをされたときは<ruby>受身<rt>うけみ</rt></ruby>を<ruby>使<rt>つか</rt></ruby>う。"
+      },
+      {
+            "id": "n2_b02",
+            "tag": "受身・無生物主語",
+            "before": "<ruby>来月<rt>らいげつ</rt></ruby>、<ruby>駅前<rt>えきまえ</rt></ruby>に<ruby>新<rt>あたら</rt></ruby>しい<ruby>図書館<rt>としょかん</rt></ruby>が",
+            "after": "。",
+            "choices": [
+                  "<ruby>建<rt>た</rt></ruby>てられる",
+                  "<ruby>建<rt>た</rt></ruby>てる"
+            ],
+            "answer": 0,
+            "rule": "<ruby>モノ<rt>もの</rt></ruby>や<ruby>建物<rt>たてもの</rt></ruby> ＋ が ＋ <ruby>受身形<rt>うけみけい</rt></ruby>",
+            "memo": "<ruby>建物<rt>たてもの</rt></ruby>やイベントが<ruby>主語<rt>しゅご</rt></ruby>で「が」がつくときは<ruby>受身<rt>うけみ</rt></ruby>（<ruby>建設<rt>けんせつ</rt></ruby>・<ruby>開催<rt>かいさい</rt></ruby>される）。"
+      },
+      {
+            "id": "n2_b03",
+            "tag": "受身・長文修飾の主体",
+            "before": "<ruby>会議<rt>かいぎ</rt></ruby>で<ruby>課長<rt>かちょう</rt></ruby>に<ruby>指摘<rt>してき</rt></ruby>",
+            "after": "<ruby>点<rt>てん</rt></ruby>をすぐに<ruby>修正<rt>しゅうせい</rt></ruby>した。",
+            "choices": [
+                  "された",
+                  "した"
+            ],
+            "answer": 0,
+            "rule": "（<ruby>私<rt>わたし</rt></ruby>が）<ruby>課長<rt>かちょう</rt></ruby>に ＋ <ruby>指摘<rt>してき</rt></ruby>された ＋ <ruby>名詞<rt>めいし</rt></ruby>",
+            "memo": "<ruby>修正<rt>しゅうせい</rt></ruby>したのは「<ruby>私<rt>わたし</rt></ruby>」。<ruby>相手<rt>あいて</rt></ruby>に「に」がついているので<ruby>受身<rt>うけみ</rt></ruby>を<ruby>選<rt>えら</rt></ruby>ぶ。"
+      },
+      {
+            "id": "n2_b04",
+            "tag": "使役・許可の使役",
+            "before": "<ruby>体調<rt>たいちょう</rt></ruby>が<ruby>悪<rt>わる</rt></ruby>かったので、<ruby>上司<rt>じょうし</rt></ruby>に<ruby>頼<rt>たの</rt></ruby>んで<ruby>早退<rt>そうたい</rt></ruby>",
+            "after": "。",
+            "choices": [
+                  "させてもらった",
+                  "された"
+            ],
+            "answer": 0,
+            "rule": "<ruby>使役<rt>しえき</rt></ruby>（させて）＋ もらう（<ruby>許可<rt>きょか</rt></ruby>を<ruby>得<rt>え</rt></ruby>てする）",
+            "memo": "<ruby>自分<rt>じぶん</rt></ruby>の<ruby>希望<rt>きぼう</rt></ruby>で<ruby>許可<rt>きょか</rt></ruby>をもらうときは「〜させてもらう」。「された」は<ruby>強制<rt>きょうせい</rt></ruby>・<ruby>迷惑<rt>めいわく</rt></ruby>。"
+      },
+      {
+            "id": "n2_b05",
+            "tag": "使役・責任の使役",
+            "before": "<ruby>不注意<rt>ふちゅうい</rt></ruby>で<ruby>大切<rt>たいせつ</rt></ruby>な<ruby>書類<rt>しょるい</rt></ruby>を<ruby>濡<rt>ぬ</rt></ruby>らしてしまい、<ruby>先輩<rt>せんぱい</rt></ruby>に<ruby>迷惑<rt>めいわく</rt></ruby>を",
+            "after": "。",
+            "choices": [
+                  "かけてしまった",
+                  "かけられてしまった"
+            ],
+            "answer": 0,
+            "rule": "<ruby>責任<rt>せきにん</rt></ruby>の<ruby>使役<rt>しえき</rt></ruby>：<ruby>自分<rt>じぶん</rt></ruby>の<ruby>ミス<rt>みす</rt></ruby>で<ruby>相手<rt>あいて</rt></ruby>に（よくないことを）させる",
+            "memo": "<ruby>迷惑<rt>めいわく</rt></ruby>をかけたのは<ruby>自分<rt>じぶん</rt></ruby>なので<ruby>能動<rt>のうどう</rt></ruby>（かける）。<ruby>逆<rt>ぎゃく</rt></ruby>なら「かけられた」。"
+      },
+      {
+            "id": "n2_b06",
+            "tag": "使役受身・活用トラップ",
+            "before": "<ruby>子<rt>こ</rt></ruby>どものころ、<ruby>嫌<rt>きら</rt></ruby>いな<ruby>野菜<rt>やさい</rt></ruby>を<ruby>無理<rt>むり</rt></ruby>やり",
+            "after": "。",
+            "choices": [
+                  "<ruby>食<rt>た</rt></ruby>べさせられた",
+                  "<ruby>食<rt>た</rt></ruby>べられた"
+            ],
+            "answer": 0,
+            "rule": "2グループ<ruby>動詞<rt>どうし</rt></ruby>（<ruby>食<rt>た</rt></ruby>べる）の<ruby>使役受身<rt>しえきうけみ</rt></ruby> → <ruby>食<rt>た</rt></ruby>べさせられる",
+            "memo": "「<ruby>食<rt>た</rt></ruby>べられた」だと<ruby>野菜<rt>やさい</rt></ruby>を<ruby>誰<rt>だれ</rt></ruby>かに<ruby>食<rt>た</rt></ruby>べられた<ruby>意味<rt>いみ</rt></ruby>になる。<ruby>強制<rt>きょうせい</rt></ruby>は<ruby>使役受身<rt>しえきうけみ</rt></ruby>。"
+      },
+      {
+            "id": "n2_b07",
+            "tag": "使役受身・1グループ短縮形",
+            "before": "<ruby>駅<rt>えき</rt></ruby>の<ruby>改札<rt>かいさつ</rt></ruby>が<ruby>混<rt>こ</rt></ruby>んでいて、10<ruby>分<rt>ぷん</rt></ruby>も",
+            "after": "。",
+            "choices": [
+                  "<ruby>待<rt>ま</rt></ruby>たされた",
+                  "<ruby>待<rt>ま</rt></ruby>たせた"
+            ],
+            "answer": 0,
+            "rule": "1グループ<ruby>動詞<rt>どうし</rt></ruby>（<ruby>待<rt>ま</rt></ruby>つ）の<ruby>使役受身<rt>しえきうけみ</rt></ruby> → <ruby>待<rt>ま</rt></ruby>たされる（<ruby>短<rt>みじか</rt></ruby>い<ruby>形<rt>かたち</rt></ruby>）",
+            "memo": "「<ruby>待<rt>ま</rt></ruby>たせられた」は<ruby>日常<rt>にちじょう</rt></ruby>やN2では「<ruby>待<rt>ま</rt></ruby>たされた」の<ruby>形<rt>かたち</rt></ruby>でよく<ruby>出<rt>で</rt></ruby>る。"
+      },
+      {
+            "id": "n2_b08",
+            "tag": "自他動詞・助詞「が」と「を」",
+            "before": "<ruby>強<rt>つよ</rt></ruby>い<ruby>風<rt>かぜ</rt></ruby>で、<ruby>庭<rt>にわ</rt></ruby>の<ruby>木<rt>き</rt></ruby>の<ruby>枝<rt>えだ</rt></ruby>が",
+            "after": "。",
+            "choices": [
+                  "<ruby>折<rt>お</rt></ruby>れてしまった",
+                  "<ruby>折<rt>お</rt></ruby>ってしまった"
+            ],
+            "answer": 0,
+            "rule": "<ruby>名詞<rt>めいし</rt></ruby> ＋ が ＋ <ruby>自動詞<rt>じどうし</rt></ruby>（<ruby>折<rt>お</rt></ruby>れる）",
+            "memo": "<ruby>助詞<rt>じょし</rt></ruby>が「が」なので<ruby>自然<rt>しぜん</rt></ruby>な<ruby>変化<rt>へんか</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>す<ruby>自動詞<rt>じどうし</rt></ruby>。「を」なら<ruby>他動詞<rt>たどうし</rt></ruby>（<ruby>折<rt>お</rt></ruby>る）。"
+      },
+      {
+            "id": "n2_b09",
+            "tag": "自他動詞・結果状態の維持",
+            "before": "<ruby>黒板<rt>こくばん</rt></ruby>に、<ruby>明日<rt>あした</rt></ruby>の<ruby>集合<rt>しゅうごう</rt></ruby><ruby>時間<rt>じかん</rt></ruby>が",
+            "after": "。",
+            "choices": [
+                  "<ruby>書<rt>か</rt></ruby>いてある",
+                  "<ruby>書<rt>か</rt></ruby>いている"
+            ],
+            "answer": 0,
+            "rule": "<ruby>名詞<rt>めいし</rt></ruby> ＋ が ＋ <ruby>他動詞<rt>たどうし</rt></ruby>てある（<ruby>目的<rt>もくてき</rt></ruby>をもった<ruby>結果<rt>けっか</rt></ruby>）",
+            "memo": "<ruby>誰<rt>だれ</rt></ruby>かが<ruby>目的<rt>もくてき</rt></ruby>をもって<ruby>書<rt>か</rt></ruby>いた<ruby>結果<rt>けっか</rt></ruby>が<ruby>残<rt>のこ</rt></ruby>っているときは「が＋<ruby>他動詞<rt>たどうし</rt></ruby>てある」。"
+      },
+      {
+            "id": "n2_b10",
+            "tag": "自他動詞・準備の「ておく」",
+            "before": "<ruby>会議<rt>かいぎ</rt></ruby>が<ruby>始<rt>はじ</rt></ruby>まる<ruby>前<rt>まえ</rt></ruby>に、<ruby>資料<rt>しりょう</rt></ruby>を<ruby>机<rt>つくえ</rt></ruby>の<ruby>上<rt>うえ</rt></ruby>に",
+            "after": "。",
+            "choices": [
+                  "<ruby>並<rt>なら</rt></ruby>べておいた",
+                  "<ruby>並<rt>なら</rt></ruby>んでおいた"
+            ],
+            "answer": 0,
+            "rule": "<ruby>名詞<rt>めいし</rt></ruby> ＋ を ＋ <ruby>他動詞<rt>たどうし</rt></ruby>ておく（<ruby>事前<rt>じぜん</rt></ruby><ruby>準備<rt>じゅんび</rt></ruby>）",
+            "memo": "「〜ておく」は<ruby>人<rt>ひと</rt></ruby>が<ruby>準備<rt>じゅんび</rt></ruby>する<ruby>動<rt>うご</rt></ruby>きなので、<ruby>基本<rt>きほん</rt></ruby>は<ruby>他動詞<rt>たどうし</rt></ruby>（<ruby>並<rt>なら</rt></ruby>べる）と<ruby>組<rt>く</rt></ruby>む。"
+      },
+      {
+            "id": "n2_b11",
+            "tag": "自他動詞・変化の出現",
+            "before": "<ruby>最近<rt>さいきん</rt></ruby>、この<ruby>地域<rt>ちいき</rt></ruby>でも<ruby>外国人<rt>がいこくじん</rt></ruby><ruby>観光客<rt>かんこうきゃく</rt></ruby>が",
+            "after": "。",
+            "choices": [
+                  "<ruby>増<rt>ふ</rt></ruby>えてきた",
+                  "<ruby>増<rt>ふ</rt></ruby>やしてきた"
+            ],
+            "answer": 0,
+            "rule": "<ruby>名詞<rt>めいし</rt></ruby> ＋ が ＋ <ruby>自動詞<rt>じどうし</rt></ruby>てくる（<ruby>自然<rt>しぜん</rt></ruby>な<ruby>変化<rt>へんか</rt></ruby>）",
+            "memo": "「〜が<ruby>増<rt>ふ</rt></ruby>える／<ruby>減<rt>へ</rt></ruby>る」は<ruby>自動詞<rt>じどうし</rt></ruby>。「<ruby>増<rt>ふ</rt></ruby>やす」は「<ruby>人数<rt>にんずう</rt></ruby>を<ruby>増<rt>ふ</rt></ruby>やす」のように「を」をとる。"
+      },
+      {
+            "id": "n2_b12",
+            "tag": "授受・ウチへの親切",
+            "before": "<ruby>道<rt>みち</rt></ruby>に<ruby>迷<rt>まよ</rt></ruby>っていたら、<ruby>近所<rt>きんじょ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>が<ruby>駅<rt>えき</rt></ruby>まで<ruby>案内<rt>あんない</rt></ruby>",
+            "after": "。",
+            "choices": [
+                  "してくれた",
+                  "してあげた"
+            ],
+            "answer": 0,
+            "rule": "<ruby>他人<rt>たにん</rt></ruby>（が）→ <ruby>私<rt>わたし</rt></ruby>に ＋ 〜してくれる",
+            "memo": "<ruby>親切<rt>しんせつ</rt></ruby>の<ruby>方向<rt>ほうこう</rt></ruby>が「<ruby>外<rt>そと</rt></ruby>→<ruby>私<rt>わたし</rt></ruby>」なら「くれる」。「あげる」は「<ruby>私<rt>わたし</rt></ruby>→<ruby>外<rt>そと</rt></ruby>」。"
+      },
+      {
+            "id": "n2_b13",
+            "tag": "授受・目上からの親切",
+            "before": "<ruby>先生<rt>せんせい</rt></ruby>が<ruby>私<rt>わたし</rt></ruby>のレポートを<ruby>丁寧<rt>ていねい</rt></ruby>に<ruby>直<rt>なお</rt></ruby>して",
+            "after": "。",
+            "choices": [
+                  "くださった",
+                  "いただいた"
+            ],
+            "answer": 0,
+            "rule": "<ruby>目上<rt>めうえ</rt></ruby>（が）→ <ruby>私<rt>わたし</rt></ruby>に ＋ 〜してくださる",
+            "memo": "<ruby>主語<rt>しゅご</rt></ruby>が「<ruby>先生<rt>せんせい</rt></ruby>が」なので「くださった」。「<ruby>私<rt>わたし</rt></ruby>が<ruby>先生<rt>せんせい</rt></ruby>に」なら「いただいた」。"
+      },
+      {
+            "id": "n2_b14",
+            "tag": "授受・行為者の助詞「に」",
+            "before": "<ruby>先輩<rt>せんぱい</rt></ruby>に<ruby>就職<rt>しゅうしょく</rt></ruby><ruby>活動<rt>かつどう</rt></ruby>のアドバイスを",
+            "after": "。",
+            "choices": [
+                  "もらった",
+                  "くれた"
+            ],
+            "answer": 0,
+            "rule": "<ruby>私<rt>わたし</rt></ruby>は ＋ <ruby>相手<rt>あいて</rt></ruby>に ＋ 〜てもらう",
+            "memo": "<ruby>親切<rt>しんせつ</rt></ruby>にしてくれる<ruby>相手<rt>あいて</rt></ruby>に「に・から」がついたら「もらう／いただく」を<ruby>選<rt>えら</rt></ruby>ぶ。"
+      },
+      {
+            "id": "n2_b15",
+            "tag": "授受・目上への行為の注意",
+            "before": "<ruby>重<rt>おも</rt></ruby>そうな<ruby>荷物<rt>にもつ</rt></ruby>だったので、<ruby>課長<rt>かちょう</rt></ruby>のかばんを<ruby>お持<rt>も</rt></ruby>ち",
+            "after": "。",
+            "choices": [
+                  "しました",
+                  "してあげました"
+            ],
+            "answer": 0,
+            "rule": "<ruby>目上<rt>めうえ</rt></ruby>への<ruby>行為<rt>こうい</rt></ruby> → お/ご〜する（<ruby>謙譲語<rt>けんじょうご</rt></ruby>）",
+            "memo": "<ruby>目上<rt>めうえ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>に「〜してあげる」は<ruby>失礼<rt>しつれい</rt></ruby>になるため、<ruby>謙譲語<rt>けんじょうご</rt></ruby>「お〜する」を<ruby>使<rt>つか</rt></ruby>う。"
+      },
+      {
+            "id": "n2_b16",
+            "tag": "許可依頼・ビジネス表現",
+            "before": "すみませんが、この<ruby>資料<rt>しりょう</rt></ruby>をコピー",
+            "after": "。",
+            "choices": [
+                  "させていただけませんか",
+                  "させてあげませんか"
+            ],
+            "answer": 0,
+            "rule": "<ruby>使役<rt>しえき</rt></ruby>（させて）＋ いただけませんか（<ruby>丁寧<rt>ていねい</rt></ruby>な<ruby>許可<rt>きょか</rt></ruby><ruby>依頼<rt>いらい</rt></ruby>）",
+            "memo": "<ruby>自分<rt>じぶん</rt></ruby>が<ruby>行動<rt>こうどう</rt></ruby>する<ruby>許可<rt>きょか</rt></ruby>を<ruby>求<rt>もと</rt></ruby>める<ruby>定番<rt>ていばん</rt></ruby>フレーズ。"
+      },
+      {
+            "id": "n2_b17",
+            "tag": "敬語動詞・見る（尊敬 vs 謙譲）",
+            "before": "「<ruby>新<rt>あたら</rt></ruby>しいカタログはもう",
+            "after": "か」「はい、<ruby>先<rt>さき</rt></ruby>ほど<ruby>拝見<rt>はいけん</rt></ruby>しました」",
+            "choices": [
+                  "ご<ruby>覧<rt>らん</rt></ruby>になりました",
+                  "<ruby>拝見<rt>はいけん</rt></ruby>しました"
+            ],
+            "answer": 0,
+            "rule": "<ruby>相手<rt>あいて</rt></ruby>が<ruby>見<rt>み</rt></ruby>る → ご<ruby>覧<rt>らん</rt></ruby>になる（<ruby>尊敬語<rt>そんけいご</rt></ruby>）",
+            "memo": "<ruby>相手<rt>あいて</rt></ruby>の<ruby>動作<rt>どうさ</rt></ruby>は「ご<ruby>覧<rt>らん</rt></ruby>になる」、<ruby>自分<rt>じぶん</rt></ruby>の<ruby>動作<rt>どうさ</rt></ruby>は「<ruby>拝見<rt>はいけん</rt></ruby>する」。"
+      },
+      {
+            "id": "n2_b18",
+            "tag": "敬語動詞・言う（尊敬 vs 謙譲）",
+            "before": "<ruby>田中<rt>たなか</rt></ruby><ruby>先生<rt>せんせい</rt></ruby>が、<ruby>来週<rt>らいしゅう</rt></ruby>の<ruby>授業<rt>じゅぎょう</rt></ruby>は<ruby>休講<rt>きゅうこう</rt></ruby>だと",
+            "after": "。",
+            "choices": [
+                  "おっしゃっていました",
+                  "<ruby>申<rt>もう</rt></ruby>し<ruby>上<rt>あ</rt></ruby>げていました"
+            ],
+            "answer": 0,
+            "rule": "<ruby>目上<rt>めうえ</rt></ruby>が<ruby>言<rt>い</rt></ruby>う → おっしゃる（<ruby>尊敬語<rt>そんけいご</rt></ruby>）",
+            "memo": "<ruby>主語<rt>しゅご</rt></ruby>が「<ruby>田中<rt>たなか</rt></ruby><ruby>先生<rt>せんせい</rt></ruby>が」なので<ruby>尊敬語<rt>そんけいご</rt></ruby>。「<ruby>申<rt>もう</rt></ruby>し<ruby>上<rt>あ</rt></ruby>げる」は<ruby>自分<rt>じぶん</rt></ruby>が<ruby>言<rt>い</rt></ruby>うとき。"
+      },
+      {
+            "id": "n2_b19",
+            "tag": "敬語動詞・行く/来る（尊敬 vs 謙譲）",
+            "before": "「<ruby>明日<rt>あした</rt></ruby>の<ruby>午後<rt>ごご</rt></ruby>、そちらの<ruby>会社<rt>かいしゃ</rt></ruby>に",
+            "after": "」と<ruby>取引先<rt>とりひきさき</rt></ruby>に<ruby>連絡<rt>れんらく</rt></ruby>した。",
+            "choices": [
+                  "<ruby>伺<rt>うかが</rt></ruby>います",
+                  "お<ruby>見<rt>み</rt></ruby>えになります"
+            ],
+            "answer": 0,
+            "rule": "<ruby>自分<rt>じぶん</rt></ruby>が<ruby>相手<rt>あいて</rt></ruby>の<ruby>所<rt>ところ</rt></ruby>へ<ruby>行<rt>い</rt></ruby>く → <ruby>伺<rt>うかが</rt></ruby>う（<ruby>謙譲語<rt>けんじょうご</rt></ruby>）",
+            "memo": "「<ruby>伺<rt>うかが</rt></ruby>う」は「<ruby>行<rt>い</rt></ruby>く・<ruby>聞<rt>き</rt></ruby>く」の<ruby>謙譲語<rt>けんじょうご</rt></ruby>。「お<ruby>見<rt>み</rt></ruby>えになる」は<ruby>相手<rt>あいて</rt></ruby>が<ruby>来<rt>く</rt></ruby>る<ruby>尊敬語<rt>そんけいご</rt></ruby>。"
+      },
+      {
+            "id": "n2_b20",
+            "tag": "敬語動詞・知る（尊敬 vs 謙譲）",
+            "before": "<ruby>山田<rt>やまだ</rt></ruby><ruby>部長<rt>ぶちょう</rt></ruby>のお<ruby>名前<rt>なまえ</rt></ruby>は、<ruby>以前<rt>いぜん</rt></ruby>からよく",
+            "after": "。",
+            "choices": [
+                  "<ruby>存<rt>ぞん</rt></ruby>じ<ruby>上<rt>あ</rt></ruby>げております",
+                  "ご<ruby>存<rt>ぞん</rt></ruby>じです"
+            ],
+            "answer": 0,
+            "rule": "<ruby>自分<rt>じぶん</rt></ruby>が<ruby>人<rt>ひと</rt></ruby>を<ruby>知<rt>し</rt></ruby>っている → <ruby>存<rt>ぞん</rt></ruby>じ<ruby>上<rt>あ</rt></ruby>げる（<ruby>謙譲語<rt>けんじょうご</rt></ruby>）",
+            "memo": "<ruby>知<rt>し</rt></ruby>っているのは「<ruby>私<rt>わたし</rt></ruby>」なので<ruby>謙譲語<rt>けんじょうご</rt></ruby>。「ご<ruby>存<rt>ぞん</rt></ruby>じです」は<ruby>相手<rt>あいて</rt></ruby>が<ruby>知<rt>し</rt></ruby>っている<ruby>尊敬語<rt>そんけいご</rt></ruby>。"
+      },
+      {
+            "id": "n2_b21",
+            "tag": "一般敬語：お〜になる vs お〜する",
+            "before": "<ruby>お客様<rt>おきゃくさま</rt></ruby>が<ruby>書類<rt>しょるい</rt></ruby>に<ruby>記入<rt>きにゅう</rt></ruby>される<ruby>間<rt>あいだ</rt></ruby>、<ruby>私<rt>わたし</rt></ruby>はロビーで",
+            "after": "。",
+            "choices": [
+                  "お<ruby>待<rt>ま</rt></ruby>ちしておりました",
+                  "お<ruby>待<rt>ま</rt></ruby>ちになっていました"
+            ],
+            "answer": 0,
+            "rule": "<ruby>動作主<rt>どうさしゅ</rt></ruby>＝<ruby>私<rt>わたし</rt></ruby>（<ruby>店員<rt>てんいん</rt></ruby>・<ruby>自分<rt>じぶん</rt></ruby>）→ お〜する（<ruby>謙譲語<rt>けんじょうご</rt></ruby>）",
+            "memo": "「<ruby>私<rt>わたし</rt></ruby>は」が<ruby>主語<rt>しゅご</rt></ruby>なので<ruby>謙譲語<rt>けんじょうご</rt></ruby>。「お〜になる」は<ruby>相手<rt>あいて</rt></ruby>の<ruby>動作<rt>どうさ</rt></ruby>に<ruby>使<rt>つか</rt></ruby>う。"
+      },
+      {
+            "id": "n2_b22",
+            "tag": "敬語の重ねすぎ注意（N2頻出）",
+            "before": "<ruby>社長<rt>しゃちょう</rt></ruby>は<ruby>先<rt>さき</rt></ruby>ほど<ruby>会議室<rt>かいぎしつ</rt></ruby>に",
+            "after": "。",
+            "choices": [
+                  "<ruby>入<rt>はい</rt></ruby>られました",
+                  "お<ruby>入<rt>はい</rt></ruby>りになられました"
+            ],
+            "answer": 0,
+            "rule": "<ruby>尊敬語<rt>そんけいご</rt></ruby>：〜れる/られる または お〜になる（2<ruby>回<rt>かい</rt></ruby><ruby>重<rt>かさ</rt></ruby>ねない）",
+            "memo": "「お〜になる」＋「られる」を<ruby>重<rt>かさ</rt></ruby>ねるのは<ruby>誤<rt>あやま</rt></ruby>り。「<ruby>入<rt>はい</rt></ruby>られました」か「お<ruby>入<rt>はい</rt></ruby>りになりました」にする。"
+      },
+      {
+            "id": "n2_b23",
+            "tag": "丁寧な依頼：ご〜願えますか",
+            "before": "<ruby>申込書<rt>もうしこみしょ</rt></ruby>に<ruby>必要<rt>ひつよう</rt></ruby><ruby>事項<rt>じこう</rt></ruby>をご<ruby>記入<rt>きにゅう</rt></ruby>のうえ、<ruby>受付<rt>うけつけ</rt></ruby>まで",
+            "after": "。",
+            "choices": [
+                  "ご<ruby>提出<rt>ていしゅつ</rt></ruby><ruby>願<rt>ねが</rt></ruby>えますか",
+                  "ご<ruby>提出<rt>ていしゅつ</rt></ruby>いたしますか"
+            ],
+            "answer": 0,
+            "rule": "ご＋「<ruby>漢字<rt>かんじ</rt></ruby>2<ruby>文字<rt>もじ</rt></ruby>＋する」の<ruby>硬<rt>かた</rt></ruby>い<ruby>言葉<rt>ことば</rt></ruby>＋<ruby>願<rt>ねが</rt></ruby>えますか（<ruby>丁寧<rt>ていねい</rt></ruby>な<ruby>依頼<rt>いらい</rt></ruby>）",
+            "memo": "<ruby>提出<rt>ていしゅつ</rt></ruby>するのは<ruby>相手<rt>あいて</rt></ruby>なので「ご〜<ruby>願<rt>ねが</rt></ruby>えますか」。「いたします」は<ruby>自分<rt>じぶん</rt></ruby>の<ruby>謙譲語<rt>けんじょうご</rt></ruby>。"
+      },
+      {
+            "id": "n2_b24",
+            "tag": "ウチソト原則（社外への応答）",
+            "before": "（<ruby>社外<rt>しゃがい</rt></ruby>の<ruby>客<rt>きゃく</rt></ruby>に）「あいにく<ruby>部長<rt>ぶちょう</rt></ruby>の<ruby>佐藤<rt>さとう</rt></ruby>は<ruby>席<rt>せき</rt></ruby>を",
+            "after": "。」",
+            "choices": [
+                  "<ruby>外<rt>はず</rt></ruby>しております",
+                  "<ruby>外<rt>はず</rt></ruby>していらっしゃいます"
+            ],
+            "answer": 0,
+            "rule": "<ruby>社外<rt>しゃがい</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>に<ruby>対<rt>たい</rt></ruby>しては、<ruby>自分<rt>じぶん</rt></ruby>の<ruby>会社<rt>かいしゃ</rt></ruby>の<ruby>上司<rt>じょうし</rt></ruby>にも<ruby>謙譲語<rt>けんじょうご</rt></ruby>を<ruby>使<rt>つか</rt></ruby>う",
+            "memo": "<ruby>社外<rt>しゃがい</rt></ruby>の<ruby>客<rt>きゃく</rt></ruby>が<ruby>相手<rt>あいて</rt></ruby>なら<ruby>部長<rt>ぶちょう</rt></ruby>は「ウチ」の<ruby>人間<rt>にんげん</rt></ruby>なので「<ruby>外<rt>はず</rt></ruby>しております」。"
+      },
+      {
+            "id": "n2_b25",
+            "tag": "許可付き行動「させていただく」",
+            "before": "<ruby>準備<rt>じゅんび</rt></ruby>が<ruby>整<rt>ととの</rt></ruby>いましたので、これより<ruby>説明会<rt>せつめいかい</rt></ruby>を<ruby>始<rt>はじ</rt></ruby>め",
+            "after": "。",
+            "choices": [
+                  "させていただきます",
+                  "されていただきます"
+            ],
+            "answer": 0,
+            "rule": "<ruby>使役<rt>しえき</rt></ruby>（させ）＋ ていただきます（<ruby>受身<rt>うけみ</rt></ruby>ではない）",
+            "memo": "<ruby>司会<rt>しかい</rt></ruby>や<ruby>発表<rt>はっぴょう</rt></ruby>の<ruby>開始<rt>かいし</rt></ruby>でよく<ruby>使<rt>つか</rt></ruby>われる。「されて」と<ruby>混同<rt>こんどう</rt></ruby>しないよう<ruby>注意<rt>ちゅうい</rt></ruby>。"
+      },
+      {
+            "id": "n2_b26",
+            "tag": "口語・記憶の確認「っけ」",
+            "before": "「あれ、<ruby>今日<rt>きょう</rt></ruby>のミーティングって<ruby>何時<rt>なんじ</rt></ruby>から",
+            "after": "？」「3<ruby>時<rt>じ</rt></ruby>からだよ」",
+            "choices": [
+                  "だっけ",
+                  "っこない"
+            ],
+            "answer": 0,
+            "rule": "<ruby>普通形<rt>ふつうけい</rt></ruby>（<ruby>名詞<rt>めいし</rt></ruby>・ナ<ruby>形<rt>けい</rt></ruby>＋だ/だった）＋ っけ",
+            "memo": "<ruby>忘<rt>わす</rt></ruby>れたことを<ruby>軽<rt>かる</rt></ruby>く<ruby>確認<rt>かくにん</rt></ruby>する<ruby>会話<rt>かいわ</rt></ruby><ruby>表現<rt>ひょうげん</rt></ruby>。「っこない」は「<ruby>絶対<rt>ぜったい</rt></ruby>〜ない」。"
+      },
+      {
+            "id": "n2_b27",
+            "tag": "口語・強い否定「っこない」",
+            "before": "こんな<ruby>難<rt>むずか</rt></ruby>しいパズル、10<ruby>分<rt>ぷん</rt></ruby>で",
+            "after": "よ。",
+            "choices": [
+                  "できっこない",
+                  "できるっこない"
+            ],
+            "answer": 0,
+            "rule": "<ruby>動詞<rt>どうし</rt></ruby>ます<ruby>形<rt>けい</rt></ruby>（でき）＋ っこない",
+            "memo": "「っこない」は<ruby>辞書形<rt>じしょけい</rt></ruby>ではなく、ます<ruby>形<rt>けい</rt></ruby>に<ruby>直接<rt>ちょくせつ</rt></ruby>つくのがポイント。"
+      },
+      {
+            "id": "n2_b28",
+            "tag": "伝聞・不確かな情報「とか」",
+            "before": "<ruby>噂<rt>うわさ</rt></ruby>によると、<ruby>駅<rt>えき</rt></ruby>の<ruby>近<rt>ちか</rt></ruby>くに<ruby>新<rt>あたら</rt></ruby>しいカフェができる",
+            "after": "。",
+            "choices": [
+                  "とか",
+                  "っけ"
+            ],
+            "answer": 0,
+            "rule": "<ruby>普通形<rt>ふつうけい</rt></ruby> ＋ とか（<ruby>不確か<rt>ふたしか</rt></ruby>な<ruby>伝聞<rt>でんぶん</rt></ruby>）",
+            "memo": "「〜という<ruby>話<rt>はなし</rt></ruby>を<ruby>聞<rt>き</rt></ruby>いた（はっきりしないが）」を<ruby>表<rt>あらわ</rt></ruby>す<ruby>会話<rt>かいわ</rt></ruby>の<ruby>文末<rt>ぶんまつ</rt></ruby>。"
+      },
+      {
+            "id": "n2_b29",
+            "tag": "アスペクト・直前動作",
+            "before": "ちょうど<ruby>家<rt>いえ</rt></ruby>を<ruby>出<rt>で</rt></ruby>",
+            "after": "ところに、<ruby>宅配便<rt>たくはいびん</rt></ruby>が<ruby>届<rt>とど</rt></ruby>いた。",
+            "choices": [
+                  "ようとした",
+                  "てみた"
+            ],
+            "answer": 0,
+            "rule": "<ruby>意向形<rt>いこうけい</rt></ruby>（<ruby>出<rt>で</rt></ruby>よう）＋ とする ＋ ところに",
+            "memo": "まさに<ruby>行動<rt>こうどう</rt></ruby>を<ruby>始<rt>はじ</rt></ruby>める<ruby>直前<rt>ちょくぜん</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>す「〜ようとしたところに」の<ruby>定型<rt>ていけい</rt></ruby>。"
+      },
+      {
+            "id": "n2_b30",
+            "tag": "敬語・謙譲の「お〜申し上げる」",
+            "before": "このたびは<ruby>私<rt>わたくし</rt></ruby>どもの<ruby>ミス<rt>みす</rt></ruby>によりご<ruby>迷惑<rt>めいわく</rt></ruby>をおかけし、<ruby>深<rt>ふか</rt></ruby>くお<ruby>詫<rt>わ</rt></ruby>び",
+            "after": "。",
+            "choices": [
+                  "<ruby>申<rt>もう</rt></ruby>し<ruby>上<rt>あ</rt></ruby>げます",
+                  "になります"
+            ],
+            "answer": 0,
+            "rule": "お/ご ＋ <ruby>動詞<rt>どうし</rt></ruby>ます<ruby>形<rt>けい</rt></ruby>・「<ruby>漢字<rt>かんじ</rt></ruby>2<ruby>文字<rt>もじ</rt></ruby>＋する」 ＋ <ruby>申<rt>もう</rt></ruby>し<ruby>上<rt>あ</rt></ruby>げる",
+            "memo": "<ruby>謝罪<rt>しゃざい</rt></ruby>や<ruby>感謝<rt>かんしゃ</rt></ruby>を<ruby>丁寧<rt>ていねい</rt></ruby>に<ruby>相手<rt>あいて</rt></ruby>へ<ruby>伝<rt>つた</rt></ruby>えるときは「お<ruby>詫<rt>わ</rt></ruby>び／お<ruby>礼<rt>れい</rt></ruby>＋<ruby>申<rt>もう</rt></ruby>し<ruby>上<rt>あ</rt></ruby>げます」。"
+      }
+];
+
+    const STORAGE_KEY = "jlpt_n2_q7_deck02_v2";
+
+    let state = {
+      order: CARDS.map((_, i) => i),
+      index: 0,
+      selectedChoice: null, // null | 0 | 1
+      reviewMap: {}, // { [id]: true }
+      onlyReview: false,
+      rubyOn: true,
+      touchStartX: null,
+      touchStartY: null
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === "object") {
+          if (parsed.reviewMap && typeof parsed.reviewMap === "object") {
+            state.reviewMap = parsed.reviewMap;
+          }
+          if (typeof parsed.rubyOn === "boolean") state.rubyOn = parsed.rubyOn;
+          if (Array.isArray(parsed.order) && parsed.order.length === CARDS.length) {
+            state.order = parsed.order;
+          }
+          if (typeof parsed.index === "number") state.index = parsed.index;
+        }
+      } catch (e) {}
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          reviewMap: state.reviewMap,
+          rubyOn: state.rubyOn,
+          order: state.order,
+          index: state.index
+        }));
+      } catch (e) {}
+    }
+
+    function getVisibleCards() {
+      const list = state.order.map(idx => CARDS[idx]);
+      if (!state.onlyReview) return list;
+      return list.filter(c => !!state.reviewMap[c.id]);
+    }
+
+    function updateHeader() {
+      const reviewCount = CARDS.filter(c => !!state.reviewMap[c.id]).length;
+      const visible = getVisibleCards();
+
+      const labelEl = document.getElementById("progress-label");
+      if (visible.length === 0) {
+        labelEl.textContent = "0 / 0";
+        document.getElementById("progress-fill").style.width = "0%";
+      } else {
+        const pos = Math.min(state.index + 1, visible.length);
+        labelEl.textContent = `${pos} / ${visible.length}`;
+        const pct = Math.round((pos / visible.length) * 100);
+        document.getElementById("progress-fill").style.width = pct + "%";
+      }
+
+      const revBtn = document.getElementById("btn-filter-review");
+      revBtn.classList.toggle("review-filter-active", state.onlyReview);
+      revBtn.innerHTML = `★<ruby>要復習<rt>ようふくしゅう</rt></ruby>(${reviewCount})`;
+
+      const rubyBtn = document.getElementById("btn-ruby");
+      rubyBtn.classList.toggle("active", state.rubyOn);
+      document.body.classList.toggle("no-ruby", !state.rubyOn);
+    }
+
+    function render() {
+      updateHeader();
+      const container = document.getElementById("card-container");
+      const visible = getVisibleCards();
+
+      if (visible.length === 0) {
+        container.innerHTML = `
+          <div class="empty-view">
+            <p style="font-weight:700; font-size:1.05rem; margin:0;">
+              ★<ruby>要復習<rt>ようふくしゅう</rt></ruby>のカードはありません
+            </p>
+            <p style="color:var(--ink-sub); font-size:0.86rem; margin:0;">
+              <ruby>間違<rt>まちが</rt></ruby>えた<ruby>問題<rt>もんだい</rt></ruby>やチェックした<ruby>問題<rt>もんだい</rt></ruby>がここにたまります。
+            </p>
+            <button type="button" class="mini-btn active" style="height:38px; padding:0 16px;" onclick="toggleReviewFilter()">
+              すべてのカードを<ruby>表示<rt>ひょうじ</rt></ruby>
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      if (state.index >= visible.length) state.index = 0;
+      if (state.index < 0) state.index = visible.length - 1;
+
+      const card = visible[state.index];
+      const isFlagged = !!state.reviewMap[card.id];
+      const answered = state.selectedChoice !== null;
+
+      let blankText = "＿＿";
+      let blankClass = "blank-slot";
+      if (answered) {
+        blankText = card.choices[card.answer];
+        blankClass += (state.selectedChoice === card.answer) ? " filled-ok" : " filled-ng";
+      }
+
+      const choicesHtml = [0, 1].map(idx => {
+        const label = idx === 0 ? "A" : "B";
+        let btnClass = "choice-btn";
+        let markHtml = "";
+
+        if (answered) {
+          if (idx === card.answer) {
+            btnClass += " state-correct";
+            markHtml = `<span class="choice-mark">○ <ruby>正解<rt>せいかい</rt></ruby></span>`;
+          } else if (idx === state.selectedChoice) {
+            btnClass += " state-wrong";
+            markHtml = `<span class="choice-mark">✕ <ruby>誤答<rt>ごとう</rt></ruby></span>`;
+          } else {
+            btnClass += " state-dimmed";
+          }
+        }
+
+        return `
+          <button type="button" class="${btnClass}" onclick="selectChoice(${idx})">
+            <span class="choice-left">
+              <span class="choice-badge">${label}</span>
+              <span>${card.choices[idx]}</span>
+            </span>
+            ${markHtml}
+          </button>
+        `;
+      }).join("");
+
+      container.innerHTML = `
+        <div class="card-head">
+          <span class="tag">${card.tag}</span>
+          <button type="button" class="review-toggle-btn ${isFlagged ? "is-flagged" : ""}" onclick="toggleCardFlag('${card.id}')">
+            ${isFlagged ? "★ <ruby>要復習<rt>ようふくしゅう</rt></ruby>" : "☆ <ruby>復習<rt>ふくしゅう</rt></ruby>チェック"}
+          </button>
+        </div>
+
+        <div class="card-body">
+          <p class="question-sentence">
+            ${card.before}<span class="${blankClass}">${blankText}</span>${card.after}
+          </p>
+
+          <div class="choices-grid">
+            ${choicesHtml}
+          </div>
+
+          <div class="explain-panel ${answered ? "" : "hidden"}">
+            <div class="rule-line">
+              <span class="rule-label">[<ruby>接続<rt>せつぞく</rt></ruby>]</span>${card.rule}
+            </div>
+            <div class="memo-line">
+              <span class="memo-label">[<ruby>核心<rt>かくしん</rt></ruby>]</span>${card.memo}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function selectChoice(idx) {
+      const visible = getVisibleCards();
+      if (visible.length === 0) return;
+      const card = visible[state.index];
+
+      state.selectedChoice = idx;
+
+      if (idx !== card.answer) {
+        state.reviewMap[card.id] = true;
+        saveState();
+      }
+      render();
+    }
+
+    function toggleCardFlag(cardId) {
+      if (state.reviewMap[cardId]) {
+        delete state.reviewMap[cardId];
+      } else {
+        state.reviewMap[cardId] = true;
+      }
+      saveState();
+      render();
+    }
+
+    function animateAndMove(direction) {
+      const visible = getVisibleCards();
+      if (visible.length <= 1) return;
+      const el = document.getElementById("card-container");
+      el.classList.add(direction === "next" ? "slide-left" : "slide-right");
+
+      setTimeout(() => {
+        if (direction === "next") {
+          state.index = (state.index + 1) % visible.length;
+        } else {
+          state.index = (state.index - 1 + visible.length) % visible.length;
+        }
+        state.selectedChoice = null;
+        saveState();
+        render();
+        el.classList.remove("slide-left", "slide-right");
+      }, 110);
+    }
+
+    function nextCard() {
+      animateAndMove("next");
+    }
+
+    function prevCard() {
+      animateAndMove("prev");
+    }
+
+    function toggleRuby() {
+      state.rubyOn = !state.rubyOn;
+      saveState();
+      render();
+    }
+
+    function toggleReviewFilter() {
+      state.onlyReview = !state.onlyReview;
+      state.index = 0;
+      state.selectedChoice = null;
+      render();
+    }
+
+    function shuffleCards() {
+      for (let i = state.order.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [state.order[i], state.order[j]] = [state.order[j], state.order[i]];
+      }
+      state.index = 0;
+      state.selectedChoice = null;
+      saveState();
+      render();
+    }
+
+    const cardEl = document.getElementById("card-container");
+    cardEl.addEventListener("touchstart", (e) => {
+      if (!e.changedTouches || e.changedTouches.length === 0) return;
+      state.touchStartX = e.changedTouches[0].clientX;
+      state.touchStartY = e.changedTouches[0].clientY;
+    }, { passive: true });
+
+    cardEl.addEventListener("touchend", (e) => {
+      if (state.touchStartX === null || !e.changedTouches || e.changedTouches.length === 0) return;
+      const dx = e.changedTouches[0].clientX - state.touchStartX;
+      const dy = e.changedTouches[0].clientY - state.touchStartY;
+      state.touchStartX = null;
+      state.touchStartY = null;
+
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+        if (dx < 0) nextCard();
+        else prevCard();
+      }
+    }, { passive: true });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") nextCard();
+      else if (e.key === "ArrowLeft") prevCard();
+      else if (e.key === "1" || e.key.toLowerCase() === "a") selectChoice(0);
+      else if (e.key === "2" || e.key.toLowerCase() === "b") selectChoice(1);
+    });
+
+    loadState();
+    render();
+  </script>
+</body>
+</html>
