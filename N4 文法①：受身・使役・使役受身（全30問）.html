@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>N4 文法2択フラッシュカード ①受身・使役・使役受身</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f5f4ef;
+      --card-bg: #ffffff;
+      --ink: #1e2022;
+      --ink-sub: #5c6166;
+      --border: #dcd8ce;
+      --accent: #6e2b3b;
+      --accent-light: #f6eaed;
+      --ok: #1b7a43;
+      --ok-bg: #e7f6ed;
+      --ok-border: #1b7a43;
+      --ng: #c43225;
+      --ng-bg: #fdeceb;
+      --ng-border: #c43225;
+      --star: #b87400;
+      --star-bg: #fff5e0;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      margin: 0; padding: 0; height: 100dvh; overflow: hidden;
+      background: var(--bg); color: var(--ink);
+      font-family: 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
+      overscroll-behavior-x: none;
+    }
+
+    ruby { ruby-align: center; }
+    rt { font-size: 0.55em; font-weight: 500; color: #4f565c; letter-spacing: 0; user-select: none; }
+    body.no-ruby rt { display: none; }
+
+    .app {
+      display: flex; flex-direction: column; height: 100dvh;
+      max-width: 520px; margin: 0 auto; padding: 8px 12px 10px; gap: 7px;
+    }
+
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 6px; min-height: 34px; flex-shrink: 0;
+    }
+    .title-group { display: flex; align-items: center; gap: 7px; min-width: 0; }
+    .badge-level {
+      background: var(--accent); color: #fff; font-size: 0.72rem;
+      font-weight: 700; padding: 2px 7px; border-radius: 5px; flex-shrink: 0;
+    }
+    .progress-text { font-size: 0.85rem; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .top-actions { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
+
+    .mini-btn {
+      height: 30px; padding: 0 8px; border-radius: 6px; border: 1px solid var(--border);
+      background: var(--card-bg); color: var(--ink); font-size: 0.74rem; font-weight: 500;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 3px;
+    }
+    .mini-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .mini-btn.review-filter-active { background: var(--star); color: #fff; border-color: var(--star); }
+
+    .progress-bar { height: 3px; background: #e2dfd7; border-radius: 99px; overflow: hidden; flex-shrink: 0; }
+    .progress-fill { height: 100%; width: 0%; background: var(--accent); transition: width 0.2s ease; }
+
+    .card {
+      flex: 1; min-height: 0; background: var(--card-bg); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 12px 14px; display: flex; flex-direction: column;
+      justify-content: space-between; box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+      overflow: hidden; touch-action: pan-y; transition: transform 0.16s ease, opacity 0.16s ease;
+    }
+    .card.slide-left { transform: translateX(-14px); opacity: 0.6; }
+    .card.slide-right { transform: translateX(14px); opacity: 0.6; }
+
+    .card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-shrink: 0; }
+    .tag {
+      font-size: 0.72rem; font-weight: 700; color: var(--accent); background: var(--accent-light);
+      padding: 3px 8px; border-radius: 5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+
+    .review-toggle-btn {
+      height: 30px; padding: 0 10px; border-radius: 99px; border: 1px solid var(--border);
+      background: #faf9f6; color: var(--ink-sub); font-size: 0.75rem; font-weight: 700;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 4px; flex-shrink: 0;
+    }
+    .review-toggle-btn.is-flagged { background: var(--star-bg); border-color: var(--star); color: var(--star); }
+
+    .card-body { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 10px; min-height: 0; }
+    .question-sentence {
+      font-size: clamp(1.04rem, 4.1vw, 1.2rem); font-weight: 500; line-height: 1.9;
+      margin: 0; word-break: keep-all; overflow-wrap: anywhere;
+    }
+
+    .blank-slot {
+      display: inline-block; min-width: 4.2em; text-align: center;
+      border-bottom: 2.5px solid var(--accent); color: var(--accent);
+      font-weight: 700; padding: 0 4px; margin: 0 2px;
+    }
+    .blank-slot.filled-ok { border-bottom-color: var(--ok); color: var(--ok); background: var(--ok-bg); border-radius: 4px; }
+    .blank-slot.filled-ng { border-bottom-color: var(--ng); color: var(--ng); background: var(--ng-bg); border-radius: 4px; }
+
+    .choices-grid { display: grid; grid-template-columns: 1fr; gap: 8px; flex-shrink: 0; }
+    .choice-btn {
+      width: 100%; min-height: 46px; padding: 7px 12px; border-radius: 10px;
+      border: 2px solid var(--border); background: #faf9f6; color: var(--ink);
+      font-size: 0.98rem; font-weight: 700; line-height: 1.7; text-align: left;
+      cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .choice-left { display: flex; align-items: center; gap: 9px; }
+    .choice-badge {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 22px; height: 22px; border-radius: 50%; background: #e5e2d9;
+      color: var(--ink); font-size: 0.74rem; font-weight: 700; flex-shrink: 0;
+    }
+    .choice-mark { font-size: 0.85rem; font-weight: 700; flex-shrink: 0; }
+
+    .choice-btn.state-correct { border-color: var(--ok-border); background: var(--ok-bg); color: var(--ok); }
+    .choice-btn.state-correct .choice-badge { background: var(--ok); color: #fff; }
+    .choice-btn.state-wrong { border-color: var(--ng-border); background: var(--ng-bg); color: var(--ng); }
+    .choice-btn.state-wrong .choice-badge { background: var(--ng); color: #fff; }
+    .choice-btn.state-dimmed { opacity: 0.55; }
+
+    .explain-panel { display: flex; flex-direction: column; gap: 6px; padding-top: 4px; animation: fadeIn 0.16s ease; }
+    .explain-panel.hidden { display: none; }
+    .rule-line {
+      background: #f3f2ed; border-left: 3px solid var(--accent);
+      padding: 5px 9px; border-radius: 0 6px 6px 0; font-size: 0.81rem; line-height: 1.7;
+    }
+    .rule-label { font-weight: 700; color: var(--accent); margin-right: 4px; }
+    .memo-line {
+      background: #fffdf6; border: 1px solid #e6dec8;
+      padding: 5px 9px; border-radius: 6px; font-size: 0.81rem; line-height: 1.7;
+    }
+    .memo-label { font-weight: 700; color: #8a5a00; margin-right: 4px; }
+
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: translateY(0); } }
+
+    .bottom-nav {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 34px; padding: 0 4px; flex-shrink: 0; font-size: 0.78rem; color: var(--ink-sub);
+    }
+    .nav-link {
+      background: none; border: none; color: var(--ink); font-size: 0.82rem;
+      font-weight: 700; padding: 6px 10px; cursor: pointer; border-radius: 6px;
+    }
+    .swipe-hint { font-size: 0.73rem; color: var(--ink-sub); }
+    .empty-view {
+      flex: 1; display: flex; flex-direction: column; align-items: center;
+      justify-content: center; text-align: center; gap: 12px; padding: 16px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="title-group">
+        <span class="badge-level">N4 <ruby>文法<rt>ぶんぽう</rt></ruby>①</span>
+        <span class="progress-text" id="progress-label">1 / 30</span>
+      </div>
+      <div class="top-actions">
+        <button type="button" class="mini-btn" id="btn-filter-review" onclick="toggleReviewFilter()">
+          ★<ruby>要復習<rt>ようふくしゅう</rt></ruby>(0)
+        </button>
+        <button type="button" class="mini-btn active" id="btn-ruby" onclick="toggleRuby()">ふりがな</button>
+        <button type="button" class="mini-btn" onclick="shuffleCards()" title="シャッフル">⇄</button>
+      </div>
+    </header>
+
+    <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+    <main class="card" id="card-container"></main>
+
+    <footer class="bottom-nav">
+      <button type="button" class="nav-link" onclick="prevCard()">‹ <ruby>前<rt>まえ</rt></ruby>へ</button>
+      <span class="swipe-hint"><ruby>左右<rt>さゆう</rt></ruby>フリックで<ruby>移動<rt>いどう</rt></ruby></span>
+      <button type="button" class="nav-link" onclick="nextCard()"><ruby>次<rt>つぎ</rt></ruby>へ ›</button>
+    </footer>
+  </div>
+
+  <script>
+    const CARDS = [
+      {
+            "id": "n4_d1_01",
+            "tag": "受身形：直接受身（褒める）",
+            "before": "<ruby>私<rt>わたし</rt></ruby>は<ruby>先生<rt>せんせい</rt></ruby>に<ruby>作文<rt>さくぶん</rt></ruby>を",
+            "after": "、とてもうれしかったです。",
+            "choices": [
+                  "ほめられました",
+                  "ほめさせました"
+            ],
+            "answer": 0,
+            "rule": "<ruby>人<rt>ひと</rt></ruby>に ＋ <ruby>動詞<rt>どうし</rt></ruby><ruby>受身形<rt>うけみけい</rt></ruby>（2グループ：〜られる）",
+            "memo": "「<ruby>先生<rt>せんせい</rt></ruby>が<ruby>私<rt>わたし</rt></ruby>をほめた」ので、<ruby>私<rt>わたし</rt></ruby>が<ruby>主語<rt>しゅご</rt></ruby>のときは<ruby>受身形<rt>うけみけい</rt></ruby>「ほめられました」。"
+      },
+      {
+            "id": "n4_d1_02",
+            "tag": "受身形：迷惑の受身（踏む）",
+            "before": "<ruby>満員<rt>まんいん</rt></ruby><ruby>電車<rt>でんしゃ</rt></ruby>（crowded train）で<ruby>隣<rt>となり</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>に<ruby>足<rt>あし</rt></ruby>を",
+            "after": "。",
+            "choices": [
+                  "<ruby>踏<rt>ふ</rt></ruby>まれました",
+                  "<ruby>踏<rt>ふ</rt></ruby>みました"
+            ],
+            "answer": 0,
+            "rule": "<ruby>人<rt>ひと</rt></ruby>に ＋ 〜を ＋ <ruby>動詞<rt>どうし</rt></ruby><ruby>受身形<rt>うけみけい</rt></ruby>（1グループ：ない<ruby>形<rt>けい</rt></ruby>＋れる）",
+            "memo": "<ruby>相手<rt>あいて</rt></ruby>の<ruby>行動<rt>こうどう</rt></ruby>で<ruby>自分<rt>じぶん</rt></ruby>が<ruby>困<rt>こま</rt></ruby>った（<ruby>痛<rt>いた</rt></ruby>い）ときは<ruby>迷惑<rt>めいわく</rt></ruby>の<ruby>受身<rt>うけみ</rt></ruby>を<ruby>使<rt>つか</rt></ruby>う。"
+      },
+      {
+            "id": "n4_d1_03",
+            "tag": "受身形：迷惑の受身（雨に降られる）",
+            "before": "<ruby>昨日<rt>きのう</rt></ruby>の<ruby>帰<rt>かえ</rt></ruby>り、<ruby>急<rt>きゅう</rt></ruby>に<ruby>雨<rt>あめ</rt></ruby>に",
+            "after": "、<ruby>服<rt>ふく</rt></ruby>がぬれてしまいました。",
+            "choices": [
+                  "<ruby>降<rt>ふ</rt></ruby>られて",
+                  "<ruby>降<rt>ふ</rt></ruby>って"
+            ],
+            "answer": 0,
+            "rule": "<ruby>雨<rt>あめ</rt></ruby>・<ruby>風<rt>かぜ</rt></ruby>に ＋ <ruby>降<rt>ふ</rt></ruby>られる／<ruby>吹<rt>ふ</rt></ruby>かれる",
+            "memo": "「<ruby>雨<rt>あめ</rt></ruby>が<ruby>降<rt>ふ</rt></ruby>って<ruby>困<rt>こま</rt></ruby>った」と<ruby>被害<rt>ひがい</rt></ruby>を<ruby>言<rt>い</rt></ruby>いたいときは「<ruby>雨<rt>あめ</rt></ruby>に<ruby>降<rt>ふ</rt></ruby>られる」と<ruby>受身<rt>うけみ</rt></ruby>にする。"
+      },
+      {
+            "id": "n4_d1_04",
+            "tag": "受身形：持ち主の受身（壊す）",
+            "before": "<ruby>私<rt>わたし</rt></ruby>は<ruby>弟<rt>おとうと</rt></ruby>に<ruby>大切<rt>たいせつ</rt></ruby>なカメラを",
+            "after": "。",
+            "choices": [
+                  "<ruby>壊<rt>こわ</rt></ruby>されました",
+                  "<ruby>壊<rt>こわ</rt></ruby>させました"
+            ],
+            "answer": 0,
+            "rule": "<ruby>人<rt>ひと</rt></ruby>に ＋ <ruby>自分<rt>じぶん</rt></ruby>の<ruby>物<rt>もの</rt></ruby>を ＋ <ruby>受身形<rt>うけみけい</rt></ruby>",
+            "memo": "「<ruby>壊<rt>こわ</rt></ruby>す（1グループ）」の<ruby>受身<rt>うけみ</rt></ruby>は「<ruby>壊<rt>こわ</rt></ruby>される」。「<ruby>壊<rt>こわ</rt></ruby>させる」は<ruby>使役<rt>しえき</rt></ruby>。"
+      },
+      {
+            "id": "n4_d1_05",
+            "tag": "受身形：無生物主語（開く）",
+            "before": "<ruby>来月<rt>らいげつ</rt></ruby>、<ruby>東京<rt>とうきょう</rt></ruby>でオリンピックが",
+            "after": "。",
+            "choices": [
+                  "<ruby>開<rt>ひら</rt></ruby>かれます",
+                  "<ruby>開<rt>ひら</rt></ruby>かせます"
+            ],
+            "answer": 0,
+            "rule": "<ruby>イベント<rt>いべんと</rt></ruby>・<ruby>会議<rt>かいぎ</rt></ruby>が ＋ <ruby>開<rt>ひら</rt></ruby>かれる／<ruby>行<rt>おこな</rt></ruby>われる",
+            "memo": "「オリンピックが（<ruby>誰<rt>だれ</rt></ruby>かによって）<ruby>開催<rt>かいさい</rt></ruby>される」という<ruby>事実<rt>じじつ</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>す<ruby>受身<rt>うけみ</rt></ruby>。"
+      },
+      {
+            "id": "n4_d1_06",
+            "tag": "受身形：作成・発明（建てる）",
+            "before": "このお<ruby>寺<rt>てら</rt></ruby>は500<ruby>年<rt>ねん</rt></ruby>くらい<ruby>前<rt>まえ</rt></ruby>に",
+            "after": "。",
+            "choices": [
+                  "<ruby>建<rt>た</rt></ruby>てられました",
+                  "<ruby>建<rt>た</rt></ruby>てさせました"
+            ],
+            "answer": 0,
+            "rule": "<ruby>建物<rt>たてもの</rt></ruby>・<ruby>作品<rt>さくひん</rt></ruby>が ＋ <ruby>建<rt>た</rt></ruby>てられる／<ruby>書<rt>か</rt></ruby>かれる",
+            "memo": "<ruby>建物<rt>たてもの</rt></ruby>や<ruby>本<rt>ほん</rt></ruby>・<ruby>絵<rt>え</rt></ruby>が<ruby>主語<rt>しゅご</rt></ruby>のときは<ruby>受身形<rt>うけみけい</rt></ruby>を<ruby>使<rt>つか</rt></ruby>う。「<ruby>建<rt>た</rt></ruby>てる」は2グループ。"
+      },
+      {
+            "id": "n4_d1_07",
+            "tag": "受身形：原料・材料（作る）",
+            "before": "この<ruby>お酒<rt>さけ</rt></ruby>は<ruby>米<rt>こめ</rt></ruby>から",
+            "after": "。",
+            "choices": [
+                  "<ruby>作<rt>つく</rt></ruby>られています",
+                  "<ruby>作<rt>つく</rt></ruby>らせています"
+            ],
+            "answer": 0,
+            "rule": "<ruby>製品<rt>せいひん</rt></ruby>は ＋ <ruby>原料<rt>げんりょう</rt></ruby>から ＋ <ruby>作<rt>つく</rt></ruby>られている",
+            "memo": "<ruby>原料<rt>げんりょう</rt></ruby>（<ruby>見<rt>み</rt></ruby>た<ruby>目<rt>め</rt></ruby>が<ruby>変<rt>か</rt></ruby>わるもの）は「から」、<ruby>材料<rt>ざいりょう</rt></ruby>（<ruby>木<rt>き</rt></ruby>など）は「で」を<ruby>使<rt>つか</rt></ruby>う。"
+      },
+      {
+            "id": "n4_d1_08",
+            "tag": "受身形：不規則動詞（する・来る）",
+            "before": "<ruby>駅<rt>えき</rt></ruby>の<ruby>前<rt>まえ</rt></ruby>で<ruby>知<rt>し</rt></ruby>らない<ruby>人<rt>ひと</rt></ruby>に<ruby>質問<rt>しつもん</rt></ruby>",
+            "after": "。",
+            "choices": [
+                  "されました",
+                  "させました"
+            ],
+            "answer": 0,
+            "rule": "3グループ<ruby>受身<rt>うけみ</rt></ruby>：する → される／<ruby>来<rt>く</rt></ruby>る → <ruby>来<rt>こ</rt></ruby>られる",
+            "memo": "「<ruby>質問<rt>しつもん</rt></ruby>する」の<ruby>受身<rt>うけみ</rt></ruby>は「<ruby>質問<rt>しつもん</rt></ruby>される」。「<ruby>質問<rt>しつもん</rt></ruby>させる」は<ruby>使役<rt>しえき</rt></ruby>。"
+      },
+      {
+            "id": "n4_d1_09",
+            "tag": "受身形：迷惑の受身（来る）",
+            "before": "<ruby>忙しい<rt>いそがしい</rt></ruby>ときに<ruby>友達<rt>ともだち</rt></ruby>に<ruby>家<rt>いえ</rt></ruby>へ",
+            "after": "、<ruby>仕事<rt>しごと</rt></ruby>ができませんでした。",
+            "choices": [
+                  "<ruby>来<rt>こ</rt></ruby>られて",
+                  "<ruby>来<rt>き</rt></ruby>られて"
+            ],
+            "answer": 0,
+            "rule": "3グループ「<ruby>来<rt>く</rt></ruby>る」の<ruby>受身<rt>うけみ</rt></ruby> ＝ <ruby>来<rt>こ</rt></ruby>られる（こられる）",
+            "memo": "「<ruby>来<rt>く</rt></ruby>る」の<ruby>受身<rt>うけみ</rt></ruby>の<ruby>読<rt>よ</rt></ruby>み<ruby>方<rt>かた</rt></ruby>に<ruby>注意<rt>ちゅうい</rt></ruby>。「きられる」ではなく「<ruby>来<rt>こ</rt></ruby>られる（こられる）」。"
+      },
+      {
+            "id": "n4_d1_10",
+            "tag": "受身 vs 能動（誘う）",
+            "before": "<ruby>先輩<rt>せんぱい</rt></ruby>に<ruby>食事<rt>しょくじ</rt></ruby>に",
+            "after": "ので、<ruby>一緒<rt>いっしょ</rt></ruby>に<ruby>行<rt>い</rt></ruby>くことにしました。",
+            "choices": [
+                  "<ruby>誘<rt>さそ</rt></ruby>われた",
+                  "<ruby>誘<rt>さそ</rt></ruby>った"
+            ],
+            "answer": 0,
+            "rule": "<ruby>相手<rt>あいて</rt></ruby>に ＋ 〜られる（invited by ~）",
+            "memo": "「<ruby>先輩<rt>せんぱい</rt></ruby>に」と「に」がついているので、<ruby>先輩<rt>せんぱい</rt></ruby>から<ruby>誘<rt>さそ</rt></ruby>われた<ruby>受身<rt>うけみ</rt></ruby>。「わ」に<ruby>変<rt>か</rt></ruby>わる1グループ。"
+      },
+      {
+            "id": "n4_d1_11",
+            "tag": "使役形：強制・指示（自動詞：行く）",
+            "before": "<ruby>部長<rt>ぶちょう</rt></ruby>は<ruby>田中<rt>たなか</rt></ruby>さんを<ruby>大阪<rt>おおさか</rt></ruby>へ<ruby>出張<rt>しゅっちょう</rt></ruby>（business trip）に",
+            "after": "。",
+            "choices": [
+                  "<ruby>行<rt>い</rt></ruby>かせました",
+                  "<ruby>行<rt>い</rt></ruby>かれました"
+            ],
+            "answer": 0,
+            "rule": "<ruby>自動詞<rt>じどうし</rt></ruby>の<ruby>使役<rt>しえき</rt></ruby>：<ruby>人<rt>ひと</rt></ruby>を ＋ <ruby>使役形<rt>しえきけい</rt></ruby>",
+            "memo": "「<ruby>部長<rt>ぶちょう</rt></ruby>が<ruby>田中<rt>たなか</rt></ruby>さんに<ruby>命令<rt>めいれい</rt></ruby>した」ので<ruby>使役形<rt>しえきけい</rt></ruby>。<ruby>自動詞<rt>じどうし</rt></ruby>なので<ruby>人<rt>ひと</rt></ruby>には「を」をつける。"
+      },
+      {
+            "id": "n4_d1_12",
+            "tag": "使役形：他動詞の助詞（人を vs 人に）",
+            "before": "<ruby>母<rt>はは</rt></ruby>は<ruby>子ども<rt>こども</rt></ruby>",
+            "after": "<ruby>野菜<rt>やさい</rt></ruby>を<ruby>食<rt>た</rt></ruby>べさせました。",
+            "choices": [
+                  "に",
+                  "を"
+            ],
+            "answer": 0,
+            "rule": "<ruby>他動詞<rt>たどうし</rt></ruby>の<ruby>使役<rt>しえき</rt></ruby>：<ruby>人<rt>ひと</rt></ruby>に ＋ 〜を ＋ <ruby>使役形<rt>しえきけい</rt></ruby>",
+            "memo": "「<ruby>野菜<rt>やさい</rt></ruby>を」と「を」がすでにあるので、<ruby>動<rt>うご</rt></ruby>く<ruby>人<rt>ひと</rt></ruby>（<ruby>子ども<rt>こども</rt></ruby>）には「に」をつける。"
+      },
+      {
+            "id": "n4_d1_13",
+            "tag": "使役形：自動詞の助詞（人を vs 人に）",
+            "before": "<ruby>先生<rt>せんせい</rt></ruby>は<ruby>学生<rt>がくせい</rt></ruby>",
+            "after": "<ruby>教室<rt>きょうしつ</rt></ruby>の<ruby>前<rt>まえ</rt></ruby>に<ruby>立<rt>た</rt></ruby>たせました。",
+            "choices": [
+                  "を",
+                  "が"
+            ],
+            "answer": 0,
+            "rule": "<ruby>自動詞<rt>じどうし</rt></ruby>の<ruby>使役<rt>しえき</rt></ruby>：<ruby>人<rt>ひと</rt></ruby>を ＋ <ruby>自動詞<rt>じどうし</rt></ruby><ruby>使役形<rt>しえきけい</rt></ruby>",
+            "memo": "「<ruby>立<rt>た</rt></ruby>つ」は<ruby>自動詞<rt>じどうし</rt></ruby>なので、<ruby>動作<rt>どうさ</rt></ruby>をする<ruby>人<rt>ひと</rt></ruby>（<ruby>学生<rt>がくせい</rt></ruby>）には「を」をつけるのが<ruby>基本<rt>きほん</rt></ruby>。"
+      },
+      {
+            "id": "n4_d1_14",
+            "tag": "使役形：許可（自由にさせる）",
+            "before": "<ruby>娘<rt>むすめ</rt></ruby>が「<ruby>留学<rt>りゅうがく</rt></ruby>したい」と<ruby>言<rt>い</rt></ruby>うので、<ruby>行<rt>い</rt></ruby>かせて",
+            "after": "と<ruby>思<rt>おも</rt></ruby>います。",
+            "choices": [
+                  "やろう",
+                  "くれよう"
+            ],
+            "answer": 0,
+            "rule": "<ruby>使役<rt>しえき</rt></ruby>て<ruby>形<rt>けい</rt></ruby> ＋ あげる／やる（let someone do）",
+            "memo": "<ruby>相手<rt>あいて</rt></ruby>がしたいことを「いいよ」と<ruby>許可<rt>きょか</rt></ruby>するときは「〜させてあげる／やる」を<ruby>使<rt>つか</rt></ruby>う。"
+      },
+      {
+            "id": "n4_d1_15",
+            "tag": "使役形：1グループ活用（書く）",
+            "before": "<ruby>先生<rt>せんせい</rt></ruby>は<ruby>学生<rt>がくせい</rt></ruby>に<ruby>漢字<rt>かんじ</rt></ruby>を10<ruby>回<rt>かい</rt></ruby>",
+            "after": "。",
+            "choices": [
+                  "<ruby>書<rt>か</rt></ruby>かせました",
+                  "<ruby>書<rt>か</rt></ruby>かれました"
+            ],
+            "answer": 0,
+            "rule": "1グループ<ruby>使役<rt>しえき</rt></ruby>：ない<ruby>形<rt>けい</rt></ruby> ＋ せる（<ruby>書<rt>か</rt></ruby>く → <ruby>書<rt>か</rt></ruby>かせる）",
+            "memo": "<ruby>先生<rt>せんせい</rt></ruby>が<ruby>学生<rt>がくせい</rt></ruby>に<ruby>指示<rt>しじ</rt></ruby>しているので<ruby>使役形<rt>しえきけい</rt></ruby>。「<ruby>書<rt>か</rt></ruby>かれました」は<ruby>受身<rt>うけみ</rt></ruby>。"
+      },
+      {
+            "id": "n4_d1_16",
+            "tag": "使役形：2グループ活用（調べる）",
+            "before": "<ruby>部長<rt>ぶちょう</rt></ruby>は<ruby>私<rt>わたし</rt></ruby>にその<ruby>会社<rt>かいしゃ</rt></ruby>について",
+            "after": "。",
+            "choices": [
+                  "<ruby>調<rt>しら</rt></ruby>べさせました",
+                  "<ruby>調<rt>しら</rt></ruby>べられました"
+            ],
+            "answer": 0,
+            "rule": "2グループ<ruby>使役<rt>しえき</rt></ruby>：ます<ruby>形<rt>けい</rt></ruby>（×ます） ＋ させる",
+            "memo": "2グループは「させる」をつける。「<ruby>調<rt>しら</rt></ruby>べられる」は<ruby>受身<rt>うけみ</rt></ruby>または<ruby>可能<rt>かのう</rt></ruby>。"
+      },
+      {
+            "id": "n4_d1_17",
+            "tag": "使役形：3グループ活用（する・来る）",
+            "before": "<ruby>先生<rt>せんせい</rt></ruby>は<ruby>遅刻<rt>ちこく</rt></ruby>した<ruby>学生<rt>がくせい</rt></ruby>を<ruby>職員室<rt>しょくいんしつ</rt></ruby>（teachers' room）へ",
+            "after": "。",
+            "choices": [
+                  "<ruby>来<rt>こ</rt></ruby>させました",
+                  "<ruby>来<rt>き</rt></ruby>させました"
+            ],
+            "answer": 0,
+            "rule": "3グループ<ruby>使役<rt>しえき</rt></ruby>：する → させる／<ruby>来<rt>く</rt></ruby>る → <ruby>来<rt>こ</rt></ruby>させる（こさせる）",
+            "memo": "「<ruby>来<rt>く</rt></ruby>る」の<ruby>使役<rt>しえき</rt></ruby>は「<ruby>来<rt>こ</rt></ruby>させる（こさせる）」。「きさせる」は<ruby>間違<rt>まちが</rt></ruby>い。"
+      },
+      {
+            "id": "n4_d1_18",
+            "tag": "使役形：<ruby>感情<rt>かんじょう</rt></ruby>の使役（心配させる）",
+            "before": "<ruby>夜遅<rt>よるおそ</rt></ruby>くまで<ruby>連絡<rt>れんらく</rt></ruby>しなかったので、<ruby>両親<rt>りょうしん</rt></ruby>を",
+            "after": "しまいました。",
+            "choices": [
+                  "<ruby>心配<rt>しんぱい</rt></ruby>させて",
+                  "<ruby>心配<rt>しんぱい</rt></ruby>されて"
+            ],
+            "answer": 0,
+            "rule": "<ruby>人<rt>ひと</rt></ruby>を ＋ <ruby>心配<rt>しんぱい</rt></ruby>させる／<ruby>驚<rt>おどろ</rt></ruby>かせる／<ruby>喜<rt>よろこ</rt></ruby>ばせる",
+            "memo": "「<ruby>両親<rt>りょうしん</rt></ruby>が<ruby>心配<rt>しんぱい</rt></ruby>する」という<ruby>気持ち<rt>きもち</rt></ruby>を<ruby>起<rt>お</rt></ruby>こさせたときは「<ruby>人<rt>ひと</rt></ruby>を＋<ruby>感情<rt>かんじょう</rt></ruby><ruby>使役<rt>しえき</rt></ruby>」を<ruby>使<rt>つか</rt></ruby>う。"
+      },
+      {
+            "id": "n4_d1_19",
+            "tag": "使役＋いただく：丁寧な許可依頼",
+            "before": "<ruby>体調<rt>たいちょう</rt></ruby>が<ruby>悪<rt>わる</rt></ruby>いので、<ruby>今日<rt>きょう</rt></ruby>は<ruby>早<rt>はや</rt></ruby>く<ruby>帰<rt>かえ</rt></ruby>らせて",
+            "after": "。",
+            "choices": [
+                  "いただけませんか",
+                  "くださいませんか"
+            ],
+            "answer": 0,
+            "rule": "<ruby>使役<rt>しえき</rt></ruby>て<ruby>形<rt>けい</rt></ruby> ＋ いただけませんか（May I ~?）",
+            "memo": "<ruby>自分<rt>じぶん</rt></ruby>が「<ruby>帰<rt>かえ</rt></ruby>る」<ruby>許可<rt>きょか</rt></ruby>をもらうときは「〜させていただけませんか」と<ruby>使役<rt>しえき</rt></ruby>＋いただくにする。"
+      },
+      {
+            "id": "n4_d1_20",
+            "tag": "使役＋もらう：許可の報告",
+            "before": "<ruby>店長<rt>てんちょう</rt></ruby>に<ruby>頼<rt>たの</rt></ruby>んで、<ruby>明日<rt>あした</rt></ruby>は<ruby>アルバイト<rt>あるばいと</rt></ruby>を",
+            "after": "ことになりました。",
+            "choices": [
+                  "<ruby>休<rt>やす</rt></ruby>ませてもらう",
+                  "<ruby>休<rt>やす</rt></ruby>まされる"
+            ],
+            "answer": 0,
+            "rule": "<ruby>使役<rt>しえき</rt></ruby>て<ruby>形<rt>けい</rt></ruby> ＋ もらう（be allowed to ~）",
+            "memo": "「<ruby>休<rt>やす</rt></ruby>ませて<ruby>感謝<rt>かんしゃ</rt></ruby>している（<ruby>許可<rt>きょか</rt></ruby>をもらった）」ときは「〜させてもらう」。<ruby>嫌<rt>いや</rt></ruby>なときは「〜させられる」。"
+      },
+      {
+            "id": "n4_d1_21",
+            "tag": "使役受身：無理やりさせられた（飲む）",
+            "before": "<ruby>昨日<rt>きのう</rt></ruby>の<ruby>飲<rt>の</rt></ruby>み<ruby>会<rt>かい</rt></ruby>で、<ruby>先輩<rt>せんぱい</rt></ruby>にお<ruby>酒<rt>さけ</rt></ruby>をたくさん",
+            "after": "。",
+            "choices": [
+                  "<ruby>飲<rt>の</rt></ruby>まされました",
+                  "<ruby>飲<rt>の</rt></ruby>ませました"
+            ],
+            "answer": 0,
+            "rule": "1グループ<ruby>使役受身<rt>しえきうけみ</rt></ruby>：<ruby>飲<rt>の</rt></ruby>ませられる → <ruby>飲<rt>の</rt></ruby>まされる",
+            "memo": "<ruby>自分<rt>じぶん</rt></ruby>は<ruby>飲<rt>の</rt></ruby>みたくなかったのに<ruby>強制<rt>きょうせい</rt></ruby>されたので<ruby>使役受身<rt>しえきうけみ</rt></ruby>。1グループは「〜される」に<ruby>短縮<rt>たんしゅく</rt></ruby>できる。"
+      },
+      {
+            "id": "n4_d1_22",
+            "tag": "使役受身：縮約形（待つ）",
+            "before": "<ruby>病院<rt>びょういん</rt></ruby>で2<ruby>時間<rt>じかん</rt></ruby>も",
+            "after": "、とても<ruby>疲<rt>つか</rt></ruby>れました。",
+            "choices": [
+                  "<ruby>待<rt>ま</rt></ruby>たされて",
+                  "<ruby>待<rt>ま</rt></ruby>たせて"
+            ],
+            "answer": 0,
+            "rule": "1グループ<ruby>使役受身<rt>しえきうけみ</rt></ruby>：<ruby>待<rt>ま</rt></ruby>たせられる → <ruby>待<rt>ま</rt></ruby>たされる",
+            "memo": "「<ruby>私<rt>わたし</rt></ruby>が<ruby>待<rt>ま</rt></ruby>たされた（<ruby>被害<rt>ひがい</rt></ruby>）」なので<ruby>使役受身<rt>しえきうけみ</rt></ruby>。「<ruby>待<rt>ま</rt></ruby>たせて」は<ruby>相手<rt>あいて</rt></ruby>を<ruby>待<rt>ま</rt></ruby>たせる<ruby>意味<rt>いみ</rt></ruby>になる。"
+      },
+      {
+            "id": "n4_d1_23",
+            "tag": "使役受身：縮約形（買う）",
+            "before": "<ruby>デパート<rt>でぱーと</rt></ruby>で<ruby>子ども<rt>こども</rt></ruby>に<ruby>高<rt>たか</rt></ruby>いおもちゃを",
+            "after": "しまいました。",
+            "choices": [
+                  "<ruby>買<rt>か</rt></ruby>わされて",
+                  "<ruby>買<rt>か</rt></ruby>われて"
+            ],
+            "answer": 0,
+            "rule": "1グループ<ruby>使役受身<rt>しえきうけみ</rt></ruby>：<ruby>買<rt>か</rt></ruby>わせられる → <ruby>買<rt>か</rt></ruby>わされる",
+            "memo": "<ruby>子ども<rt>こども</rt></ruby>にねだられて「<ruby>私<rt>わたし</rt></ruby>が<ruby>買<rt>か</rt></ruby>うことになった」ので<ruby>使役受身<rt>しえきうけみ</rt></ruby>「<ruby>買<rt>か</rt></ruby>わされる」。"
+      },
+      {
+            "id": "n4_d1_24",
+            "tag": "使役受身：2グループ（食べる）",
+            "before": "<ruby>子<rt>こ</rt></ruby>どものころ、<ruby>嫌<rt>きら</rt></ruby>いなピーマンを<ruby>毎日<rt>まいにち</rt></ruby>",
+            "after": "。",
+            "choices": [
+                  "<ruby>食<rt>た</rt></ruby>べさせられました",
+                  "<ruby>食<rt>た</rt></ruby>べられました"
+            ],
+            "answer": 0,
+            "rule": "2グループ<ruby>使役受身<rt>しえきうけみ</rt></ruby>：<ruby>食<rt>た</rt></ruby>べさせる ＋ られる → <ruby>食<rt>た</rt></ruby>べさせられる",
+            "memo": "2グループは<ruby>短<rt>みじか</rt></ruby>くならない。「<ruby>食<rt>た</rt></ruby>べさせられる」の<ruby>形<rt>かたち</rt></ruby>をそのまま<ruby>覚<rt>おぼ</rt></ruby>える。"
+      },
+      {
+            "id": "n4_d1_25",
+            "tag": "使役受身：3グループ（する）",
+            "before": "<ruby>部活<rt>ぶかつ</rt></ruby>（club activity）で、グラウンドを10<ruby>周<rt>しゅう</rt></ruby>も<ruby>走<rt>はし</rt></ruby>る<ruby>練習<rt>れんしゅう</rt></ruby>を",
+            "after": "。",
+            "choices": [
+                  "させられました",
+                  "されました"
+            ],
+            "answer": 0,
+            "rule": "3グループ<ruby>使役受身<rt>しえきうけみ</rt></ruby>：する → させられる",
+            "memo": "<ruby>先輩<rt>せんぱい</rt></ruby>やコーチに「<ruby>練習<rt>れんしゅう</rt></ruby>をさせられた（forced to practice）」ので<ruby>使役受身<rt>しえきうけみ</rt></ruby>。"
+      },
+      {
+            "id": "n4_d1_26",
+            "tag": "使役受身：1グループ「す」で終わる動詞",
+            "before": "パーティーで<ruby>みんな<rt>みんな</rt></ruby>の<ruby>前<rt>まえ</rt></ruby>で<ruby>歌<rt>うた</rt></ruby>を<ruby>歌<rt>うた</rt></ruby>う<ruby>話<rt>はなし</rt></ruby>を",
+            "after": "、<ruby>恥<rt>は</rt></ruby>ずかしかったです。",
+            "choices": [
+                  "<ruby>話<rt>はな</rt></ruby>させられて",
+                  "<ruby>話<rt>はな</rt></ruby>されて"
+            ],
+            "answer": 0,
+            "rule": "「〜す」の<ruby>使役受身<rt>しえきうけみ</rt></ruby>：<ruby>話<rt>はな</rt></ruby>させられる（×<ruby>話<rt>はな</rt></ruby>さされるは<ruby>不可<rt>ふか</rt></ruby>）",
+            "memo": "「<ruby>話<rt>はな</rt></ruby>す」「<ruby>出<rt>だ</rt></ruby>す」など「す」で<ruby>終<rt>お</rt></ruby>わる1グループは「〜させられる」だけ（<ruby>短縮<rt>たんしゅく</rt></ruby>しない）。"
+      },
+      {
+            "id": "n4_d1_27",
+            "tag": "視点の区別：受身 vs 使役受身",
+            "before": "<ruby>私<rt>わたし</rt></ruby>は<ruby>犬<rt>いぬ</rt></ruby>に<ruby>手<rt>て</rt></ruby>を",
+            "after": "、<ruby>病院<rt>びょういん</rt></ruby>へ<ruby>行<rt>い</rt></ruby>きました。",
+            "choices": [
+                  "かまれて",
+                  "かまされて"
+            ],
+            "answer": 0,
+            "rule": "<ruby>相手<rt>あいて</rt></ruby>が<ruby>私<rt>わたし</rt></ruby>にする ＝ <ruby>受身<rt>うけみ</rt></ruby>／<ruby>私<rt>わたし</rt></ruby>がする ＝ <ruby>使役受身<rt>しえきうけみ</rt></ruby>",
+            "memo": "かんだのは「<ruby>犬<rt>いぬ</rt></ruby>」なので<ruby>普通<rt>ふつう</rt></ruby>の<ruby>受身<rt>うけみ</rt></ruby>「かまれて」。「かまされて」は「<ruby>私<rt>わたし</rt></ruby>が<ruby>犬<rt>いぬ</rt></ruby>をかむ」<ruby>意味<rt>いみ</rt></ruby>になる。"
+      },
+      {
+            "id": "n4_d1_28",
+            "tag": "視点の区別：受身 vs 使役",
+            "before": "<ruby>部長<rt>ぶちょう</rt></ruby>は<ruby>忙<rt>いそが</rt></ruby>しそうだったので、<ruby>私<rt>わたし</rt></ruby>が<ruby>代<rt>か</rt></ruby>わりに<ruby>資料<rt>しりょう</rt></ruby>を",
+            "after": "。",
+            "choices": [
+                  "コピーさせられました",
+                  "コピーさせました"
+            ],
+            "answer": 0,
+            "rule": "<ruby>主語<rt>しゅご</rt></ruby>が「<ruby>私<rt>わたし</rt></ruby>」＋<ruby>指示<rt>しじ</rt></ruby>された ＝ <ruby>使役受身<rt>しえきうけみ</rt></ruby>",
+            "memo": "<ruby>主語<rt>しゅご</rt></ruby>は「<ruby>私<rt>わたし</rt></ruby>が」。<ruby>部長<rt>ぶちょう</rt></ruby>に<ruby>頼<rt>たの</rt></ruby>まれて「<ruby>私<rt>わたし</rt></ruby>がコピーした」ので<ruby>使役受身<rt>しえきうけみ</rt></ruby>。"
+      },
+      {
+            "id": "n4_d1_29",
+            "tag": "過去問スタイル：レストランでの会話",
+            "before": "「すみません。15<ruby>分<rt>ふん</rt></ruby>ぐらい<ruby>前<rt>まえ</rt></ruby>に<ruby>店員<rt>てんいん</rt></ruby>に『ここで<ruby>待<rt>ま</rt></ruby>て』って",
+            "after": "けど、まだですか。」",
+            "choices": [
+                  "<ruby>言<rt>い</rt></ruby>われたんです",
+                  "<ruby>言<rt>い</rt></ruby>わせたんです"
+            ],
+            "answer": 0,
+            "rule": "<ruby>相手<rt>あいて</rt></ruby>に「〜しろ」と ＋ <ruby>言<rt>い</rt></ruby>われる（was told to ~）",
+            "memo": "N3<ruby>過去問<rt>かこもん</rt></ruby>でも<ruby>出題<rt>しゅつだい</rt></ruby>。<ruby>店員<rt>てんいん</rt></ruby>が<ruby>客<rt>きゃく</rt></ruby>に<ruby>言<rt>い</rt></ruby>ったので、<ruby>客<rt>きゃく</rt></ruby>からは「<ruby>言<rt>い</rt></ruby>われた」になる。"
+      },
+      {
+            "id": "n4_d1_30",
+            "tag": "受身形：発見・呼び方（言う）",
+            "before": "この<ruby>花<rt>はな</rt></ruby>は<ruby>日本<rt>にほん</rt></ruby>で「<ruby>さくら<rt>さくら</rt></ruby>」と",
+            "after": "。",
+            "choices": [
+                  "<ruby>言<rt>い</rt></ruby>われています",
+                  "<ruby>言<rt>い</rt></ruby>わせています"
+            ],
+            "answer": 0,
+            "rule": "「〜」と ＋ <ruby>言<rt>い</rt></ruby>われている／<ruby>呼<rt>よ</rt></ruby>ばれている",
+            "memo": "「みんなに〜と<ruby>呼<rt>よ</rt></ruby>ばれている（is called ~）」という<ruby>一般的事実<rt>いっぱんてきじじつ</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>す<ruby>受身<rt>うけみ</rt></ruby>。"
+      }
+];
+
+    const STORAGE_KEY = "jlpt_n4_deck01_v1";
+
+    let state = {
+      order: CARDS.map((_, i) => i), index: 0, selectedChoice: null,
+      reviewMap: {}, onlyReview: false, rubyOn: true, touchStartX: null, touchStartY: null
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === "object") {
+          if (parsed.reviewMap) state.reviewMap = parsed.reviewMap;
+          if (typeof parsed.rubyOn === "boolean") state.rubyOn = parsed.rubyOn;
+          if (Array.isArray(parsed.order) && parsed.order.length === CARDS.length) state.order = parsed.order;
+          if (typeof parsed.index === "number") state.index = parsed.index;
+        }
+      } catch (e) {}
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          reviewMap: state.reviewMap, rubyOn: state.rubyOn, order: state.order, index: state.index
+        }));
+      } catch (e) {}
+    }
+
+    function getVisibleCards() {
+      const list = state.order.map(idx => CARDS[idx]);
+      return state.onlyReview ? list.filter(c => !!state.reviewMap[c.id]) : list;
+    }
+
+    function updateHeader() {
+      const reviewCount = CARDS.filter(c => !!state.reviewMap[c.id]).length;
+      const visible = getVisibleCards();
+      const labelEl = document.getElementById("progress-label");
+      if (visible.length === 0) {
+        labelEl.textContent = "0 / 0";
+        document.getElementById("progress-fill").style.width = "0%";
+      } else {
+        const pos = Math.min(state.index + 1, visible.length);
+        labelEl.textContent = `${pos} / ${visible.length}`;
+        document.getElementById("progress-fill").style.width = Math.round((pos / visible.length) * 100) + "%";
+      }
+      const revBtn = document.getElementById("btn-filter-review");
+      revBtn.classList.toggle("review-filter-active", state.onlyReview);
+      revBtn.innerHTML = `★<ruby>要復習<rt>ようふくしゅう</rt></ruby>(${reviewCount})`;
+      document.getElementById("btn-ruby").classList.toggle("active", state.rubyOn);
+      document.body.classList.toggle("no-ruby", !state.rubyOn);
+    }
+
+    function render() {
+      updateHeader();
+      const container = document.getElementById("card-container");
+      const visible = getVisibleCards();
+
+      if (visible.length === 0) {
+        container.innerHTML = `
+          <div class="empty-view">
+            <p style="font-weight:700; font-size:1.05rem; margin:0;">★<ruby>要復習<rt>ようふくしゅう</rt></ruby>のカードはありません</p>
+            <p style="color:var(--ink-sub); font-size:0.86rem; margin:0;"><ruby>間違<rt>まちが</rt></ruby>えた<ruby>問題<rt>もんだい</rt></ruby>やチェックした<ruby>問題<rt>もんだい</rt></ruby>がここにたまります。</p>
+            <button type="button" class="mini-btn active" style="height:38px; padding:0 16px;" onclick="toggleReviewFilter()">すべてのカードを<ruby>表示<rt>ひょうじ</rt></ruby></button>
+          </div>`;
+        return;
+      }
+
+      if (state.index >= visible.length) state.index = 0;
+      if (state.index < 0) state.index = visible.length - 1;
+
+      const card = visible[state.index];
+      const isFlagged = !!state.reviewMap[card.id];
+      const answered = state.selectedChoice !== null;
+
+      let blankText = "＿＿", blankClass = "blank-slot";
+      if (answered) {
+        blankText = card.choices[card.answer];
+        blankClass += (state.selectedChoice === card.answer) ? " filled-ok" : " filled-ng";
+      }
+
+      const choicesHtml = [0, 1].map(idx => {
+        const label = idx === 0 ? "A" : "B";
+        let btnClass = "choice-btn", markHtml = "";
+        if (answered) {
+          if (idx === card.answer) { btnClass += " state-correct"; markHtml = `<span class="choice-mark">○ <ruby>正解<rt>せいかい</rt></ruby></span>`; }
+          else if (idx === state.selectedChoice) { btnClass += " state-wrong"; markHtml = `<span class="choice-mark">✕ <ruby>誤答<rt>ごとう</rt></ruby></span>`; }
+          else { btnClass += " state-dimmed"; }
+        }
+        return `
+          <button type="button" class="${btnClass}" onclick="selectChoice(${idx})">
+            <span class="choice-left"><span class="choice-badge">${label}</span><span>${card.choices[idx]}</span></span>
+            ${markHtml}
+          </button>`;
+      }).join("");
+
+      container.innerHTML = `
+        <div class="card-head">
+          <span class="tag">${card.tag}</span>
+          <button type="button" class="review-toggle-btn ${isFlagged ? "is-flagged" : ""}" onclick="toggleCardFlag('${card.id}')">
+            ${isFlagged ? "★ <ruby>要復習<rt>ようふくしゅう</rt></ruby>" : "☆ <ruby>復習<rt>ふくしゅう</rt></ruby>チェック"}
+          </button>
+        </div>
+        <div class="card-body">
+          <p class="question-sentence">${card.before}<span class="${blankClass}">${blankText}</span>${card.after}</p>
+          <div class="choices-grid">${choicesHtml}</div>
+          <div class="explain-panel ${answered ? "" : "hidden"}">
+            <div class="rule-line"><span class="rule-label">[<ruby>接続<rt>せつぞく</rt></ruby>]</span>${card.rule}</div>
+            <div class="memo-line"><span class="memo-label">[<ruby>核心<rt>かくしん</rt></ruby>]</span>${card.memo}</div>
+          </div>
+        </div>`;
+    }
+
+    function selectChoice(idx) {
+      const visible = getVisibleCards();
+      if (visible.length === 0) return;
+      const card = visible[state.index];
+      state.selectedChoice = idx;
+      if (idx !== card.answer) { state.reviewMap[card.id] = true; saveState(); }
+      render();
+    }
+
+    function toggleCardFlag(cardId) {
+      if (state.reviewMap[cardId]) delete state.reviewMap[cardId];
+      else state.reviewMap[cardId] = true;
+      saveState(); render();
+    }
+
+    function animateAndMove(direction) {
+      const visible = getVisibleCards();
+      if (visible.length <= 1) return;
+      const el = document.getElementById("card-container");
+      el.classList.add(direction === "next" ? "slide-left" : "slide-right");
+      setTimeout(() => {
+        state.index = direction === "next" ? (state.index + 1) % visible.length : (state.index - 1 + visible.length) % visible.length;
+        state.selectedChoice = null; saveState(); render();
+        el.classList.remove("slide-left", "slide-right");
+      }, 110);
+    }
+
+    function nextCard() { animateAndMove("next"); }
+    function prevCard() { animateAndMove("prev"); }
+    function toggleRuby() { state.rubyOn = !state.rubyOn; saveState(); render(); }
+    function toggleReviewFilter() { state.onlyReview = !state.onlyReview; state.index = 0; state.selectedChoice = null; render(); }
+    function shuffleCards() {
+      for (let i = state.order.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [state.order[i], state.order[j]] = [state.order[j], state.order[i]];
+      }
+      state.index = 0; state.selectedChoice = null; saveState(); render();
+    }
+
+    const cardEl = document.getElementById("card-container");
+    cardEl.addEventListener("touchstart", (e) => {
+      if (!e.changedTouches || !e.changedTouches.length) return;
+      state.touchStartX = e.changedTouches[0].clientX; state.touchStartY = e.changedTouches[0].clientY;
+    }, { passive: true });
+    cardEl.addEventListener("touchend", (e) => {
+      if (state.touchStartX === null || !e.changedTouches || !e.changedTouches.length) return;
+      const dx = e.changedTouches[0].clientX - state.touchStartX;
+      const dy = e.changedTouches[0].clientY - state.touchStartY;
+      state.touchStartX = null; state.touchStartY = null;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.4) { dx < 0 ? nextCard() : prevCard(); }
+    }, { passive: true });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") nextCard();
+      else if (e.key === "ArrowLeft") prevCard();
+      else if (e.key === "1" || e.key.toLowerCase() === "a") selectChoice(0);
+      else if (e.key === "2" || e.key.toLowerCase() === "b") selectChoice(1);
+    });
+
+    loadState(); render();
+  </script>
+</body>
+</html>
