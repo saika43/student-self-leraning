@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>N3 文法2択フラッシュカード ④文章の文法（問題3）</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f5f4ef;
+      --card-bg: #ffffff;
+      --ink: #1e2022;
+      --ink-sub: #5c6166;
+      --border: #dcd8ce;
+      --accent: #24476e;
+      --accent-light: #e8eef5;
+      --ok: #1b7a43;
+      --ok-bg: #e7f6ed;
+      --ok-border: #1b7a43;
+      --ng: #c43225;
+      --ng-bg: #fdeceb;
+      --ng-border: #c43225;
+      --star: #b87400;
+      --star-bg: #fff5e0;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      margin: 0; padding: 0; height: 100dvh; overflow: hidden;
+      background: var(--bg); color: var(--ink);
+      font-family: 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
+      overscroll-behavior-x: none;
+    }
+
+    ruby { ruby-align: center; }
+    rt { font-size: 0.55em; font-weight: 500; color: #4f565c; letter-spacing: 0; user-select: none; }
+    body.no-ruby rt { display: none; }
+
+    .app {
+      display: flex; flex-direction: column; height: 100dvh;
+      max-width: 520px; margin: 0 auto; padding: 8px 12px 10px; gap: 7px;
+    }
+
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 6px; min-height: 34px; flex-shrink: 0;
+    }
+    .title-group { display: flex; align-items: center; gap: 7px; min-width: 0; }
+    .badge-level {
+      background: var(--accent); color: #fff; font-size: 0.72rem;
+      font-weight: 700; padding: 2px 7px; border-radius: 5px; flex-shrink: 0;
+    }
+    .progress-text { font-size: 0.85rem; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .top-actions { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
+
+    .mini-btn {
+      height: 30px; padding: 0 8px; border-radius: 6px; border: 1px solid var(--border);
+      background: var(--card-bg); color: var(--ink); font-size: 0.74rem; font-weight: 500;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 3px;
+    }
+    .mini-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .mini-btn.review-filter-active { background: var(--star); color: #fff; border-color: var(--star); }
+
+    .progress-bar { height: 3px; background: #e2dfd7; border-radius: 99px; overflow: hidden; flex-shrink: 0; }
+    .progress-fill { height: 100%; width: 0%; background: var(--accent); transition: width 0.2s ease; }
+
+    .card {
+      flex: 1; min-height: 0; background: var(--card-bg); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 12px 14px; display: flex; flex-direction: column;
+      justify-content: space-between; box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+      overflow: hidden; touch-action: pan-y; transition: transform 0.16s ease, opacity 0.16s ease;
+    }
+    .card.slide-left { transform: translateX(-14px); opacity: 0.6; }
+    .card.slide-right { transform: translateX(14px); opacity: 0.6; }
+
+    .card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-shrink: 0; }
+    .tag {
+      font-size: 0.72rem; font-weight: 700; color: var(--accent); background: var(--accent-light);
+      padding: 3px 8px; border-radius: 5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+
+    .review-toggle-btn {
+      height: 30px; padding: 0 10px; border-radius: 99px; border: 1px solid var(--border);
+      background: #faf9f6; color: var(--ink-sub); font-size: 0.75rem; font-weight: 700;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 4px; flex-shrink: 0;
+    }
+    .review-toggle-btn.is-flagged { background: var(--star-bg); border-color: var(--star); color: var(--star); }
+
+    .card-body { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 10px; min-height: 0; }
+    .question-sentence {
+      font-size: clamp(1.04rem, 4.1vw, 1.2rem); font-weight: 500; line-height: 1.9;
+      margin: 0; word-break: keep-all; overflow-wrap: anywhere;
+    }
+
+    .blank-slot {
+      display: inline-block; min-width: 4.2em; text-align: center;
+      border-bottom: 2.5px solid var(--accent); color: var(--accent);
+      font-weight: 700; padding: 0 4px; margin: 0 2px;
+    }
+    .blank-slot.filled-ok { border-bottom-color: var(--ok); color: var(--ok); background: var(--ok-bg); border-radius: 4px; }
+    .blank-slot.filled-ng { border-bottom-color: var(--ng); color: var(--ng); background: var(--ng-bg); border-radius: 4px; }
+
+    .choices-grid { display: grid; grid-template-columns: 1fr; gap: 8px; flex-shrink: 0; }
+    .choice-btn {
+      width: 100%; min-height: 46px; padding: 7px 12px; border-radius: 10px;
+      border: 2px solid var(--border); background: #faf9f6; color: var(--ink);
+      font-size: 0.98rem; font-weight: 700; line-height: 1.7; text-align: left;
+      cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .choice-left { display: flex; align-items: center; gap: 9px; }
+    .choice-badge {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 22px; height: 22px; border-radius: 50%; background: #e5e2d9;
+      color: var(--ink); font-size: 0.74rem; font-weight: 700; flex-shrink: 0;
+    }
+    .choice-mark { font-size: 0.85rem; font-weight: 700; flex-shrink: 0; }
+
+    .choice-btn.state-correct { border-color: var(--ok-border); background: var(--ok-bg); color: var(--ok); }
+    .choice-btn.state-correct .choice-badge { background: var(--ok); color: #fff; }
+    .choice-btn.state-wrong { border-color: var(--ng-border); background: var(--ng-bg); color: var(--ng); }
+    .choice-btn.state-wrong .choice-badge { background: var(--ng); color: #fff; }
+    .choice-btn.state-dimmed { opacity: 0.55; }
+
+    .explain-panel { display: flex; flex-direction: column; gap: 6px; padding-top: 4px; animation: fadeIn 0.16s ease; }
+    .explain-panel.hidden { display: none; }
+    .rule-line {
+      background: #f3f2ed; border-left: 3px solid var(--accent);
+      padding: 5px 9px; border-radius: 0 6px 6px 0; font-size: 0.81rem; line-height: 1.7;
+    }
+    .rule-label { font-weight: 700; color: var(--accent); margin-right: 4px; }
+    .memo-line {
+      background: #fffdf6; border: 1px solid #e6dec8;
+      padding: 5px 9px; border-radius: 6px; font-size: 0.81rem; line-height: 1.7;
+    }
+    .memo-label { font-weight: 700; color: #8a5a00; margin-right: 4px; }
+
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: translateY(0); } }
+
+    .bottom-nav {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 34px; padding: 0 4px; flex-shrink: 0; font-size: 0.78rem; color: var(--ink-sub);
+    }
+    .nav-link {
+      background: none; border: none; color: var(--ink); font-size: 0.82rem;
+      font-weight: 700; padding: 6px 10px; cursor: pointer; border-radius: 6px;
+    }
+    .swipe-hint { font-size: 0.73rem; color: var(--ink-sub); }
+    .empty-view {
+      flex: 1; display: flex; flex-direction: column; align-items: center;
+      justify-content: center; text-align: center; gap: 12px; padding: 16px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="title-group">
+        <span class="badge-level">N3 <ruby>問題<rt>もんだい</rt></ruby>3</span>
+        <span class="progress-text" id="progress-label">1 / 30</span>
+      </div>
+      <div class="top-actions">
+        <button type="button" class="mini-btn" id="btn-filter-review" onclick="toggleReviewFilter()">
+          ★<ruby>要復習<rt>ようふくしゅう</rt></ruby>(0)
+        </button>
+        <button type="button" class="mini-btn active" id="btn-ruby" onclick="toggleRuby()">ふりがな</button>
+        <button type="button" class="mini-btn" onclick="shuffleCards()" title="シャッフル">⇄</button>
+      </div>
+    </header>
+
+    <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+    <main class="card" id="card-container"></main>
+
+    <footer class="bottom-nav">
+      <button type="button" class="nav-link" onclick="prevCard()">‹ <ruby>前<rt>まえ</rt></ruby>へ</button>
+      <span class="swipe-hint"><ruby>左右<rt>さゆう</rt></ruby>フリックで<ruby>移動<rt>いどう</rt></ruby></span>
+      <button type="button" class="nav-link" onclick="nextCard()"><ruby>次<rt>つぎ</rt></ruby>へ ›</button>
+    </footer>
+  </div>
+
+  <script>
+  const CARDS = [
+      {
+        id: "n3_d4_01",
+        tag: "接続詞：逆接（ところが）",
+        before: "<ruby>私<rt>わたし</rt></ruby>は<ruby>天気<rt>てんき</rt></ruby>の<ruby>話<rt>はなし</rt></ruby>を<ruby>自分<rt>じぶん</rt></ruby>からはしていませんでした。",
+        after: "、ある<ruby>冬<rt>ふゆ</rt></ruby>の<ruby>朝<rt>あさ</rt></ruby>、<ruby>自然<rt>しぜん</rt></ruby>に「<ruby>寒<rt>さむ</rt></ruby>いね」と<ruby>言<rt>い</rt></ruby>っていました。",
+        choices: ["ところが", "つまり"],
+        answer: 0,
+        rule: "<ruby>前文<rt>ぜんぶん</rt></ruby>の<ruby>内容<rt>ないよう</rt></ruby> ＋ ところが ＋ <ruby>予想外<rt>よそうがい</rt></ruby>の<ruby>展開<rt>てんかい</rt></ruby>",
+        memo: "「していなかった」のあとに「<ruby>自然<rt>しぜん</rt></ruby>に<ruby>言<rt>い</rt></ruby>った」と<ruby>予想外<rt>よそうがい</rt></ruby>のことが<ruby>起<rt>お</rt></ruby>きたので「ところが」。"
+      },
+      {
+        id: "n3_d4_02",
+        tag: "接続詞：逆接（けれども）",
+        before: "日本では多くの<ruby>人<rt>ひと</rt></ruby>があいさつのあとに<ruby>天気<rt>てんき</rt></ruby>の<ruby>話<rt>はなし</rt></ruby>をします。",
+        after: "、<ruby>私<rt>わたし</rt></ruby>の<ruby>国<rt>くに</rt></ruby>ではあまりしません。",
+        choices: ["けれども", "すると"],
+        answer: 0,
+        rule: "Aの<ruby>事実<rt>じじつ</rt></ruby> ＋ けれども ＋ Aと<ruby>反対<rt>はんたい</rt></ruby>の<ruby>事実<rt>じじつ</rt></ruby>",
+        memo: "<ruby>日本<rt>にほん</rt></ruby>と<ruby>自分<rt>じぶん</rt></ruby>の<ruby>国<rt>くに</rt></ruby>を<ruby>対比<rt>たいひ</rt></ruby>（contrast）して<ruby>違<rt>ちが</rt></ruby>いを<ruby>言<rt>い</rt></ruby>うときは「けれども／しかし」。"
+      },
+      {
+        id: "n3_d4_03",
+        tag: "接続詞：因果結果（その結果）",
+        before: "<ruby>毎日<rt>まいにち</rt></ruby>30<ruby>分<rt>ぷん</rt></ruby><ruby>歩<rt>ある</rt></ruby>くことにしました。",
+        after: "、<ruby>体重<rt>たいじゅう</rt></ruby>が3キロ<ruby>減<rt>へ</rt></ruby>って<ruby>体<rt>からだ</rt></ruby>の<ruby>調子<rt>ちょうし</rt></ruby>がよくなりました。",
+        choices: ["その<ruby>結果<rt>けっか</rt></ruby>", "それに"],
+        answer: 0,
+        rule: "<ruby>行動<rt>こうどう</rt></ruby>・<ruby>原因<rt>げんいん</rt></ruby> ＋ その<ruby>結果<rt>けっか</rt></ruby> ＋ <ruby>生<rt>う</rt></ruby>まれた<ruby>結果<rt>けっか</rt></ruby>",
+        memo: "<ruby>前<rt>まえ</rt></ruby>の<ruby>文<rt>ぶん</rt></ruby>の<ruby>行動<rt>こうどう</rt></ruby>（<ruby>毎日<rt>まいにち</rt></ruby><ruby>歩<rt>ある</rt></ruby>いた）によって<ruby>起<rt>お</rt></ruby>きた<ruby>結果<rt>けっか</rt></ruby>を<ruby>述<rt>の</rt></ruby>べるときに<ruby>使<rt>つか</rt></ruby>う。"
+      },
+      {
+        id: "n3_d4_04",
+        tag: "接続詞：理由説明（なぜなら）",
+        before: "<ruby>私<rt>わたし</rt></ruby>は<ruby>朝<rt>あさ</rt></ruby>の<ruby>散歩<rt>さんぽ</rt></ruby>が<ruby>大好<rt>だいす</rt></ruby>きです。",
+        after: "、<ruby>空気<rt>くうき</rt></ruby>がきれいで<ruby>気持<rt>きも</rt></ruby>ちがいいからです。",
+        choices: ["なぜなら", "それで"],
+        answer: 0,
+        rule: "<ruby>意見<rt>いけん</rt></ruby>・<ruby>主張<rt>しゅちょう</rt></ruby> ＋ なぜなら ＋ 〜からだ",
+        memo: "<ruby>文末<rt>ぶんまつ</rt></ruby>の「〜からだ」とセットで<ruby>使<rt>つか</rt></ruby>うのが「なぜなら／なぜかというと」。"
+      },
+      {
+        id: "n3_d4_05",
+        tag: "接続詞：言い換え（つまり）",
+        before: "この<ruby>店<rt>みせ</rt></ruby>は<ruby>水曜日<rt>すいようび</rt></ruby>が<ruby>定休<rt>ていきゅう</rt></ruby><ruby>日<rt>び</rt></ruby>です。",
+        after: "、<ruby>毎週<rt>まいしゅう</rt></ruby><ruby>水曜日<rt>すいようび</rt></ruby>はお<ruby>休<rt>やす</rt></ruby>みということです。",
+        choices: ["つまり", "ところで"],
+        answer: 0,
+        rule: "<ruby>言葉<rt>ことば</rt></ruby>・<ruby>説明<rt>せつめい</rt></ruby> ＋ つまり ＋ わかりやすい<ruby>言<rt>い</rt></ruby>い<ruby>換<rt>か</rt></ruby>え",
+        memo: "「<ruby>定休日<rt>ていきゅうび</rt></ruby>」の<ruby>意味<rt>いみ</rt></ruby>をわかりやすく<ruby>言<rt>い</rt></ruby>い<ruby>換<rt>か</rt></ruby>えているので「つまり（in other words）」。"
+      },
+      {
+        id: "n3_d4_06",
+        tag: "接続詞：話題転換（ところで）",
+        before: "<ruby>来週<rt>らいしゅう</rt></ruby>の<ruby>テスト<rt>てすと</rt></ruby>の<ruby>範囲<rt>はんい</rt></ruby>は<ruby>第<rt>だい</rt></ruby>5<ruby>課<rt>か</rt></ruby>までです。",
+        after: "、<ruby>明日<rt>あした</rt></ruby>の<ruby>パーティー<rt>ぱーてぃー</rt></ruby>には<ruby>何時<rt>なんじ</rt></ruby>に<ruby>行<rt>い</rt></ruby>きますか。",
+        choices: ["ところで", "そのため"],
+        answer: 0,
+        rule: "<ruby>話題<rt>わだい</rt></ruby>A ＋ ところで ＋ <ruby>全<rt>まった</rt></ruby>く<ruby>別<rt>べつ</rt></ruby>の<ruby>話題<rt>わだい</rt></ruby>B",
+        memo: "<ruby>テスト<rt>てすと</rt></ruby>の<ruby>話<rt>はなし</rt></ruby>からパーティーの<ruby>話<rt>はなし</rt></ruby>へ<ruby>話題<rt>わだい</rt></ruby>を<ruby>変<rt>か</rt></ruby>える（by the way）ときは「ところで」。"
+      },
+      {
+        id: "n3_d4_07",
+        tag: "接続詞：直後の発見（すると）",
+        before: "<ruby>暗<rt>くら</rt></ruby>い<ruby>部屋<rt>へや</rt></ruby>の<ruby>電気<rt>でんき</rt></ruby>をつけました。",
+        after: "、<ruby>机<rt>つくえ</rt></ruby>の<ruby>上<rt>うえ</rt></ruby>に<ruby>手紙<rt>てがみ</rt></ruby>が<ruby>置<rt>お</rt></ruby>いてあるのに<ruby>気<rt>き</rt></ruby>づきました。",
+        choices: ["すると", "なぜなら"],
+        answer: 0,
+        rule: "<ruby>行動<rt>こうどう</rt></ruby> ＋ すると ＋ すぐ<ruby>次<rt>つぎ</rt></ruby>に<ruby>起<rt>お</rt></ruby>きた<ruby>発見<rt>はっけん</rt></ruby>",
+        memo: "「Aをしたら、すぐにBがわかった」という<ruby>場面<rt>ばめん</rt></ruby>の<ruby>変化<rt>へんか</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>す。"
+      },
+      {
+        id: "n3_d4_08",
+        tag: "接続詞：追加（そのうえ／それに）",
+        before: "この<ruby>アパート<rt>あぱーと</rt></ruby>は<ruby>駅<rt>えき</rt></ruby>から<ruby>近<rt>ちか</rt></ruby>くて<ruby>便利<rt>べんり</rt></ruby>です。",
+        after: "、<ruby>家賃<rt>やちん</rt></ruby>（rent）も<ruby>安<rt>やす</rt></ruby>いのでとても<ruby>人気<rt>にんき</rt></ruby>があります。",
+        choices: ["そのうえ", "しかし"],
+        answer: 0,
+        rule: "プラスの<ruby>情報<rt>じょうほう</rt></ruby> ＋ そのうえ／それに ＋ さらにプラスの<ruby>情報<rt>じょうほう</rt></ruby>",
+        memo: "「<ruby>駅<rt>えき</rt></ruby>から<ruby>近<rt>ちか</rt></ruby>い」に「<ruby>家賃<rt>やちん</rt></ruby>も<ruby>安<rt>やす</rt></ruby>い」という<ruby>同<rt>おな</rt></ruby>じ<ruby>方向<rt>ほうこう</rt></ruby>の<ruby>情報<rt>じょうほう</rt></ruby>を<ruby>足<rt>た</rt></ruby>すときは「そのうえ」。"
+      },
+      {
+        id: "n3_d4_09",
+        tag: "接続詞：対比（一方）",
+        before: "<ruby>姉<rt>あね</rt></ruby>は<ruby>外<rt>そと</rt></ruby>でスポーツをするのが<ruby>好<rt>す</rt></ruby>きです。",
+        after: "、<ruby>妹<rt>いもうと</rt></ruby>は<ruby>家<rt>いえ</rt></ruby>で<ruby>本<rt>ほん</rt></ruby>を<ruby>読<rt>よ</rt></ruby>むのが<ruby>好<rt>す</rt></ruby>きです。",
+        choices: ["<ruby>一方<rt>いっぽう</rt></ruby>", "そのため"],
+        answer: 0,
+        rule: "Aの<ruby>特徴<rt>とくちょう</rt></ruby> ＋ <ruby>一方<rt>いっぽう</rt></ruby> ＋ Bの<ruby>反対<rt>はんたい</rt></ruby>の<ruby>特徴<rt>とくちょう</rt></ruby>",
+        memo: "<ruby>姉<rt>あね</rt></ruby>と<ruby>妹<rt>いもうと</rt></ruby>の<ruby>性格<rt>せいかく</rt></ruby>や<ruby>行動<rt>こうどう</rt></ruby>を<ruby>比<rt>くら</rt></ruby>べる（on the other hand）ときに<ruby>使<rt>つか</rt></ruby>う。"
+      },
+      {
+        id: "n3_d4_10",
+        tag: "接続詞：順接・原因（そのため）",
+        before: "<ruby>台風<rt>たいふう</rt></ruby>が<ruby>近<rt>ちか</rt></ruby>づいています。",
+        after: "、<ruby>明日<rt>あした</rt></ruby>の<ruby>運動会<rt>うんどうかい</rt></ruby>は<ruby>来週<rt>らいしゅう</rt></ruby>に<ruby>延期<rt>えんき</rt></ruby>（postpone）になりました。",
+        choices: ["そのため", "ところが"],
+        answer: 0,
+        rule: "<ruby>原因<rt>げんいん</rt></ruby>・<ruby>理由<rt>りゆう</rt></ruby> ＋ そのため ＋ <ruby>結果<rt>けっか</rt></ruby>・<ruby>決定<rt>けってい</rt></ruby>",
+        memo: "<ruby>台風<rt>たいふう</rt></ruby>が<ruby>原因<rt>げんいん</rt></ruby>で<ruby>延期<rt>えんき</rt></ruby>になったという<ruby>自然<rt>しぜん</rt></ruby>な<ruby>因果関係<rt>いんがかんけい</rt></ruby>を<ruby>つなぐ<rt>つなぐ</rt></ruby>。"
+      },
+      {
+        id: "n3_d4_11",
+        tag: "指示語：直前の内容（これ）",
+        before: "<ruby>天気<rt>てんき</rt></ruby>の<ruby>話<rt>はなし</rt></ruby>は<ruby>誰<rt>だれ</rt></ruby>とでもしやすいことに<ruby>気<rt>き</rt></ruby>づきました。",
+        after: "も<ruby>天気<rt>てんき</rt></ruby>の<ruby>話<rt>はなし</rt></ruby>をする<ruby>人<rt>ひと</rt></ruby>が<ruby>多<rt>おお</rt></ruby>い<ruby>理由<rt>りゆう</rt></ruby>の一つだと<ruby>思<rt>おも</rt></ruby>います。",
+        choices: ["これ", "どれ"],
+        answer: 0,
+        rule: "<ruby>直前<rt>ちょくぜん</rt></ruby>の<ruby>文<rt>ぶん</rt></ruby>の<ruby>内容<rt>ないよう</rt></ruby> → これ／それ",
+        memo: "N3の<ruby>過去問<rt>かこもん</rt></ruby>でも<ruby>出題<rt>しゅつだい</rt></ruby>。<ruby>自分<rt>じぶん</rt></ruby>が<ruby>今<rt>いま</rt></ruby><ruby>書<rt>か</rt></ruby>いたばかりの<ruby>内容<rt>ないよう</rt></ruby>を受けるときは「これ」。"
+      },
+      {
+        id: "n3_d4_12",
+        tag: "指示語：前の内容（そのような）",
+        before: "ゴミを<ruby>道<rt>みち</rt></ruby>に<ruby>捨<rt>す</rt></ruby>てる<ruby>人<rt>ひと</rt></ruby>が<ruby>増<rt>ふ</rt></ruby>えています。",
+        after: "<ruby>行動<rt>こうどう</rt></ruby>はやめるべきです。",
+        choices: ["そのような", "あのような"],
+        answer: 0,
+        rule: "<ruby>前文<rt>ぜんぶん</rt></ruby>の<ruby>内容<rt>ないよう</rt></ruby> ＋ そのような ＋ <ruby>名詞<rt>めいし</rt></ruby>",
+        memo: "<ruby>文章<rt>ぶんしょう</rt></ruby>の<ruby>中<rt>なか</rt></ruby>で<ruby>前<rt>まえ</rt></ruby>に<ruby>出<rt>で</rt></ruby>てきた<ruby>内容<rt>ないよう</rt></ruby>を<ruby>指<rt>さ</rt></ruby>すときは「そ系（それ・その・そのような）」が<ruby>基本<rt>きほん</rt></ruby>。"
+      },
+      {
+        id: "n3_d4_13",
+        tag: "指示語：場所の照応（そこ）",
+        before: "<ruby>去年<rt>きょねん</rt></ruby>、<ruby>北海道<rt>ほっかいどう</rt></ruby>の<ruby>小<rt>ちい</rt></ruby>さな<ruby>町<rt>まち</rt></ruby>へ<ruby>旅行<rt>りょこう</rt></ruby>に<ruby>行<rt>い</rt></ruby>きました。",
+        after: "で<ruby>食<rt>た</rt></ruby>べた<ruby>魚<rt>さかな</rt></ruby>の<ruby>味<rt>あじ</rt></ruby>は<ruby>今<rt>いま</rt></ruby>でも<ruby>忘<rt>わす</rt></ruby>れられません。",
+        choices: ["そこ", "どこ"],
+        answer: 0,
+        rule: "<ruby>前文<rt>ぜんぶん</rt></ruby>の<ruby>場所<rt>ばしょ</rt></ruby>（<ruby>小<rt>ちい</rt></ruby>さな<ruby>町<rt>まち</rt></ruby>） → そこ",
+        memo: "<ruby>前<rt>まえ</rt></ruby>の<ruby>文<rt>ぶん</rt></ruby>に<ruby>出<rt>で</rt></ruby>てきた<ruby>場所<rt>ばしょ</rt></ruby>を<ruby>受<rt>う</rt></ruby>けるときは「そこ」を<ruby>使<rt>つか</rt></ruby>う。"
+      },
+      {
+        id: "n3_d4_14",
+        tag: "指示語：複数の事柄（それら）",
+        before: "<ruby>日本<rt>にほん</rt></ruby>にはお<ruby>正月<rt>しょうがつ</rt></ruby>やお<ruby>盆<rt>ぼん</rt></ruby>など、いろいろな<ruby>行事<rt>ぎょうじ</rt></ruby>（events）があります。",
+        after: "の<ruby>行事<rt>ぎょうじ</rt></ruby>を<ruby>通<rt>とお</rt></ruby>じて、<ruby>家族<rt>かぞく</rt></ruby>が<ruby>集<rt>あつ</rt></ruby>まります。",
+        choices: ["それら", "これ"],
+        answer: 0,
+        rule: "<ruby>複数<rt>ふくすう</rt></ruby>の<ruby>名詞<rt>めいし</rt></ruby>（お<ruby>正月<rt>しょうがつ</rt></ruby>やお<ruby>盆<rt>ぼん</rt></ruby>） → それら",
+        memo: "2つ<ruby>以上<rt>いじょう</rt></ruby>のものをまとめて<ruby>受<rt>う</rt></ruby>けるときは「それら」を<ruby>選<rt>えら</rt></ruby>ぶ。"
+      },
+      {
+        id: "n3_d4_15",
+        tag: "文末呼応：柔らかな推量",
+        before: "<ruby>日本<rt>にほん</rt></ruby>は<ruby>四季<rt>しき</rt></ruby>があって<ruby>天気<rt>てんき</rt></ruby>がよく<ruby>変<rt>か</rt></ruby>わります。そのため、<ruby>多<rt>おお</rt></ruby>くの<ruby>日本<rt>にほん</rt></ruby><ruby>人<rt>じん</rt></ruby>が<ruby>天気<rt>てんき</rt></ruby>に<ruby>関心<rt>かんしん</rt></ruby>を",
+        after: "。",
+        choices: ["<ruby>持<rt>も</rt></ruby>つのかもしれません", "<ruby>持<rt>も</rt></ruby>ったはずがありません"],
+        answer: 0,
+        rule: "<ruby>理由<rt>りゆう</rt></ruby>（「そのため」） ＋ 〜のかもしれません",
+        memo: "N3<ruby>過去問<rt>かこもん</rt></ruby>の<ruby>実例<rt>じつれい</rt></ruby>。<ruby>作文<rt>さくぶん</rt></ruby>で<ruby>自分<rt>じぶん</rt></ruby>の<ruby>考<rt>かんが</rt></ruby>えを<ruby>柔<rt>やわ</rt></ruby>らかく<ruby>述<rt>の</rt></ruby>べるときは「〜のかもしれない」。"
+      },
+      {
+        id: "n3_d4_16",
+        tag: "文末呼応：不本意な完了",
+        before: "いつもは<ruby>自分<rt>じぶん</rt></ruby>から<ruby>話<rt>はな</rt></ruby>さなかったのに、その<ruby>朝<rt>あさ</rt></ruby>は<ruby>自然<rt>しぜん</rt></ruby>に「<ruby>寒<rt>さむ</rt></ruby>いね」と",
+        after: "。",
+        choices: ["<ruby>言<rt>い</rt></ruby>ってしまいました", "<ruby>言<rt>い</rt></ruby>わせてみました"],
+        answer: 0,
+        rule: "<ruby>無意識<rt>むいしき</rt></ruby>・<ruby>完了<rt>かんりょう</rt></ruby> ＋ 〜てしまう",
+        memo: "「<ruby>意識<rt>いしき</rt></ruby>しないでつい〜した」という<ruby>ニュアンス<rt>にゅあんす</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>す「〜てしまう」。"
+      },
+      {
+        id: "n3_d4_17",
+        tag: "文末呼応：原因と変化",
+        before: "<ruby>天気<rt>てんき</rt></ruby>の<ruby>話<rt>はなし</rt></ruby>が<ruby>天気<rt>てんき</rt></ruby>に<ruby>関係<rt>かんけい</rt></ruby>した<ruby>話<rt>はなし</rt></ruby>に",
+        after: "、おもしろいと<ruby>思<rt>おも</rt></ruby>いました。",
+        choices: ["<ruby>広<rt>ひろ</rt></ruby>がって", "<ruby>広<rt>ひろ</rt></ruby>がるより"],
+        answer: 0,
+        rule: "<ruby>原因<rt>げんいん</rt></ruby>・<ruby>理由<rt>りゆう</rt></ruby>（て<ruby>形<rt>けい</rt></ruby>） ＋ <ruby>感情<rt>かんじょう</rt></ruby>（「おもしろいと<ruby>思<rt>おも</rt></ruby>った」）",
+        memo: "「<ruby>話<rt>はなし</rt></ruby>が<ruby>広<rt>ひろ</rt></ruby>がったので、おもしろいと<ruby>思<rt>おも</rt></ruby>った」という<ruby>感情<rt>かんじょう</rt></ruby>の<ruby>理由<rt>りゆう</rt></ruby>を表すて<ruby>形<rt>けい</rt></ruby>。"
+      },
+      {
+        id: "n3_d4_18",
+        tag: "文末呼応：習慣の気づき",
+        before: "<ruby>日本<rt>にほん</rt></ruby>で<ruby>生活<rt>せいかつ</rt></ruby>するうちに、<ruby>私<rt>わたし</rt></ruby>も<ruby>毎日<rt>まいにち</rt></ruby><ruby>天気予報<rt>てんきよほう</rt></ruby>を<ruby>見<rt>み</rt></ruby>る",
+        after: "。",
+        choices: ["ようになりました", "ことにしました"],
+        answer: 0,
+        rule: "<ruby>自然<rt>しぜん</rt></ruby>な<ruby>変化<rt>へんか</rt></ruby> ＋ 〜ようになる",
+        memo: "「<ruby>生活<rt>せいかつ</rt></ruby>するうちに」という<ruby>自然<rt>しぜん</rt></ruby>な<ruby>変化<rt>へんか</rt></ruby>の<ruby>流れ<rt>ながれ</rt></ruby>には「〜ようになる」が合う。"
+      },
+      {
+        id: "n3_d4_19",
+        tag: "文末呼応：筆者の主張（留保）",
+        before: "インターネットは<ruby>便利<rt>べんり</rt></ruby>ですが、すべての<ruby>情報<rt>じょうほう</rt></ruby>が<ruby>正<rt>ただ</rt></ruby>しい",
+        after: "。",
+        choices: ["とは<ruby>限<rt>かぎ</rt></ruby>りません", "に<ruby>違<rt>ちが</rt></ruby>いません"],
+        answer: 0,
+        rule: "すべて〜 ＋ とは<ruby>限<rt>かぎ</rt></ruby>らない",
+        memo: "<ruby>文章<rt>ぶんしょう</rt></ruby>の<ruby>最後<rt>さいご</rt></ruby>で「全部がそうだとは言えない（<ruby>注意<rt>ちゅうい</rt></ruby>しよう）」と<ruby>主張<rt>しゅちょう</rt></ruby>する定番パターン。"
+      },
+      {
+        id: "n3_d4_20",
+        tag: "文末呼応：一般論（〜ものだ）",
+        before: "<ruby>外国<rt>がいこく</rt></ruby>で<ruby>生活<rt>せいかつ</rt></ruby>を<ruby>始<rt>はじ</rt></ruby>めたばかりのときは、<ruby>誰<rt>だれ</rt></ruby>でも<ruby>不安<rt>ふあん</rt></ruby>になる",
+        after: "。",
+        choices: ["ものです", "わけがありません"],
+        answer: 0,
+        rule: "<ruby>一般論<rt>いっぱんろん</rt></ruby>・<ruby>常識<rt>じょうしき</rt></ruby> ＋ 〜ものだ",
+        memo: "「〜するのは<ruby>自然<rt>しぜん</rt></ruby>なことだ・みんなそうだ」と<ruby>共感<rt>きょうかん</rt></ruby>を込めて<ruby>述<rt>の</rt></ruby>べるとき。"
+      },
+      {
+        id: "n3_d4_21",
+        tag: "文末呼応：定義・要約（ということだ）",
+        before: "<ruby>調査<rt>ちょうさ</rt></ruby>（survey）の<ruby>結果<rt>けっか</rt></ruby>、<ruby>半数<rt>はんすう</rt></ruby><ruby>以上<rt>いじょう</rt></ruby>の<ruby>学生<rt>がくせい</rt></ruby>が「<ruby>朝<rt>あさ</rt></ruby>ごはんを<ruby>食<rt>た</rt></ruby>べない」と<ruby>答<rt>こた</rt></ruby>えた",
+        after: "。",
+        choices: ["ということです", "ことにしてあります"],
+        answer: 0,
+        rule: "<ruby>調査<rt>ちょうさ</rt></ruby>・ニュースの<ruby>内容<rt>ないよう</rt></ruby> ＋ ということだ",
+        memo: "<ruby>データ<rt>でーた</rt></ruby>や<ruby>人<rt>ひと</rt></ruby>の<ruby>話<rt>はなし</rt></ruby>からわかった<ruby>内容<rt>ないよう</rt></ruby>をまとめて<ruby>伝<rt>つた</rt></ruby>える文末。"
+      },
+      {
+        id: "n3_d4_22",
+        tag: "接続表現：結論（このように）",
+        before: "<ruby>言葉<rt>ことば</rt></ruby>だけでなく、<ruby>文化<rt>ぶんか</rt></ruby>も<ruby>理解<rt>りかい</rt></ruby>することが<ruby>大切<rt>たいせつ</rt></ruby>です。",
+        after: "、<ruby>外国語<rt>がいこくご</rt></ruby>を<ruby>学<rt>まな</rt></ruby>ぶことは<ruby>新<rt>あたら</rt></ruby>しい<ruby>世界<rt>せかい</rt></ruby>を<ruby>知<rt>し</rt></ruby>ることにつながります。",
+        choices: ["このように", "なぜなら"],
+        answer: 0,
+        rule: "<ruby>具体例<rt>ぐたいれい</rt></ruby>のまとめ ＋ このように ＋ <ruby>結論<rt>けつろん</rt></ruby>",
+        memo: "<ruby>作文<rt>さくぶん</rt></ruby>の<ruby>最終<rt>さいしゅう</rt></ruby><ruby>段落<rt>だんらく</rt></ruby>（まとめ）の<ruby>最初<rt>さいしょ</rt></ruby>に「このように（in this way）」がよく<ruby>来<rt>く</rt></ruby>る。"
+      },
+      {
+        id: "n3_d4_23",
+        tag: "接続表現：例示（例えば）",
+        before: "<ruby>日本<rt>にほん</rt></ruby>には<ruby>便利<rt>べんり</rt></ruby>なサービスがたくさんあります。",
+        after: "、<ruby>コンビニ<rt>こんびに</rt></ruby>で<ruby>荷物<rt>にもつ</rt></ruby>を<ruby>送<rt>おく</rt></ruby>ったり、<ruby>電気代<rt>でんきだい</rt></ruby>を<ruby>払<rt>はら</rt></ruby>ったりできます。",
+        choices: ["<ruby>例<rt>たと</rt></ruby>えば", "ところが"],
+        answer: 0,
+        rule: "<ruby>抽象的<rt>ちゅうしょうてき</rt></ruby>な<ruby>文<rt>ぶん</rt></ruby> ＋ <ruby>例<rt>たと</rt></ruby>えば ＋ <ruby>具体例<rt>ぐたいれい</rt></ruby>",
+        memo: "<ruby>前<rt>まえ</rt></ruby>の<ruby>文<rt>ぶん</rt></ruby>の「<ruby>便利<rt>べんり</rt></ruby>なサービス」の<ruby>具体例<rt>ぐたいれい</rt></ruby>（<ruby>コンビニ<rt>こんびに</rt></ruby>）を<ruby>出<rt>だ</rt></ruby>しているので「<ruby>例<rt>たと</rt></ruby>えば」。"
+      },
+      {
+        id: "n3_d4_24",
+        tag: "接続表現：譲歩（確かに〜が）",
+        before: "<ruby>一人<rt>ひとり</rt></ruby>で<ruby>勉強<rt>べんきょう</rt></ruby>するのは<ruby>自由<rt>じゆう</rt></ruby>です。",
+        after: "、<ruby>自分<rt>じぶん</rt></ruby>のペースで<ruby>進<rt>すす</rt></ruby>められますが、わからないときに<ruby>質問<rt>しつもん</rt></ruby>できません。",
+        choices: ["<ruby>確<rt>たし</rt></ruby>かに", "その結果"],
+        answer: 0,
+        rule: "<ruby>確<rt>たし</rt></ruby>かに ＋ （いい<ruby>点<rt>てん</rt></ruby>）が ＋ （<ruby>問題点<rt>もんだいてん</rt></ruby>）",
+        memo: "「<ruby>確<rt>たし</rt></ruby>かに〜だが（It is true that ~, but）」は<ruby>意見文<rt>いけんぶん</rt></ruby>の<ruby>超<rt>ちょう</rt></ruby>定番セット。"
+      },
+      {
+        id: "n3_d4_25",
+        tag: "文末呼応：提案・助言",
+        before: "<ruby>漢字<rt>かんじ</rt></ruby>が<ruby>覚<rt>おぼ</rt></ruby>えられない<ruby>人<rt>ひと</rt></ruby>は、<ruby>毎日<rt>まいにち</rt></ruby>少しずつ<ruby>書<rt>か</rt></ruby>いて<ruby>練習<rt>れんしゅう</rt></ruby>して",
+        after: "。",
+        choices: ["みてはどうでしょうか", "しまったはずがありません"],
+        answer: 0,
+        rule: "<ruby>動詞<rt>どうし</rt></ruby>て<ruby>形<rt>けい</rt></ruby> ＋ みてはどうでしょうか",
+        memo: "<ruby>読者<rt>どくしゃ</rt></ruby>にやさしくアドバイスを<ruby>提案<rt>ていあん</rt></ruby>するときに<ruby>使<rt>つか</rt></ruby>う文末表現。"
+      },
+      {
+        id: "n3_d4_26",
+        tag: "文末呼応：後悔（〜ばよかった）",
+        before: "<ruby>山<rt>やま</rt></ruby>の<ruby>上<rt>うえ</rt></ruby>は<ruby>思<rt>おも</rt></ruby>ったよりずっと<ruby>寒<rt>さむ</rt></ruby>かったです。もっと<ruby>厚<rt>あつ</rt></ruby>い<ruby>服<rt>ふく</rt></ruby>を<ruby>持<rt>も</rt></ruby>って",
+        after: "。",
+        choices: ["くればよかったです", "くるべきではありません"],
+        answer: 0,
+        rule: "<ruby>動詞<rt>どうし</rt></ruby>ば<ruby>形<rt>けい</rt></ruby> ＋ よかった（should have done）",
+        memo: "「しなくて<ruby>失敗<rt>しっぱい</rt></ruby>した・<ruby>残念<rt>ざんねん</rt></ruby>だ」という<ruby>後悔<rt>こうかい</rt></ruby>の<ruby>気持<rt>きも</rt></ruby>ちを<ruby>表<rt>あらわ</rt></ruby>す。"
+      },
+      {
+        id: "n3_d4_27",
+        tag: "文末呼応：感嘆・経験",
+        before: "<ruby>山頂<rt>さんちょう</rt></ruby>から<ruby>見<rt>み</rt></ruby>た<ruby>朝日<rt>あさひ</rt></ruby>は、<ruby>今<rt>いま</rt></ruby>まで<ruby>見<rt>み</rt></ruby>た<ruby>中<rt>なか</rt></ruby>でいちばん<ruby>美<rt>うつく</rt></ruby>しかったです。",
+        after: "。",
+        choices: ["<ruby>一生<rt>いっしょう</rt></ruby><ruby>忘<rt>わす</rt></ruby>れないだろうと<ruby>思<rt>おも</rt></ruby>います", "<ruby>忘<rt>わす</rt></ruby>れるわけにはいきません"],
+        answer: 0,
+        rule: "<ruby>普通形<rt>ふつうけい</rt></ruby> ＋ だろうと<ruby>思<rt>おも</rt></ruby>います",
+        memo: "<ruby>体験文<rt>たいけんぶん</rt></ruby>（<ruby>富士登山<rt>ふじとざん</rt></ruby>など）の<ruby>最後<rt>さいご</rt></ruby>を締めくくる<ruby>感想<rt>かんそう</rt></ruby>の定型表現。"
+      },
+      {
+        id: "n3_d4_28",
+        tag: "文脈と視点（受身・迷惑）",
+        before: "<ruby>電車<rt>でんしゃ</rt></ruby>の<ruby>中<rt>なか</rt></ruby>で<ruby>寝<rt>ね</rt></ruby>ていたら、<ruby>隣<rt>となり</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>に<ruby>足<rt>あし</rt></ruby>を",
+        after: "、<ruby>目<rt>め</rt></ruby>が<ruby>覚<rt>さ</rt></ruby>めました。",
+        choices: ["<ruby>踏<rt>ふ</rt></ruby>まれて", "<ruby>踏<rt>ふ</rt></ruby>んで"],
+        answer: 0,
+        rule: "<ruby>被害<rt>ひがい</rt></ruby>の<ruby>受身<rt>うけみ</rt></ruby>（<ruby>相手<rt>あいて</rt></ruby>に ＋ 〜られる）",
+        memo: "<ruby>主語<rt>しゅご</rt></ruby>は「<ruby>私<rt>わたし</rt></ruby>」。「<ruby>隣<rt>となり</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>に」とあるので、<ruby>受身形<rt>うけみけい</rt></ruby>「<ruby>踏<rt>ふ</rt></ruby>まれて」にする。"
+      },
+      {
+        id: "n3_d4_29",
+        tag: "文脈と視点（授受：〜てくれる）",
+        before: "<ruby>道<rt>みち</rt></ruby>に<ruby>迷<rt>まよ</rt></ruby>って<ruby>困<rt>こま</rt></ruby>っていたとき、<ruby>近<rt>ちか</rt></ruby>くにいた<ruby>人<rt>ひと</rt></ruby>が<ruby>駅<rt>えき</rt></ruby>まで<ruby>案内<rt>あんない</rt></ruby>して",
+        after: "。",
+        choices: ["くれました", "あげました"],
+        answer: 0,
+        rule: "<ruby>他者<rt>たしゃ</rt></ruby>が<ruby>私<rt>わたし</rt></ruby>に ＋ 〜てくれる",
+        memo: "<ruby>親切<rt>しんせつ</rt></ruby>な<ruby>人<rt>ひと</rt></ruby>が「<ruby>私<rt>わたし</rt></ruby>のために」してくれたので「〜てくれました」。"
+      },
+      {
+        id: "n3_d4_30",
+        tag: "指示語・名詞のまとめ",
+        before: "<ruby>日本<rt>にほん</rt></ruby>の<ruby>生活<rt>せいかつ</rt></ruby>に<ruby>慣<rt>な</rt></ruby>れるまで、<ruby>失敗<rt>しっぱい</rt></ruby>もたくさんしました。でも、",
+        after: "も<ruby>今<rt>いま</rt></ruby>ではいい<ruby>思<rt>おも</rt></ruby>い<ruby>出<rt>で</rt></ruby>です。",
+        choices: ["それら", "どれら"],
+        answer: 0,
+        rule: "<ruby>複数<rt>ふくすう</rt></ruby>の<ruby>出来事<rt>できごと</rt></ruby>（たくさんの<ruby>失敗<rt>しっぱい</rt></ruby>） → それら",
+        memo: "「たくさんの<ruby>失敗<rt>しっぱい</rt></ruby>」をまとめて受ける<ruby>指示語<rt>しじご</rt></ruby>。「どれら」という言葉はない。"
+      }
+    ];
+
+    const STORAGE_KEY = "jlpt_n3_deck04_v1";
+
+    let state = {
+      order: CARDS.map((_, i) => i), index: 0, selectedChoice: null,
+      reviewMap: {}, onlyReview: false, rubyOn: true, touchStartX: null, touchStartY: null
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === "object") {
+          if (parsed.reviewMap) state.reviewMap = parsed.reviewMap;
+          if (typeof parsed.rubyOn === "boolean") state.rubyOn = parsed.rubyOn;
+          if (Array.isArray(parsed.order) && parsed.order.length === CARDS.length) state.order = parsed.order;
+          if (typeof parsed.index === "number") state.index = parsed.index;
+        }
+      } catch (e) {}
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          reviewMap: state.reviewMap, rubyOn: state.rubyOn, order: state.order, index: state.index
+        }));
+      } catch (e) {}
+    }
+
+    function getVisibleCards() {
+      const list = state.order.map(idx => CARDS[idx]);
+      return state.onlyReview ? list.filter(c => !!state.reviewMap[c.id]) : list;
+    }
+
+    function updateHeader() {
+      const reviewCount = CARDS.filter(c => !!state.reviewMap[c.id]).length;
+      const visible = getVisibleCards();
+      const labelEl = document.getElementById("progress-label");
+      if (visible.length === 0) {
+        labelEl.textContent = "0 / 0";
+        document.getElementById("progress-fill").style.width = "0%";
+      } else {
+        const pos = Math.min(state.index + 1, visible.length);
+        labelEl.textContent = `${pos} / ${visible.length}`;
+        document.getElementById("progress-fill").style.width = Math.round((pos / visible.length) * 100) + "%";
+      }
+      const revBtn = document.getElementById("btn-filter-review");
+      revBtn.classList.toggle("review-filter-active", state.onlyReview);
+      revBtn.innerHTML = `★<ruby>要復習<rt>ようふくしゅう</rt></ruby>(${reviewCount})`;
+      document.getElementById("btn-ruby").classList.toggle("active", state.rubyOn);
+      document.body.classList.toggle("no-ruby", !state.rubyOn);
+    }
+
+    function render() {
+      updateHeader();
+      const container = document.getElementById("card-container");
+      const visible = getVisibleCards();
+
+      if (visible.length === 0) {
+        container.innerHTML = `
+          <div class="empty-view">
+            <p style="font-weight:700; font-size:1.05rem; margin:0;">★<ruby>要復習<rt>ようふくしゅう</rt></ruby>のカードはありません</p>
+            <p style="color:var(--ink-sub); font-size:0.86rem; margin:0;"><ruby>間違<rt>まちが</rt></ruby>えた<ruby>問題<rt>もんだい</rt></ruby>やチェックした<ruby>問題<rt>もんだい</rt></ruby>がここにたまります。</p>
+            <button type="button" class="mini-btn active" style="height:38px; padding:0 16px;" onclick="toggleReviewFilter()">すべてのカードを<ruby>表示<rt>ひょうじ</rt></ruby></button>
+          </div>`;
+        return;
+      }
+
+      if (state.index >= visible.length) state.index = 0;
+      if (state.index < 0) state.index = visible.length - 1;
+
+      const card = visible[state.index];
+      const isFlagged = !!state.reviewMap[card.id];
+      const answered = state.selectedChoice !== null;
+
+      let blankText = "＿＿", blankClass = "blank-slot";
+      if (answered) {
+        blankText = card.choices[card.answer];
+        blankClass += (state.selectedChoice === card.answer) ? " filled-ok" : " filled-ng";
+      }
+
+      const choicesHtml = [0, 1].map(idx => {
+        const label = idx === 0 ? "A" : "B";
+        let btnClass = "choice-btn", markHtml = "";
+        if (answered) {
+          if (idx === card.answer) { btnClass += " state-correct"; markHtml = `<span class="choice-mark">○ <ruby>正解<rt>せいかい</rt></ruby></span>`; }
+          else if (idx === state.selectedChoice) { btnClass += " state-wrong"; markHtml = `<span class="choice-mark">✕ <ruby>誤答<rt>ごとう</rt></ruby></span>`; }
+          else { btnClass += " state-dimmed"; }
+        }
+        return `
+          <button type="button" class="${btnClass}" onclick="selectChoice(${idx})">
+            <span class="choice-left"><span class="choice-badge">${label}</span><span>${card.choices[idx]}</span></span>
+            ${markHtml}
+          </button>`;
+      }).join("");
+
+      container.innerHTML = `
+        <div class="card-head">
+          <span class="tag">${card.tag}</span>
+          <button type="button" class="review-toggle-btn ${isFlagged ? "is-flagged" : ""}" onclick="toggleCardFlag('${card.id}')">
+            ${isFlagged ? "★ <ruby>要復習<rt>ようふくしゅう</rt></ruby>" : "☆ <ruby>復習<rt>ふくしゅう</rt></ruby>チェック"}
+          </button>
+        </div>
+        <div class="card-body">
+          <p class="question-sentence">${card.before}<span class="${blankClass}">${blankText}</span>${card.after}</p>
+          <div class="choices-grid">${choicesHtml}</div>
+          <div class="explain-panel ${answered ? "" : "hidden"}">
+            <div class="rule-line"><span class="rule-label">[<ruby>接続<rt>せつぞく</rt></ruby>]</span>${card.rule}</div>
+            <div class="memo-line"><span class="memo-label">[<ruby>核心<rt>かくしん</rt></ruby>]</span>${card.memo}</div>
+          </div>
+        </div>`;
+    }
+
+    function selectChoice(idx) {
+      const visible = getVisibleCards();
+      if (visible.length === 0) return;
+      const card = visible[state.index];
+      state.selectedChoice = idx;
+      if (idx !== card.answer) { state.reviewMap[card.id] = true; saveState(); }
+      render();
+    }
+
+    function toggleCardFlag(cardId) {
+      if (state.reviewMap[cardId]) delete state.reviewMap[cardId];
+      else state.reviewMap[cardId] = true;
+      saveState(); render();
+    }
+
+    function animateAndMove(direction) {
+      const visible = getVisibleCards();
+      if (visible.length <= 1) return;
+      const el = document.getElementById("card-container");
+      el.classList.add(direction === "next" ? "slide-left" : "slide-right");
+      setTimeout(() => {
+        state.index = direction === "next" ? (state.index + 1) % visible.length : (state.index - 1 + visible.length) % visible.length;
+        state.selectedChoice = null; saveState(); render();
+        el.classList.remove("slide-left", "slide-right");
+      }, 110);
+    }
+
+    function nextCard() { animateAndMove("next"); }
+    function prevCard() { animateAndMove("prev"); }
+    function toggleRuby() { state.rubyOn = !state.rubyOn; saveState(); render(); }
+    function toggleReviewFilter() { state.onlyReview = !state.onlyReview; state.index = 0; state.selectedChoice = null; render(); }
+    function shuffleCards() {
+      for (let i = state.order.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [state.order[i], state.order[j]] = [state.order[j], state.order[i]];
+      }
+      state.index = 0; state.selectedChoice = null; saveState(); render();
+    }
+
+    const cardEl = document.getElementById("card-container");
+    cardEl.addEventListener("touchstart", (e) => {
+      if (!e.changedTouches || !e.changedTouches.length) return;
+      state.touchStartX = e.changedTouches[0].clientX; state.touchStartY = e.changedTouches[0].clientY;
+    }, { passive: true });
+    cardEl.addEventListener("touchend", (e) => {
+      if (state.touchStartX === null || !e.changedTouches || !e.changedTouches.length) return;
+      const dx = e.changedTouches[0].clientX - state.touchStartX;
+      const dy = e.changedTouches[0].clientY - state.touchStartY;
+      state.touchStartX = null; state.touchStartY = null;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.4) { dx < 0 ? nextCard() : prevCard(); }
+    }, { passive: true });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") nextCard();
+      else if (e.key === "ArrowLeft") prevCard();
+      else if (e.key === "1" || e.key.toLowerCase() === "a") selectChoice(0);
+      else if (e.key === "2" || e.key.toLowerCase() === "b") selectChoice(1);
+    });
+
+    loadState(); render();
+  </script>
+</body>
+</html>
